@@ -68,7 +68,7 @@
 % ========== 文档信息 ==========
 \title{复分析讲义}
 \author{Albert Chen}
-\date{2025年12月3日}
+\date{2025年12月4日}
 
 \begin{document}
 	
@@ -79,6 +79,615 @@
 	\newpage
 	
 	\pagestyle{mymain}
+	
+	\section{复数与初等复函数}
+	
+	\subsection{复数的代数运算与几何意义}
+	
+	\subsubsection{基本定义}
+	\begin{definition}[复数]
+	定义虚数单位 $i$ 满足 $i^2 = -1$。形如
+	\begin{equation}
+		z = x + yi \quad (x, y \in \mathbb{R})
+	\end{equation}
+	的数称为\textbf{复数}。全体复数构成的集合记为 $\mathbb{C}$。
+	其中：
+	\begin{itemize}
+		\item $x$ 称为实部，记为 $\text{Re } z$；
+		\item $y$ 称为虚部，记为 $\text{Im } z$。
+	\end{itemize}
+\end{definition}
+	
+	\textbf{复数相等}：
+	\begin{equation}
+		z_1 = z_2 \iff x_1 = x_2 \text{ 且 } y_1 = y_2
+	\end{equation}
+	即实部与虚部都相等。
+	
+	\textbf{共轭复数}：
+	记 $\bar{z} = x - yi$。
+	\begin{equation}
+		z \cdot \bar{z} = (x+yi)(x-yi) = x^2 - (yi)^2 = x^2 + y^2 = |z|^2
+	\end{equation}
+	易证性质：
+	\begin{equation}
+		\overline{z_1 \pm z_2} = \overline{z_1} \pm \overline{z_2}, \quad \overline{z_1 z_2} = \overline{z_1} \cdot \overline{z_2}, \quad \overline{\left(\frac{z_1}{z_2}\right)} = \frac{\overline{z_1}}{\overline{z_2}}
+	\end{equation}
+	
+	\subsubsection{复平面（与 $\mathbb{R}^2$ 同构）}
+	两复数相加减运算等价于向量 $(x_1, y_1), (x_2, y_2)$ 的加减运算。
+	\begin{equation}
+		z_1 + z_2 = (x_1 + x_2) + i(y_1 + y_2) \iff (x_1, y_1) + (x_2, y_2) = (x_1+x_2, y_1+y_2)
+	\end{equation}
+	
+	\textbf{乘法不等同于向量内积}：
+	复数乘法：
+	\begin{equation}
+		z_1 \cdot z_2 = (x_1 x_2 - y_1 y_2) + i(x_1 y_2 + x_2 y_1)
+	\end{equation}
+	向量内积：
+	\begin{equation}
+		(x_1, y_1) \cdot (x_2, y_2) = x_1 x_2 + y_1 y_2
+	\end{equation}
+	显然 $x_1 x_2 - y_1 y_2 \neq x_1 x_2$ 且 $x_1 y_2 + x_2 y_1 \neq y_1 y_2$。
+	
+	\textbf{三角不等式}：
+	由于复数加减法与向量等价，则三角不等式在复数中也成立。
+	
+	两边之和大于第三边
+	\begin{equation}
+		|z_1 - z_2| \le |z_1| + |z_2|
+	\end{equation}
+	推广：$|z_1 + z_2 + \cdots + z_n| \le |z_1| + |z_2| + \cdots + |z_n|$
+	
+	以及两边之差小于第三边：
+	\begin{equation}
+		|z_1 - z_2| \ge ||z_1| - |z_2||
+	\end{equation}
+	
+	\subsubsection{辐角与主辐角}
+	辐角 $\arg z$ 应为 $\arctan \frac{y}{x}$ 这种形式，注意 $\arg z \in (-\pi, \pi]$。
+	但 $\arctan u \in (-\frac{\pi}{2}, \frac{\pi}{2})$ 不足以覆盖 $\arg z$。故需看 $z$ 在第几象限（$y \neq 0$ 时）。
+	
+		\begin{itemize}
+			\item $z = -1 - i$（第三象限）：
+			$\arctan \frac{y}{x} = \arctan 1 = \frac{\pi}{4}$。
+			$\arg z = \frac{\pi}{4} - \pi = -\frac{3\pi}{4}$。
+			\item $z = -1 + i$（第二象限）：
+			$\arctan \frac{y}{x} = -\frac{\pi}{4}$。
+			$\arg z = -\frac{\pi}{4}$。
+		\end{itemize}
+	
+	
+	\textbf{主辐角}：
+	\begin{equation}
+		\arg z = \arctan \frac{y}{x} \pm \pi \quad (\text{一、四象限不用加减，二象限}+\pi,\text{三象限}-\pi)
+	\end{equation}
+	\textbf{辐角}（多值）：
+	\begin{equation}
+		\text{Arg } z = \arg z + 2k\pi, \quad k \in \mathbb{Z}
+	\end{equation}
+	
+	\subsection{复数乘法的几何意义与欧拉公式}
+	
+	\subsubsection{复数的极坐标表示}
+	设 $z = x + yi$，令
+	\begin{equation}
+		\begin{cases}
+			x = r \cos \theta \\
+			y = r \sin \theta
+		\end{cases}, \quad r = |z| = \sqrt{x^2+y^2}
+	\end{equation}
+	则 $z = r \cos \theta + i r \sin \theta = r(\cos \theta + i \sin \theta)$
+	
+	两复数相同 $\iff$ 实部与虚部相同 $\iff$ 模长与主辐角相同。
+	
+	\subsubsection{乘法的几何意义}
+	\begin{align}
+		z_1 \cdot z_2 &= [r_1(\cos \theta_1 + i \sin \theta_1)] \cdot [r_2(\cos \theta_2 + i \sin \theta_2)] \\
+		&= r_1 r_2 [(\cos \theta_1 \cos \theta_2 - \sin \theta_1 \sin \theta_2) + i(\sin \theta_1 \cos \theta_2 + \sin \theta_2 \cos \theta_1)] \\
+		&= r_1 r_2 [\cos(\theta_1 + \theta_2) + i \sin(\theta_1 + \theta_2)]
+	\end{align}
+	即：\textbf{伸缩 $r_2$ 倍，辐角增加 $\theta_2$（旋转）}。
+	故有：
+	\begin{equation}
+		|z_1 z_2| = |z_1| |z_2| \implies |z_1| = \left| \frac{z_1}{z_2} \right| \cdot |z_2| \implies \left| \frac{z_1}{z_2} \right| = \frac{|z_1|}{|z_2|}
+	\end{equation}
+	
+	\subsubsection{欧拉公式的推导}
+	欧拉公式：
+	\begin{equation}
+		e^{i\theta} = \cos \theta + i \sin \theta
+	\end{equation}
+	
+	实函数泰勒展开 $f(x) = \sum_{n=0}^{\infty} a_n (x-a)^n$。
+	\begin{align*}
+		f(x) &= a_0 + a_1(x-a) + a_2(x-a)^2 + \cdots \implies	f(a) = a_0 \\
+		f'(x) &= a_1 + 2a_2(x-a) + \cdots \implies f'(a) = a_1 \\
+		f''(x) &= 2a_2 + \cdots \implies f''(a) = 2a_2 \\
+		&\vdots \\
+		f^{(n)}(a) &= n! a_n \implies a_n = \frac{f^{(n)}(a)}{n!}
+	\end{align*}
+		\begin{equation}
+		f(x) = \sum_{n=0}^{\infty} \frac{f^{(n)}(a)}{n!} (x-a)^n
+	\end{equation}
+	当 $a=0$ 时,
+		\begin{equation}
+		f(x) = \sum_{n=0}^{\infty} \frac{f^{(n)}(0)}{n!} (x)^n
+	\end{equation}
+	
+	对于 $f(x) = e^x$，有 $f^{(n)}(x) = e^x$，且 $f^{(n)}(0) = 1$。
+	\begin{equation}
+		e^x = \sum_{n=0}^{\infty} \frac{x^n}{n!}
+	\end{equation}
+\begin{definition}[复指数函数]
+	对于复数 $z \in \mathbb{C}$，定义复指数函数 $e^z$ 为如下幂级数：
+	\begin{equation}
+		e^z \coloneqq \sum_{n=0}^{\infty} \frac{z^n}{n!}
+	\end{equation}
+\end{definition}
+	由比值判别法 $\lim_{n \to \infty} \left| \frac{a_{n+1}}{a_n} \right| = \lim_{n \to \infty} \frac{1}{n+1} = 0$，对 $\forall z \in \mathbb{C}$ 都成立，故级数在复平面上收敛。
+	
+	\begin{remark}
+	且下一章可知该定义下，满足 微分方程$\frac{\diff}{\diff z}(e^z) = e^z$，正是我们实函数最初用微分方程的定义。
+	\end{remark}
+	\begin{remark}[定义的唯一性与解析延拓视角]
+		我们之所以选择幂级数 $\sum \frac{z^n}{n!}$ 来定义 $e^z$，并非随意为之，而是基于\textbf{解析延拓}的必然结果。
+		
+		根据\textbf{解析函数唯一性定理}（Identity Theorem）：如果两个解析函数在包含聚点的集合（如实轴 $\mathbb{R}$）上相等，则它们在整个定义域上恒等。
+		
+		这意味着：如果我们希望将实函数 $e^x$ 推广到复平面，并保持其\textbf{处处可导（解析）}的性质，那么幂级数 $\sum \frac{z^n}{n!}$ 是\textbf{唯一}的选择。这也解释了为什么实函数中的代数恒等式（如 $e^{a+b}=e^a e^b$, $\sin^2 z + \cos^2 z = 1$）在复数域依然成立——因为它们本质上是同一个解析函数在更大定义域上的表现。如果从这个视角出发，指数律/同态等性质是自然成立的。
+	\end{remark}
+	
+令 $z = ix$，则：
+\begin{equation}
+	e^{ix} = \sum_{n=0}^{\infty} \frac{(ix)^n}{n!}
+\end{equation}
+每四个一循环：$i, \quad -1, \quad -i, \quad 1$。
+
+对比三角函数的导数循环性质：
+
+\textbf{1. 对于 $f(x) = \sin x$：}
+\begin{align*}
+	& f'(x) = \cos x, \quad f''(x) = -\sin x, \quad f'''(x) = -\cos x, \quad f^{(4)}(x) = \sin x \quad (\text{每4个循环}) \\
+	& f'(0) = 1, \quad f''(0) = 0, \quad f'''(0) = -1, \quad f^{(4)}(0) = 0
+\end{align*}
+
+\textbf{2. 对于 $f(x) = \cos x$：}
+\begin{align*}
+	& f'(x) = -\sin x, \quad f''(x) = -\cos x, \quad f'''(x) = \sin x, \quad f^{(4)}(x) = \cos x \\
+	& f'(0) = 0, \quad f''(0) = -1, \quad f'''(0) = 0, \quad f^{(4)}(0) = 1
+\end{align*}
+
+通过对比 $e^{ix},\sin x, \cos x$  三者展开式中的循环四项，可得：
+\begin{equation}
+	 e^{ix} = \cos x + i \cdot \sin x
+\end{equation}
+	即 $e^{i\theta} = \cos \theta + i \sin \theta$.
+	则 $z = r(\cos \theta + i \sin \theta) = r \cdot e^{i\theta}$.
+	其中 $r$ 表示幅度，$e^{i\theta}$ 表示相位。
+	
+	乘法运算可写成更简洁常用的复指数形式
+	\begin{equation}
+		z_1 \cdot z_2 = r_1 r_2 e^{i(\theta_1 + \theta_2)}
+	\end{equation}
+	
+	\subsection{矩阵视角下的复数乘法}
+	复数 $z = x+yi$ 的乘法可以看作线性变换（伸缩+旋转）。
+	设 $z_1 = a+bi$（算子），$z = x+yi$（列向量）。
+	\begin{align}
+		z_1 \cdot z &= (a+bi)(x+yi) \\
+		u + vi &= (ax - by) + i(bx + ay)
+	\end{align}
+	写成矩阵形式：
+	\begin{equation}
+		\begin{pmatrix} u \\ v \end{pmatrix} = \begin{pmatrix} a & -b \\ b & a \end{pmatrix} \begin{pmatrix} x \\ y \end{pmatrix}
+	\end{equation}
+	记 $A = \begin{pmatrix} a & -b \\ b & a \end{pmatrix}$，其中 $a = \text{Re } z_1, b = \text{Im } z_1$。
+	
+	即 $z_1$ 乘 $z$ 的矩阵意义表示为对 $z$ 做线性变换 $A$，且是相似变换.复数的乘法几何意义为伸缩+旋转(保角度)。
+	
+	\subsubsection{矩阵的正交变换}
+	
+\begin{definition}[正交变换]
+	设 $A$ 为 $n$ 阶实矩阵，若线性变换 $AX=Y$ 保持向量的内积不变，即满足：
+	\begin{equation}
+		\langle A X_1, A X_2 \rangle = \langle X_1, X_2 \rangle, \quad \forall X_1, X_2 \in \mathbb{R}^n
+	\end{equation}
+	则称该变换为正交变换。其几何意义是保持向量长度和夹角不变（旋转或翻转）。
+\end{definition}
+
+	列向量的内积定义为：
+	\begin{equation}
+		\langle X_1, X_2 \rangle = X_1^T X_2
+	\end{equation}
+	\begin{remark}
+		内积要定义为输入两个元素，输出一个标量。
+	\end{remark}
+	\begin{align*}
+		\langle A X_1, A X_2 \rangle = (A X_1)^T (A X_2) = X_1^T A^T A X_2
+	\end{align*}
+	要使上式恒等于 $X_1^T X_2$，则必须满足：
+	\begin{equation}
+		A^T A = I
+	\end{equation}
+	
+	\textbf{性质 1：逆矩阵}
+	由 $A^T A = I$ 可知：
+	\begin{equation}
+		A^T = A^{-1}
+	\end{equation}
+	
+	\textbf{性质 2：行列式}
+	对 $A^T A = I$ 两边取行列式：
+	\begin{align*}
+		\det(A^T A) &= \det(I) \\
+		\det(A^T) \cdot \det(A) &= 1 \\
+		\det(A) \cdot \det(A) &= 1 \quad (\because \det(A^T) = \det(A)) \\
+		(\det A)^2 &= 1
+	\end{align*}
+	解得：
+	\begin{equation}
+		\det A = \pm 1
+	\end{equation}
+	
+	\textbf{性质 3：特征值}
+	设 $A x = \lambda x$，其中 $\lambda$ 为特征值，$x$ 为特征向量。
+	计算变换后的内积 $\langle A x, A x \rangle$：
+	一方面，利用特征值定义：
+
+		$	\langle A x, A x \rangle = \langle \lambda x, \lambda x \rangle = (\lambda x)^T (\lambda x) = \lambda^2 x^T x$
+
+	 另一方面，利用正交变换保内积的性质：
+		$	\langle A x, A x \rangle = \langle x, x \rangle = x^T x	$
+
+	由于 $x \neq 0$，则 $x^T x > 0$，故：
+	\begin{equation}
+		\lambda^2 = 1 \implies \lambda = \pm 1
+	\end{equation}
+	
+		正交变换的叠加如下：$AX=Y$ ,$X = [x_1, x_2, \dots, x_n]$, $Y = [y_1, y_2, \dots, y_n]$,每个$x_n$都满足$	\langle A x_n, A x_n \rangle = \langle  x_n,  x_n \rangle$.
+		
+	\subsubsection{矩阵的相似变换}
+	\begin{definition}[相似变换]
+	设 $k > 0$ 为常数。若线性变换 $AX=Y$ 满足变换后的内积为原内积的 $k^2$ 倍，即：
+	\begin{equation}
+		\langle A X_1, A X_2 \rangle = k^2 \langle X_1, X_2 \rangle, \quad \forall X_1, X_2 \in \mathbb{R}^n
+	\end{equation}
+	则称该变换为相似变换。其几何意义是保角度但均匀伸缩长度（伸缩因子为 $k$）。
+\end{definition}
+	\begin{equation*}
+	\langle A X_1, A X_2 \rangle=	(A X_1)^T (A X_2) = X_1^T A^T A X_2
+	\end{equation*}
+	要使上式恒等于 $k^2 X_1^T X_2$，则必须满足：
+	\begin{equation}
+		A^T A = k^2 I
+	\end{equation}
+	
+	\textbf{性质 1：矩阵关系}
+	\begin{equation}
+		A^T A = k^2 I
+	\end{equation}
+	
+	\textbf{性质 2：行列式}
+	对上式两边取行列式（设 $A$ 为 $n$ 阶矩阵）：
+	\begin{align*}
+		\det(A^T A) &= \det(k^2 I) \\
+		(\det A)^2 &= (k^2)^n \quad (\text{注：} \det(cI) = c^n)
+	\end{align*}
+	\begin{equation}
+		\det A = k^n
+	\end{equation}
+	
+	\textbf{性质 3：特征值}
+	设 $A x = \lambda x$
+	\begin{equation*}
+		\langle A x, A x \rangle = \lambda^2 x^T x
+	\end{equation*}
+	\begin{equation*}
+		\langle A x, A x \rangle = k^2 \langle x, x \rangle = k^2 x^T x
+	\end{equation*}
+	\begin{equation}
+		\lambda^2 x^T x = k^2 x^T x \implies \lambda = \pm k
+	\end{equation}
+	
+	\subsection{复数的幂与根}
+	
+	\subsubsection{复数的幂}
+	由复数乘法可得复数的幂：
+	\begin{equation}
+		z^n = r^n \cdot e^{in\theta}, \quad n \in \mathbb{N}
+	\end{equation}
+	
+	\begin{remark}
+		$	n(\theta + 2k\pi) = \theta' = n\theta + 2k\pi n = n\theta.$	故不会出现多值。最后一个等号指的是幅度相同时，主幅角相等。
+	\end{remark}
+	两复数相同 $\iff$ 实部与虚部相同 $\iff$ 模长与主辐角相同。
+
+	
+	\subsubsection{复数的根}
+	\begin{equation*}
+		z^{\frac{1}{n}} = r^{\frac{1}{n}} \cdot e^{i\frac{\theta}{n}}, \quad n \in \mathbb{N}
+	\end{equation*}
+	这样的形式是不正确，正确的会出现多值，$	n\theta' = \theta + 2k\pi, \quad k \in \mathbb{Z}$
+
+	当 $k=n$ 时，$\theta' = \frac{\theta}{n} + 2\pi = \frac{\theta}{n}$（回到起点）。
+	故 $k \in [0, n-1]$ 时，$\theta'$ 都会为不同的辐角。
+	\begin{equation}
+		z^{\frac{1}{n}} = r^{\frac{1}{n}} \cdot e^{i \frac{\theta + 2k\pi}{n}}, \quad k \in [0, n-1] \cap \mathbb{Z}
+	\end{equation}
+	
+	\textbf{有理数幂次}：
+	当幂次为大于1的有理数 $\frac{p}{q}$ ($p, q$ 互质)：
+	\begin{equation}
+		\theta' = \frac{(\theta + 2k\pi)q}{p} = \frac{\theta q}{p} + \frac{2k\pi q}{p}
+	\end{equation}
+	当 $k=p$ 时，$\frac{2k\pi q}{p} = 2q\pi$，是 $2\pi$ 的整数倍。
+	故 $\theta'_p = \frac{\theta}{p} + 2q\pi$。
+	此时 $k \in [0, p-1] \cap \mathbb{Z}$.
+	
+	\textbf{无理数幂次}：
+	当幂次为大于1的无理数，因无理数无法表示为分数，故 $\frac{2k\pi}{n}$ 不可能为 $2\pi$ 的整数倍，故有无穷多值。
+	
+	\subsection{复指数函数与复对数函数}
+	
+	\subsubsection{复指数函数}
+\textbf{1. 级数定义与指数律证明}
+
+在 1.2 节中，我们定义了复指数函数为幂级数：
+\begin{equation}
+	e^z = \sum_{n=0}^{\infty} \frac{z^n}{n!}
+\end{equation}
+该级数在复平面上绝对收敛。基于此定义，我们可以严格证明指数函数的加法定理（同态性）。
+
+\begin{proposition}[指数律/同态]
+	对任意 $z_1, z_2 \in \mathbb{C}$，有 $e^{z_1 + z_2} = e^{z_1} \cdot e^{z_2}$。
+\end{proposition}
+
+\begin{proof}
+	利用级数的柯西乘积（Cauchy Product）：
+	\begin{align*}
+		e^{z_1} \cdot e^{z_2} &= \left( \sum_{n=0}^{\infty} \frac{z_1^n}{n!} \right) \cdot \left( \sum_{m=0}^{\infty} \frac{z_2^m}{m!} \right) \\
+		&= \sum_{k=0}^{\infty} \sum_{j=0}^{k} \left( \frac{z_1^j}{j!} \cdot \frac{z_2^{k-j}}{(k-j)!} \right)
+	\end{align*}
+	为了凑出二项式系数，在通项中分子分母同乘 $k!$：
+	\begin{align*}
+		&= \sum_{k=0}^{\infty} \frac{1}{k!} \sum_{j=0}^{k} \frac{k!}{j!(k-j)!} z_1^j z_2^{k-j} \\
+		&= \sum_{k=0}^{\infty} \frac{1}{k!} \sum_{j=0}^{k} \binom{k}{j} z_1^j z_2^{k-j}
+	\end{align*}
+	根据二项式定理 $\sum_{j=0}^{k} \binom{k}{j} a^j b^{k-j} = (a+b)^k$，得：
+	\begin{equation*}
+		= \sum_{k=0}^{\infty} \frac{1}{k!} (z_1 + z_2)^k = e^{z_1 + z_2}
+	\end{equation*}
+\end{proof}
+
+\textbf{2. 坐标形式与几何意义}
+
+令 $z = x + iy$。利用上述指数律以及欧拉公式（$e^{iy} = \cos y + i \sin y$），可得：
+\begin{equation}
+	e^z = e^{x+iy} = e^x \cdot e^{iy} = e^x (\cos y + i \sin y)
+\end{equation}
+	\begin{itemize}
+		\item $x \to$ 模长/幅度 $e^x$
+		\item $y \to$ 相位 $e^{iy}$
+	\end{itemize}
+	
+	\textbf{3. 周期性}
+
+寻找同态核 $\ker \{ \exp \}$，即解方程 $e^z = 1$。
+\begin{equation*}
+	e^x (\cos y + i \sin y) = 1 \implies e^x = 1 \text{ 且 } \cos y = 1, \sin y = 0
+\end{equation*}
+解得 $x=0, y=2k\pi$。故 $e^z$ 是以 $2\pi i$ 为周期的周期函数：
+\begin{equation}
+	e^{z + 2k\pi i} = e^z
+\end{equation}
+	
+\textbf{4. 与实函数的极限行为对比}
+
+\begin{itemize}
+	\item \textbf{实函数}：$\lim_{x \to +\infty} e^x = +\infty$, $\lim_{x \to -\infty} e^x = 0$。
+	\item \textbf{复函数}：$\lim_{z \to \infty} e^z$ \textbf{不存在}。
+\end{itemize}
+\begin{proof}
+	让 $z$ 沿不同路径趋于无穷：
+	\begin{enumerate}
+		\item 沿实轴正向 ($z=x \to +\infty$)：$e^z \to +\infty$。
+		\item 沿实轴负向 ($z=x \to -\infty$)：$e^z \to 0$。
+		\item 沿虚轴 ($z=iy, y\to \infty$)：$e^{iy}$ 在单位圆上无限震荡，无极限。
+	\end{enumerate}
+	故整体极限不存在。
+\end{proof}
+
+	\subsubsection{复三角函数}
+	由欧拉公式可得
+	\begin{align}
+		e^{iz} &= \cos z + i \sin z \\
+		e^{-iz} &= \cos(-z) + i \sin(-z) = \cos z - i \sin z
+	\end{align}
+	\begin{equation}
+		\cos z = \frac{e^{iz} + e^{-iz}}{2}, \quad \sin z = \frac{e^{iz} - e^{-iz}}{2i}
+	\end{equation}
+	
+	\textbf{1. 与实函数相同的性质（代数性质）：}
+	实变函数中的恒等式在复数域内依然成立(用复指数定义的级数来验证)，例如：
+	\begin{itemize}
+		\item \textbf{奇偶性}：$\cos(-z) = \cos z$, $\sin(-z) = -\sin z$。
+		\item \textbf{周期性}：以 $2\pi$ 为周期。
+		\item \textbf{平方关系}：$\sin^2 z + \cos^2 z = 1$。
+		\item \textbf{和差角公式}：$\sin(z_1+z_2) = \sin z_1 \cos z_2 + \cos z_1 \sin z_2$ 等。
+	\end{itemize}
+	
+	\textbf{2. 与实函数不同的性质（有界性）：}
+	\begin{itemize}
+		\item \textbf{实函数}：$|\sin x| \le 1, \quad |\cos x| \le 1$。
+		\item \textbf{复函数}：$\sin z$ 与 $\cos z$ 在复平面内\textbf{无界}。
+	\end{itemize}
+	\begin{verification}
+		考虑 $z$ 沿虚轴变化，令 $z = iy$。
+		\begin{equation}
+			\cos(iy) = \frac{e^{i(iy)} + e^{-i(iy)}}{2} = \frac{e^{-y} + e^y}{2} = \cosh y
+		\end{equation}
+		当 $y \to \infty$ 时，$\cosh y \to +\infty$。即 $|\cos(iy)| \to \infty$。
+	\end{verification}
+	
+	
+	\subsubsection{复对数函数}
+		\begin{definition}[复对数函数]
+		定义复对数函数 $\text{Ln } z$ 为复指数函数 $e^w$ 的反函数。即对于 $z \neq 0$，满足 $e^w = z$ 的所有 $w$ 值构成的集合：
+		\begin{equation}
+			\text{Ln } z \coloneqq \{ w \in \mathbb{C} \mid e^w = z \}
+		\end{equation}
+	\end{definition}
+	\begin{itemize}
+		\item $x \to$ 模长/幅度 $e^x$ $\implies$ 模长/幅度 $\ln|z| = x$
+		\item $y \to$ 相位 $e^{iy}$ $\implies$ 相位 $\theta + 2k\pi = y$ (出现多值)
+	\end{itemize}
+	即 $x = \ln|z|$, $y = \text{Arg } z$。
+	\begin{equation}
+		\text{Ln } z = \ln|z| + i \text{Arg } z 
+	\end{equation}
+		幅角导致多值，且一对多不是函数也不是映射。
+	\begin{equation}
+		\ln z = \ln|z| + i \arg z 
+	\end{equation}
+	取主幅角就保证像只有一个，是函数。称为复对数函数的主值。
+	\begin{example}
+		计算 $\text{Ln}(1+i)$。
+		\begin{equation*}
+			\text{Ln}(1+i) = \ln|1+i| + i \text{Arg } z
+		\end{equation*}
+		$\arg z = \arctan \frac{y}{x} = \frac{\pi}{4}$.
+		$\text{Arg } z = \frac{\pi}{4} + 2k\pi, \quad k \in \mathbb{Z}$
+		
+			$\therefore \text{Ln}(1+i) = \ln\sqrt{2} + \left(\frac{\pi}{4} + 2k\pi\right)i$,主值 $\ln(1+i) = \ln\sqrt{2} + \frac{\pi}{4}i$
+	\end{example}
+	
+	\subsubsection{复幂函数}
+	
+	\begin{definition}[复幂函数]
+	对于 $z \in \mathbb{C} \setminus \{0\}$ 和 $c \in \mathbb{C}$，定义幂函数 $z^c$ 为：
+	\begin{equation}
+		z^c \coloneqq e^{c \cdot \text{Ln } z}
+	\end{equation}
+\end{definition}
+	由于 $\text{Ln } z$ 是多值的，因此 $z^c$ 通常也是\textbf{多值}的。一般复数幂可能有无穷多个值。
+	当$n \in  \mathbb{R}, \quad
+		z^n = e^{\ln z^n} = e^{n \cdot \text{Ln } z} = e^{n(\ln|z| + i \arg z)} = e^{\ln|z|^n} \cdot e^{i \cdot n \cdot \arg z} 
+		= |z|^n \cdot e^{i \cdot n \cdot \arg z} $ 
+		
+	与前面从复数乘法定义完全相同。
+	
+	\begin{example}
+		计算 $(1+i)^{\frac{1}{3}}$。
+		\begin{equation*}
+			(1+i)^{\frac{1}{3}} = |1+i|^{\frac{1}{3}} \cdot e^{i \frac{\frac{\pi}{4} + 2k\pi}{3}}, \quad k \in [0, 2]
+		\end{equation*}
+	
+		得$	x_1 = 2^{\frac{1}{6}} \cdot e^{i \frac{\pi}{12}} ,
+			x_2 = 2^{\frac{1}{6}} \cdot e^{i \frac{3\pi}{4}} ,
+			x_3 = 2^{\frac{1}{6}} \cdot e^{i \frac{17\pi}{12}} $
+	
+	\end{example}
+	
+	\begin{figure}[h]
+		\centering
+		\begin{tikzpicture}[scale=1.5]
+			% 定义半径
+			\def\R{1.5}
+			
+			% 坐标轴
+			\draw[->, gray] (-2,0) -- (2,0) node[right, black] {Re};
+			\draw[->, gray] (0,-2) -- (0,2) node[above, black] {Im};
+			
+			% 绘制圆
+			\draw[dashed, gray] (0,0) circle (\R);
+			
+			% 标注半径
+			\node[gray, below right] at (\R, 0) {$r = 2^{1/12}$};
+			
+			% 计算角度并绘制点 (1+i)^(1/6)
+			% 主辐角 pi/4. 根的辐角: (pi/4 + 2k*pi)/6 = pi/24 + k*pi/3
+			% k=0: pi/24 = 7.5度
+			% k=1: 7.5 + 60 = 67.5
+			% k=2: 67.5 + 60 = 127.5
+			% k=3: 127.5 + 60 = 187.5
+			% k=4: 187.5 + 60 = 247.5
+			% k=5: 247.5 + 60 = 307.5
+			
+			\foreach \k in {0,1,2,3,4,5} {
+				\pgfmathsetmacro{\angle}{7.5 + \k*60}
+				\filldraw[blue] (\angle:\R) circle (1.5pt);
+				\draw[dotted, blue] (0,0) -- (\angle:\R);
+				\node[blue, font=\scriptsize] at (\angle:\R+0.25) {$w_{\k}$};
+			}
+			
+			% 标注第一个角
+			\draw[->, red] (0.5,0) arc (0:7.5:0.5) node[midway, right, font=\tiny] {$\frac{\pi}{24}$};
+			
+		\end{tikzpicture}
+		\caption{$(1+i)^{\frac{1}{6}}$ 的 6 个根分布示意图}
+		\label{fig:roots_of_unity}
+	\end{figure}
+	
+	\begin{example}[计算 $2^{1+i}$]
+		根据定义：
+		\begin{equation*}
+			2^{1+i} = e^{(1+i) \text{Ln } 2}
+		\end{equation*}
+		首先计算 $\text{Ln } 2$：
+		\begin{equation*}
+			\text{Ln } 2 = \ln|2| + i \text{Arg } 2 = \ln 2 + i(0 + 2k\pi) = \ln 2 + 2k\pi i
+		\end{equation*}
+		代入指数部分：
+		\begin{align*}
+			(1+i) \text{Ln } 2 = (1+i)(\ln 2 + 2k\pi i) = \ln 2 + 2k\pi i + i \ln 2 - 2k\pi = (\ln 2 - 2k\pi) + i(\ln 2 + 2k\pi)
+		\end{align*}
+		最后求值：
+		\begin{align*}
+			2^{1+i} &= e^{(\ln 2 - 2k\pi)} \cdot e^{i(\ln 2 + 2k\pi)} = e^{\ln 2} \cdot e^{-2k\pi} \cdot e^{i \ln 2} \cdot \underbrace{e^{i 2k\pi}}_{1} \\
+			&= 2 e^{-2k\pi} (\cos(\ln 2) + i \sin(\ln 2)), \quad k \in \mathbb{Z}
+		\end{align*}
+	\end{example}
+		
+	\begin{example}[计算 $(1+i)^{1+i}$]
+	根据定义：
+	\begin{equation*}
+		(1+i)^{1+i} = e^{(1+i) \text{Ln}(1+i)}
+	\end{equation*}
+	第一步，计算底数的对数：
+	\begin{equation*}
+		\text{Ln}(1+i) = \ln|1+i| + i \text{Arg}(1+i) = \ln\sqrt{2} + i\left(\frac{\pi}{4} + 2k\pi\right), \quad k \in \mathbb{Z}
+	\end{equation*}
+	第二步，计算指数部分的乘积：
+	\begin{align*}
+		(1+i) \text{Ln}(1+i) &= (1+i) \left[ \ln\sqrt{2} + i\left(\frac{\pi}{4} + 2k\pi\right) \right] \\
+		&= \left[ \ln\sqrt{2} - \left(\frac{\pi}{4} + 2k\pi\right) \right] + i \left[ \ln\sqrt{2} + \frac{\pi}{4} + 2k\pi \right]
+	\end{align*}
+	第三步，代回指数形式：
+\begin{align*}
+	(1+i)^{1+i} &= e^{\ln\sqrt{2} - \frac{\pi}{4} - 2k\pi} \cdot e^{i\left(\ln\sqrt{2} + \frac{\pi}{4} + 2k\pi\right)} \\
+	&= e^{\ln\sqrt{2}} \cdot e^{-\frac{\pi}{4} - 2k\pi} \cdot e^{i\left(\ln\sqrt{2} + \frac{\pi}{4}\right)} \cdot \\
+	&= \sqrt{2} e^{-\frac{\pi}{4} - 2k\pi} \cdot e^{i\left(\frac{1}{2}\ln 2 + \frac{\pi}{4}\right)}, \quad k \in \mathbb{Z}
+\end{align*}
+\end{example}
+
+\textbf{综合分析与几何意义}：
+观察上述两个例子的结果，我们可以发现一般复数幂 $w = z^c$ 的几何特征：
+\begin{itemize}
+	\item \textbf{多值性}：由于 $k \in \mathbb{Z}$ 的存在，结果有无穷多个值。
+	\item \textbf{模长/幅度}：
+	在 $2^{1+i}$ 中，模长为 $2e^{-2k\pi}$；在 $(1+i)^{1+i}$ 中，模长为 $\sqrt{2}e^{-\frac{\pi}{4}-2k\pi}$。
+	可以看出，这些值的模长构成了一个\textbf{等比数列}（公比为 $e^{-2\pi}$ 或 $e^{2\pi}$）。
+	\item \textbf{相位/主幅角}：
+	在 $2^{1+i}$ 中，相位为 $\ln 2$；在 $(1+i)^{1+i}$ 中，相位为 $\frac{1}{2}\ln 2 + \frac{\pi}{4}$。
+	在这两个例子中，$k$ 的变化仅影响模长，不影响辐角的主值部分（因为 $e^{i2k\pi}=1$）。
+	\item \textbf{几何分布}：
+	这些无穷多个值分布在复平面的一条\textbf{射线}上（从原点出发，角度固定），且向原点或无穷远方向呈几何级数排列。这与实分析中幂函数的单一确定值形成了鲜明对比。
+\end{itemize}
+
+	
+	\newpage
 	
 	\section{洛朗级数 (Laurent Series)}
 	
@@ -117,18 +726,16 @@
 	\begin{equation}
 		f(z) = \frac{1}{1-z} = 1 + z + z^2 + \cdots + z^n + \cdots = \sum_{n=0}^{\infty} z^n
 	\end{equation}
-几何级数要收敛，$	\lim_{n \to +\infty} z^n = 0$，即$|z|<1$
-
-	$\therefore f(z)$ 在 $|z|<1$ 处幂级数收敛（幂级数正项展开）。
+几何级数要收敛，$	\lim_{n \to +\infty} z^n = 0$，即$|z|<1$ \quad $\therefore f(z)$ 在 $|z|<1$ 处幂级数收敛（幂级数正项展开）。
 	
 	\paragraph{2. 洛朗展开（圆盘外）}
 	我们还想在 $|z|>1$ 处展开。
 	故对函数做如下变形：
-	\begin{align}
+	\begin{align*}
 		f(z) &= \frac{1}{1-z} = \frac{1}{z(\frac{1}{z} - 1)} = - \frac{1}{z} \cdot \frac{1}{1 - \frac{1}{z}} \\
 		&= - \frac{1}{z} \cdot \left( 1 + \left(\frac{1}{z}\right)^1 + \left(\frac{1}{z}\right)^2 + \cdots + \left(\frac{1}{z}\right)^n + \cdots \right) \\
 		&= - \left( z^{-1} + z^{-2} + z^{-3} + \cdots + z^{-n} + \cdots \right)
-	\end{align}
+	\end{align*}
 	该几何级数的收敛域为 $|\frac{1}{z}| < 1 \implies |z| > 1$（幂级数负项展开）。
 	
 \begin{figure}[h]
@@ -219,29 +826,28 @@
 	设 $z - z_0 = r \cdot e^{i\theta}$，则 $\diff z = i \cdot r \cdot e^{i\theta} \diff \theta$。
 	代入积分式：
 	\begin{align}
-		\oint_C \frac{1}{(z - z_0)^{n+1}} \diff z &= \oint_C \frac{i \cdot r \cdot e^{i\theta}}{r^{n+1} \cdot e^{i\theta(n+1)}} \diff \theta \\
-		&= \frac{i}{r^n} \oint_C e^{-in\theta} \diff \theta
+		\oint_C \frac{1}{(z - z_0)^{n+1}} \diff z = \oint_C \frac{i \cdot r \cdot e^{i\theta}}{r^{n+1} \cdot e^{i\theta(n+1)}} \diff \theta = \frac{i}{r^n} \oint_C e^{-in\theta} \diff \theta
 	\end{align}
 	
 	分情况讨论：
 	\begin{enumerate}
 		\item 当 $n=0$ 时：
-		\begin{equation}
+		\begin{equation*}
 			\oint_C \frac{1}{z - z_0} \diff z = \oint_C i \diff \theta = \int_{-\pi}^{\pi} i \diff \theta = 2\pi i
-		\end{equation}
+		\end{equation*}
 		
 		\item 当 $n > 0$ 时：
-		\begin{align}
+		\begin{align*}
 			\oint_C e^{-in\theta} \diff \theta &= \int_{-\pi}^{\pi} e^{-in\theta} \diff \theta = \frac{e^{-in\theta}}{-in} \bigg|_{-\pi}^{\pi} \\
 			&= - \frac{1}{in} (e^{-i\pi n} - e^{i\pi n}) \\
 			&= - \frac{1}{in} \cdot (-2i) \cdot \sin(\pi n) = 0
-		\end{align}
+		\end{align*}
 		
 		\item 当 $n < 0$ 时：
 		此时 $n+1 \le 0$。设 $-(n+1) = k$，则 $k \ge 0$。
-		\begin{equation}
+		\begin{equation*}
 			\oint_C (z - z_0)^{-(n+1)} \diff z = \oint_C (z - z_0)^k \diff z
-		\end{equation}
+		\end{equation*}
 		由于 $(z - z_0)^k$ 在全平面解析，由柯西积分定理可知上式积分为0.
 
 	\end{enumerate}
@@ -271,9 +877,9 @@
 		\end{cases}
 	\end{equation}
 	代回级数积分式：
-	\begin{equation}
+	\begin{equation*}
 		\oint_C \frac{f(z)}{(z - z_0)^{n+1}} \diff z = 2\pi i \cdot a_k = 2\pi i \cdot a_n
-	\end{equation}
+	\end{equation*}
 	从而得到洛朗级数的系数公式：
 	\begin{equation} \label{eq:laurent_coeff}
 		a_n = \frac{1}{2\pi i} \oint_C \frac{f(z)}{(z - z_0)^{n+1}} \diff z
@@ -287,31 +893,30 @@
 		<f(z), g(z)> = \int_0^{2\pi} f(\theta) \cdot \overline{g(\theta)} \cdot \diff \theta
 	\end{equation}
 	
-	设 $f(z) = \sum_{-\infty}^{+\infty} a_n \cdot (z - z_0)^n$。
-	令 $z - z_0 = R \cdot e^{i\theta}$，则：
-	\begin{align}
-		(z - z_0)^n &= R^n \cdot e^{in\theta} \\
-		\overline{(z - z_0)^n} &= R^n \cdot e^{-in\theta}
-	\end{align}
+	设 $f(z) = \sum_{-\infty}^{+\infty} a_n \cdot (z - z_0)^n $.
+	
+	令 $z - z_0 = R \cdot e^{i\theta}\quad $， 则
+		$(z - z_0)^n = R^n \cdot e^{in\theta} ,\quad
+		\overline{(z - z_0)^n} = R^n \cdot e^{-in\theta}$.
 	级数变为：
 	\begin{equation}
 		f(z) = \sum_{-\infty}^{+\infty} a_n \cdot R^n \cdot e^{in\theta}
 	\end{equation}
 	这即是傅里叶级数形式，系数为 $a_n \cdot R^n$。利用正交性求系数：
-	\begin{align}
+	\begin{align*}
 		a_n \cdot R^n &= \frac{<f(z), e^{in\theta}>}{<e^{in\theta}, e^{in\theta}>} \\
 		&= \frac{\int_0^{2\pi} f(z)  \cdot e^{-in\theta} \diff \theta}{\int_0^{2\pi}  e^{in\theta}  \cdot e^{-in\theta} \diff \theta} \\
-		&= \frac{\int_0^{2\pi} f(z_0 + R \cdot e^{i\theta}) \cdot e^{-in\theta} \diff \theta}{2\pi } \\
-	\end{align}
+		&= \frac{\int_0^{2\pi} f(z_0 + R \cdot e^{i\theta}) \cdot e^{-in\theta} \diff \theta}{2\pi } 
+	\end{align*}
 	\begin{remark}
 		这表明洛朗级数就是傅里叶级数展开。
 	\end{remark}
 	再利用换元 $\diff z = \diff(R e^{i\theta}) = R e^{i\theta} \cdot i \cdot \diff \theta $
-	\begin{align}
+	\begin{align*}
 		a_n &= \frac{\int_0^{2\pi} f(z_0 + R \cdot e^{i\theta})}{2\pi \cdot R^n \cdot e^{in\theta}} \diff \theta \\
 		&= \frac{\oint_C f(z)}{2\pi \cdot R^n \cdot e^{in\theta} \cdot (R \cdot e^{i\theta} \cdot i)} R \cdot e^{i\theta} \cdot i \cdot \diff \theta \\
 		&= \frac{\oint_C f(z)}{2\pi i \cdot (z - z_0)^{n+1}} \diff z
-	\end{align}
+	\end{align*}
 	这与公式 \eqref{eq:laurent_coeff} 一致。
 	
 	\subsection{多孤立奇点的洛朗展开}
@@ -420,26 +1025,26 @@
 		
 		\textbf{1. 圆盘内 $|z| < 1$：}
 		两个都按泰勒展开，凑几何级数。
-		\begin{align}
+		\begin{align*}
 			\frac{1}{z-2} &= \frac{1}{-2(1 - \frac{z}{2})} = -\frac{1}{2} \cdot \sum_{n=0}^{\infty} \left(\frac{z}{2}\right)^n = - \sum_{n=0}^{\infty} \left(\frac{1}{2}\right)^{n+1} z^n \\
 			\frac{1}{z-1} &= \frac{1}{-(1-z)} = - \sum_{n=0}^{\infty} z^n \\
 			 f(z) &=  - \sum_{n=0}^{\infty} \left(\frac{1}{2}\right)^{n+1} z^n - (- \sum_{n=0}^{\infty} z^n) \\
 			&= \sum_{n=0}^{\infty} z^n \left[1 - \left(\frac{1}{2}\right)^{n+1}\right]
-		\end{align}
+		\end{align*}
 		
 		\textbf{2. 第一圆环 $1 < |z| < 2$：}
 		$S_1$ ($z=1$) 按负部展开，$S_2$ ($z=2$) 按正部展开。
-		\begin{align}
+		\begin{align*}
 			\frac{1}{z-1} &= \frac{1}{z(1 - \frac{1}{z})} = \frac{1}{z} \cdot \frac{1}{1 - \frac{1}{z}} = \frac{1}{z} \cdot \sum_{n=0}^{\infty} \left(\frac{1}{z}\right)^n = \sum_{n=1}^{\infty} \left(\frac{1}{z}\right)^n \\
 			 f(z) &= - \sum_{n=0}^{\infty} z^n \cdot \left(\frac{1}{2}\right)^{n+1} - \sum_{n=1}^{\infty} \left(\frac{1}{z}\right)^n
-		\end{align}
+		\end{align*}
 		
 		\textbf{3. 圆盘外 $|z| > 2$：}
 		$S_1, S_2$ 都按负部展开。
-		\begin{align}
+		\begin{align*}
 			\frac{1}{z-2} &= \frac{1}{z} \frac{1}{1 - \frac{2}{z}} = \frac{1}{z} \cdot \sum_{n=0}^{\infty} \left(\frac{2}{z}\right)^n = \sum_{n=1}^{\infty} \left(\frac{1}{z}\right)^n \cdot 2^{n-1} \\
 			 f(z) &= \sum_{n=1}^{\infty} \left(\frac{1}{z}\right)^n \cdot 2^{n-1} - \sum_{n=1}^{\infty} \left(\frac{1}{z}\right)^n = \sum_{n=1}^{\infty} \left(\frac{1}{z}\right)^n \cdot (2^{n-1} - 1)
-		\end{align}
+		\end{align*}
 	\end{example}
 	
 \begin{remark}	
@@ -452,11 +1057,11 @@
 		求 $f(z) = \frac{1}{z-2} - \frac{1}{z-1}$ 在 $z=3$ 处的洛朗展开。
 		
 		先做变形：
-		\begin{align}
+		\begin{align*}
 			\frac{1}{z-2} &= \frac{1}{z-3+1} = \frac{1}{1 - (-(z-3))} = \sum_{n=0}^{\infty} (3-z)^n \\
 			\frac{1}{z-1} &= \frac{1}{z-3+2} = \frac{1}{2 - (-(z-3))} = \frac{1}{2} \cdot \frac{1}{1 - (\frac{3-z}{2})} \\
 			&= \frac{1}{2} \cdot \sum_{n=0}^{\infty} \left(\frac{3-z}{2}\right)^n = \sum_{n=0}^{\infty} (3-z)^n \cdot \left(\frac{1}{2}\right)^{n+1}
-		\end{align}
+		\end{align*}
 		其中正部展开的收敛域为 $|3-z| < 1 $ 和 $|3-z| < 2$。
 		
 			\begin{figure}[h]
@@ -507,28 +1112,28 @@
 		
 		\textbf{1. 圆盘内 $|3-z| < 1$：}
 		$S_1, S_2$ 都按泰勒展开。
-		\begin{align}
+		\begin{align*}
 			f(z) &= \sum_{n=0}^{\infty} (3-z)^n - \sum_{n=0}^{\infty} (3-z)^n \cdot \left(\frac{1}{2}\right)^{n+1} \\
 			&= \sum_{n=0}^{\infty} (3-z)^n \cdot \left[1 - \left(\frac{1}{2}\right)^{n+1}\right]
-		\end{align}
+		\end{align*}
 		
 		\textbf{2. 圆环 $1 < |3-z| < 2$：}
 		$S_1$ 按负级数展开，$S_2$ 按正级数展开。
-		\begin{align}
+		\begin{align*}
 			\frac{1}{z-2} &= \frac{1}{1 -(3-z)} = - \frac{1}{3-z} \cdot \frac{1}{1 - \frac{1}{3-z}} \\
 			&= - \frac{1}{3-z} \cdot \sum_{n=0}^{\infty} \left(\frac{1}{3-z}\right)^n = - \sum_{n=1}^{\infty} \left(\frac{1}{3-z}\right)^n \\
 			 f(z) &= - \sum_{n=1}^{\infty} \left(\frac{1}{3-z}\right)^n - \sum_{n=0}^{\infty} (3-z)^n \cdot \left(\frac{1}{2}\right)^{n+1}
-		\end{align}
+		\end{align*}
 		
 		\textbf{3. 外部 $|3-z| > 2$：}
 		$S_1, S_2$ 均按负级数展开。
-		\begin{align}
+		\begin{align*}
 			\frac{1}{z-1} &= \frac{1}{2} \cdot \frac{1}{1 - (\frac{3-z}{2})}  \\
 			&= - \frac{1}{2}\cdot \frac{1}{\frac{3-z}{2}} \cdot \frac{1}{1 - (\frac{2}{3-z})}  = - \frac{1}{3-z} \cdot \sum_{n=0}^{\infty} \left(\frac{2}{3-z}\right)^n \\
 			&= - \sum_{n=1}^{\infty} \left(\frac{1}{3-z}\right)^n \cdot 2^{n-1} \\
 			 f(z) &= - \sum_{n=1}^{\infty} \left(\frac{1}{3-z}\right)^n + \sum_{n=1}^{\infty} \left(\frac{1}{3-z}\right)^n \cdot 2^{n-1} \\
 			&= (2^{n-1} - 1) \cdot \sum_{n=1}^{\infty} \left(\frac{1}{3-z}\right)^n
-		\end{align}
+		\end{align*}
 	\end{example}
 	
 
@@ -658,23 +1263,23 @@
 		\end{align}
 		
 		\item 对 $z_0$ 求导：
-		\begin{equation}
+		\begin{equation*}
 			f'(z_0) = \frac{1}{2\pi i} \cdot \oint_C \left(\frac{1}{z - z_0}\right)' f(z) \diff z = \frac{1}{2\pi i} \oint_C \frac{f(z)}{(z - z_0)^2} \diff z
-		\end{equation}
+		\end{equation*}
 		
 		\item 二阶导数：
-		\begin{align}
+		\begin{align*}
 			f''(z_0) = [f'(z_0)]' &= \frac{1}{2\pi i} \oint_C \left(\frac{1}{(z - z_0)^2}\right)' \cdot f(z) \diff z \\
 			&= \frac{1}{2\pi i} \int_C (z - z_0)^{-3} \cdot (-2) \cdot (-1) f(z) \diff z \\
 			&= \frac{2}{2\pi i} \oint_C \frac{f(z)}{(z - z_0)^3} \diff z
-		\end{align}
+		\end{align*}
 		
 		\item 三阶导数：
-		\begin{align}
+		\begin{align*}
 			f'''(z_0) = [f''(z_0)]' &= \frac{2}{2\pi i} \cdot \oint_C \left[\frac{1}{(z - z_0)^3}\right]' f(z) \diff z \\
 			&= \frac{2}{2\pi i} \oint_C \frac{-3}{(z - z_0)^4} \cdot (-1) f(z) \diff z \\
 			&= \frac{2 \times 3}{2\pi i} \oint_C \frac{f(z)}{(z - z_0)^4} \diff z
-		\end{align}
+		\end{align*}
 	\end{enumerate}
 	
 	综上，推广到 $n$ 阶：
@@ -689,6 +1294,8 @@
 	\begin{remark}
 		即洛朗展开的正幂项（泰勒展开）系数形式仍与实函数相同。
 	\end{remark}
+	
+	\newpage
 	
 	\section{留数 (Residue)}
 	
@@ -795,10 +1402,10 @@
 	
 	\paragraph{1. 一阶奇点}
 	设 $a$ 为 $f(z)$ 的一阶奇点。
-	\begin{align}
+	\begin{align*}
 		f(z) &= a_{-1} (z-a)^{-1} + a_0 + a_1 (z-a) + \cdots + a_n (z-a)^n + \cdots \\
 		(z-a) f(z) &= a_{-1} + a_0 (z-a) + a_1 (z-a)^2 + \cdots + a_{n+1} (z-a)^n + \cdots
-	\end{align}
+	\end{align*}
 	取极限：
 	\begin{equation}
 		\lim_{z \to a} (z-a) f(z) = a_{-1} = \Res_{z=a} f(z)
@@ -806,40 +1413,40 @@
 	
 	\paragraph{2. 二阶奇点}
 	设 $a$ 为 $f(z)$ 的二阶奇点。
-	\begin{align}
+	\begin{align*}
 		f(z) &= a_{-2} (z-a)^{-2} + a_{-1} (z-a)^{-1} + a_0 + \cdots \\
 		 (z-a)^2 f(z) &= a_{-2} + a_{-1} (z-a) + a_0 (z-a)^2 + \cdots
-	\end{align}
+	\end{align*}
 	求导：
-	\begin{equation}
+	\begin{equation*}
 		\frac{\diff}{\diff z} [(z-a)^2 f(z)] = a_{-1} + 2a_0 (z-a) + \cdots + n \cdot a_{n-2} (z-a)^{n-1} + \cdots
-	\end{equation}
+	\end{equation*}
 	取极限：
-	\begin{equation}
+	\begin{equation*}
 		\lim_{z \to a} \frac{\diff}{\diff z} [(z-a)^2 f(z)] = a_{-1} = \Res(f, a)
-	\end{equation}
+	\end{equation*}
 	
 	\paragraph{3. 三阶奇点}
 	设 $a$ 为三阶奇点。
-	\begin{align}
+	\begin{align*}
 		f(z) &= a_{-3} (z-a)^{-3} + a_{-2} (z-a)^{-2} + a_{-1} (z-a)^{-1} + \cdots \\
 		(z-a)^3 f(z) &= a_{-3} + a_{-2} (z-a) + a_{-1} (z-a)^2 + \cdots
-	\end{align}
+	\end{align*}
 	求二阶导：
-	\begin{equation}
+	\begin{equation*}
 		\lim_{z \to a}\frac{\diff^2}{\diff z^2} [(z-a)^3 f(z)] = 2a_{-1} 
-	\end{equation}
+	\end{equation*}
 	
 	\paragraph{4. 四阶奇点}
 	设 $a$ 为四阶奇点。
-	\begin{align}
+	\begin{align*}
 		f(z) &= a_{-4} (z-a)^{-4} + \cdots + a_{-1} (z-a)^{-1} + \cdots \\
 		(z-a)^4 f(z) &= a_{-4} + \cdots + a_{-1} (z-a)^3 + \cdots
-	\end{align}
+	\end{align*}
 	求三阶导：
-	\begin{equation}
+	\begin{equation*}
 		\lim_{z \to a}\frac{\diff^3}{\diff z^3} [(z-a)^4 f(z)] = 3 \cdot 2 \cdot 1 \cdot a_{-1}
-	\end{equation}
+	\end{equation*}
 	
 \begin{theorem}[高阶极点留数公式]
 	综上所述，由数学归纳法可得：若 $a$ 为 $f(z)$ 的 $n$ 阶极点，则其留数计算公式为：
@@ -850,43 +1457,92 @@
 
 	
 	\begin{example}
-		求 $\int_{-\infty}^{+\infty} \frac{1}{1+x^2} \diff x = A$。
+		求 $\int_{-\infty}^{+\infty} \frac{1}{1+x^2} \diff x = A$
 		
 		设 $f(z) = \frac{1}{1+z^2}$。
 		取围道 $C = C_1 + C_2$，其中 $C_1$ 为实轴 $[-R, R]$，$C_2$ 为上半圆弧。
+		
+		\begin{figure}[h]
+			\centering
+			\begin{tikzpicture}[scale=1.2]
+				% --- 定义箭头样式 ---
+				\tikzset{
+					midarrow/.style={
+						decoration={markings, mark=at position 0.55 with {\arrow{>}}},
+						postaction={decorate}
+					}
+				}
+				
+				% 定义半径
+				\def\R{2.5}
+				
+				% --- 1. 区域填充 (围道内部) ---
+				\fill[blue!5] (\R,0) arc (0:180:\R) -- cycle;
+				
+				% --- 2. 坐标轴 ---
+				\draw[->, gray] (-\R-0.8,0) -- (\R+0.8,0) node[right, black] {Re};
+				\draw[->, gray] (0,-1.5) -- (0,\R+0.5) node[above, black] {Im};
+				
+				% --- 3. 绘制围道 ---
+				
+				% C1: 实轴段 [-R, R]
+				\draw[thick, midarrow] (-\R,0) -- (\R,0) node[pos=0.7, below] {$C_1$};
+				
+				% C2: 上半圆弧
+				\draw[thick, midarrow] (\R,0) arc (0:180:\R) node[midway, above right] {$C_2$};
+				
+				% --- 4. 绘制奇点 ---
+				% z = i (在围道内)
+				\filldraw[red] (0,1) circle (2pt) node[right, black] {$i$};
+				
+				% z = -i (在围道外，作对比)
+				\filldraw[red] (0,-1) circle (2pt) node[right, black] {$-i$};
+				
+				% --- 5. 坐标与标注 ---
+				\draw (\R, 0.1) -- (\R, -0.1) node[below] {$R$};
+				\draw (-\R, 0.1) -- (-\R, -0.1) node[below] {$-R$};
+				\node[below left] at (0,0) {$O$};
+				
+				% 整体围道标签
+				\node at (120:\R+0.3) {$C$};
+				
+			\end{tikzpicture}
+			\caption{积分围道示意图：包含上半平面极点 $i$ 的半圆围道}
+			\label{fig:integral_1_over_1_plus_z2}
+		\end{figure}
+		
 		\begin{equation}
 			\oint_C f(z) \diff z = 2\pi i \Res(f, i)
 		\end{equation}
-		\begin{equation}
+		\begin{equation*}
 			\oint_C = A + \int_{C_2} = 2\pi i \Res(f, i)
-		\end{equation}
+		\end{equation*}
 		
 		ML 不等式：$\int_C f(z) \diff z \le \int_C |f(z)| |\diff z| \le ML$。
 		其中 $M = |f(z)|_{max}$ (在路径上)，$L = \int_C |\diff z|$ (曲线长度)。
 		
 		在 $|z| = R$ 上：
 		由 $|A+B| \ge ||A| - |B||$ (两边之差小于第三边)：
-		\begin{equation}
+		\begin{equation*}
 			|1+z^2| \ge |z^2| - 1 = R^2 - 1
-		\end{equation}
-		\begin{equation}
+		\end{equation*}
+		\begin{equation*}
 			\therefore \left|\frac{1}{1+z^2}\right| \le \frac{1}{R^2-1}
-		\end{equation}
+		\end{equation*}
 		
 		计算积分极限：
-		\begin{equation}
+		\begin{equation*}
 			 \int_{C_2} f(z) \diff z \le \lim_{R \to \infty} \frac{\pi R}{R^2-1} = 0
-		\end{equation}
+		\end{equation*}
 		
 		因此：
-		\begin{equation}
+		\begin{equation*}
 			\int_{-\infty}^{+\infty} \frac{1}{1+x^2} \diff x = A = 2\pi i \cdot \Res(f, i)
-		\end{equation}
+		\end{equation*}
 		$z=i$ 是一阶极点：
-		\begin{align}
-			&= 2\pi i \cdot \lim_{z \to i} (z-i) \frac{1}{(z-i)(z+i)} \\
-			&= 2\pi i \cdot \frac{1}{2i} = \pi
-		\end{align}
+		\begin{align*}
+			&= 2\pi i \cdot \lim_{z \to i} (z-i) \frac{1}{(z-i)(z+i)} = 2\pi i \cdot \frac{1}{2i} = \pi
+		\end{align*}
 	\end{example}
 	
 	\subsubsection{推论 2：分式函数一阶奇点的留数}
@@ -904,16 +1560,16 @@
 	\end{theorem}
 	
 	\begin{proof}
-	\begin{align}
+	\begin{align*}
 		\Res(f, a) &= \lim_{z \to a} (z-a) f(z) = \lim_{z \to a} (z-a) \frac{P(z)}{Q(z)} \\
 		&= \lim_{z \to a} P(z) \cdot \frac{z-a}{Q(z) - Q(a)} \\
 		&= \lim_{z \to a} P(z) \cdot \frac{1}{\frac{Q(z)-Q(a)}{z-a}} \\
 		&= \lim_{z \to a} \frac{P(z)}{Q'(a)} = \frac{P(a)}{Q'(a)}
-	\end{align}
+	\end{align*}
 	或者用洛必达法则：
-	\begin{equation}
+	\begin{equation*}
 		\Res(f, a) = \lim_{z \to a} \frac{P(z) \cdot (z-a)}{Q(z)} = \lim_{z \to a} \frac{P'(z)(z-a) + P(z)}{Q'(z)} = \frac{P(a)}{Q'(a)}
-	\end{equation}
+	\end{equation*}
 \end{proof}
 
 \begin{remark}
@@ -921,7 +1577,7 @@
 $ Q'(a)$ 存在, P(z) 在 $ a $ 点连续.若两个都解析，$Q'(a) $ 必存在，$P(z) $在 $ a $ 点必连续
 \end{remark}
 
-	\subsection{用留数计算贝塞尔问题}
+	\subsection{用留数计算巴塞尔问题}
 	
 	\begin{example}
 		计算 $\frac{1}{1^2} + \frac{1}{2^2} + \frac{1}{3^2} + \cdots = \sum_{n=1}^{\infty} \frac{1}{n^2} = ?$
@@ -1016,38 +1672,38 @@ $ Q'(a)$ 存在, P(z) 在 $ a $ 点连续.若两个都解析，$Q'(a) $ 必存�
 			路径长度 $L = 8(N + \frac{1}{2})$。
 			在路径上，$|z|_{min} = N + \frac{1}{2} > N$，故 $|\frac{1}{z^2}| < \frac{1}{N^2}$。
 			又 $|\frac{1}{\tan \pi z}|$ 在 $L$ 上有界，即 $|\frac{1}{\tan \pi z}| < M$。
-			\begin{equation}
+			\begin{equation*}
 				 \oint_{C_N} f(z) \diff z \le \lim_{N \to \infty} \frac{8M(N+\frac{1}{2})}{N^2} \to 0
-			\end{equation}
+			\end{equation*}
 			
 			\textbf{留数计算：}
 			$f(z) = \frac{\cos \pi z / z^2}{\sin \pi z} = \frac{P(z)}{Q(z)}$。
 			
 			1. 当 $n \neq 0$ 时：
-			\begin{equation}
+			\begin{equation*}
 				\Res(f, n) = \frac{P(n)}{Q'(n)} = \frac{\cos \pi n / n^2}{\pi \cdot \cos(\pi n)} = \frac{1}{\pi n^2}
-			\end{equation}
-			\begin{equation}
+			\end{equation*}
+			\begin{equation*}
 				 \sum_{-\infty}^{-1} \Res(f, n) + \sum_{1}^{+\infty} \Res(f, n) = \sum_{-\infty}^{-1} \frac{1}{\pi n^2} + \sum_{1}^{+\infty} \frac{1}{\pi n^2} = 2 \sum_{1}^{+\infty} \frac{1}{\pi n^2}
-			\end{equation}
+			\end{equation*}
 			（注：若构造 $\frac{1}{n^3}, \frac{1}{n^4}$ 此类，则设 $f(z) = \frac{\cos \pi z / z^4}{\sin \pi z}$，其留数为 $\frac{1}{\pi n^4}$）。
 			
 			2. 当 $n=0$ 时（三阶奇点，通过洛朗展开看 $a_{-1}$）：
 			$f(z) = \frac{\cos \pi z}{z^2 \cdot \sin \pi z}$。
 			
 			展开 $\sin \pi z$：
-			\begin{align}
+			\begin{align*}
 				\sin \pi z &= \frac{e^{i\pi z} - e^{-i\pi z}}{2i} = \frac{\sum_{n=0}^{\infty} \frac{1}{n!} (i\pi z)^n - \sum_{n=0}^{\infty} \frac{1}{n!} (-i\pi z)^n}{2i} \\
 				&= \frac{2i\pi z + \frac{1}{3!} 2 (i\pi z)^3 + \frac{1}{5!} 2 (i\pi z)^5 + \cdots}{2i} \\
 				&= \pi z - \frac{1}{3!} (\pi z)^3 + \frac{1}{5!} (\pi z)^5 - \frac{1}{7!} (\pi z)^7 + \cdots
-			\end{align}
+			\end{align*}
 			
 			展开 $\cos \pi z$：
-			\begin{align}
+			\begin{align*}
 				\cos \pi z &= \frac{e^{i\pi z} + e^{-i\pi z}}{2} = \frac{\sum_{n=0}^{\infty} \frac{1}{n!} (i\pi z)^n + \sum_{n=0}^{\infty} \frac{1}{n!} (-i\pi z)^n}{2} \\
 				&= \frac{2 + \frac{1}{2!} 2 (i\pi z)^2 + \frac{1}{4!} 2 (i\pi z)^4 + \cdots}{2} \\
 				&= 1 - \frac{1}{2!} (\pi z)^2 + \frac{1}{4!} (\pi z)^4 - \frac{1}{6!} (\pi z)^6 + \cdots
-			\end{align}
+			\end{align*}
 			
 			\begin{remark}
 				常会犯的错误：$\frac{\sum A_n z^n}{\sum B_n z^n} \neq \sum \frac{A_n}{B_n} z^n$。必须用柯西乘积。
@@ -1075,24 +1731,25 @@ $ Q'(a)$ 存在, P(z) 在 $ a $ 点连续.若两个都解析，$Q'(a) $ 必存�
 			\end{itemize}
 			
 			代入 $a_{-3}$：
-			\begin{align}
+			\begin{align*}
 				a_{-1} \cdot \pi + \frac{1}{\pi} \cdot (-\frac{\pi^3}{6}) &= -\frac{\pi^2}{2} \\
 				a_{-1} &= -\frac{\pi}{3}
-			\end{align}
+			\end{align*}
 			（注：$a_{-2}, a_0, \cdots$ 为 0，因为偶函数）。
 			
-			\textbf{最后求解：}
-			\begin{equation}
+			\begin{equation*}
 				\Res(f, 0) = a_{-1} = -\frac{\pi}{3}
-			\end{equation}
+			\end{equation*}
 			根据留数定理，总积分（趋于0）等于所有留数之和：
-			\begin{align}
+			\begin{align*}
 				0 &= \Res(f, 0) + \sum_{n \neq 0} \Res(f, n) \\
 				0 &= -\frac{\pi}{3} + \frac{2}{\pi} \sum_{n=1}^{\infty} \frac{1}{n^2} \\
 	 \sum_{n=1}^{\infty} \frac{1}{n^2} &= \frac{\pi^2}{6}
-			\end{align}
+			\end{align*}
 		\end{solution}
 	\end{example}
+	
+	\newpage
 	
 	\section{积分引理与应用}
 	
@@ -1170,16 +1827,16 @@ $ Q'(a)$ 存在, P(z) 在 $ a $ 点连续.若两个都解析，$Q'(a) $ 必存�
 		\end{equation}
 		
 		计算 $I_1$：
-		\begin{align}
+		\begin{align*}
 			I_1 &= \lim_{\varepsilon \to 0} \int_{C_\varepsilon} \frac{g(z)}{z-a} \diff z \le \lim_{\varepsilon \to 0} \frac{|g(z)|_{max}}{\varepsilon} \cdot \varepsilon \cdot (\theta_2 - \theta_1) \\
 			&= \lim_{z \to a} |g(z)| \cdot (\theta_2 - \theta_1) = 0
-		\end{align}
+		\end{align*}
 		
 		计算 $I_2$：
-		\begin{align}
+		\begin{align*}
 			I_2 &= \lim_{\varepsilon \to 0} \int_{C_\varepsilon} \frac{\lambda}{z-a} \diff z = \int_{\theta_1}^{\theta_2} \frac{\lambda}{\varepsilon \cdot e^{i\theta}} \cdot \varepsilon \cdot e^{i\theta} \cdot i \cdot \diff \theta \\
 			&= \lambda i \int_{\theta_1}^{\theta_2} \diff \theta = \lambda i \cdot (\theta_2 - \theta_1)
-		\end{align}
+		\end{align*}
 		
 		当 $a$ 是 $f(z)$ 的一阶奇点时，$\lambda = \Res(f, a)$
 		\begin{equation}
@@ -1330,12 +1987,12 @@ $ Q'(a)$ 存在, P(z) 在 $ a $ 点连续.若两个都解析，$Q'(a) $ 必存�
 		
 
 		
-		\begin{align}
+		\begin{align*}
 			|I_R| &= \left|\int_0^{\pi} f(z) e^{iaz} \diff z\right| \\
 			&= \left|\int_0^{\pi} f(Re^{i\theta}) \cdot e^{ia(R \cdot \cos \theta + i R \sin \theta)} \cdot i \cdot R e^{i\theta} \diff \theta\right| \\
 			&\le \int_0^{\pi} |f(Re^{i\theta})| \cdot |e^{iaR \cdot \cos \theta}| \cdot |e^{-aR \sin \theta}| \cdot R \cdot \diff \theta \\
 			&\le M_R \cdot R \cdot \int_0^{\pi} e^{-aR \sin \theta} \diff \theta
-		\end{align}
+		\end{align*}
 		
 		利用对称性 $\int_0^{\pi} e^{-aR \sin \theta} \diff \theta = 2 \int_0^{\frac{\pi}{2}} e^{-aR \sin \theta} \diff \theta$。
 		
@@ -1385,22 +2042,19 @@ $ Q'(a)$ 存在, P(z) 在 $ a $ 点连续.若两个都解析，$Q'(a) $ 必存�
 			\label{fig:jordan_inequality}
 		\end{figure}
 		
-		\begin{align}
-			|I_R| &\le M_R \cdot R \cdot 2 \int_0^{\frac{\pi}{2}} e^{-aR \sin \theta} \diff \theta \\
-			&\le M_R \cdot R \cdot 2 \cdot \int_0^{\frac{\pi}{2}} e^{-aR \frac{2}{\pi} \theta} \diff \theta
-		\end{align}
+		\begin{align*}
+			|I_R| &\le M_R \cdot R \cdot 2 \int_0^{\frac{\pi}{2}} e^{-aR \sin \theta} \diff \theta   \le    M_R \cdot R \cdot 2 \cdot \int_0^{\frac{\pi}{2}} e^{-aR \frac{2}{\pi} \theta} \diff \theta
+		\end{align*}
 		
 		计算积分：
-		\begin{align}
-			\int_0^{\frac{\pi}{2}} e^{-aR \frac{2}{\pi} \theta} \diff \theta &= - \frac{1}{aR \frac{2}{\pi}} e^{-aR \frac{2}{\pi} \theta} \bigg|_0^{\frac{\pi}{2}} \\
-			&= \frac{-\pi}{2aR} \left(e^{-aR} - 1\right) \\
-			&= \frac{\pi}{2aR} (1 - e^{-aR})
-		\end{align}
+		\begin{align*}
+			\int_0^{\frac{\pi}{2}} e^{-aR \frac{2}{\pi} \theta} \diff \theta = - \frac{1}{aR \frac{2}{\pi}} e^{-aR \frac{2}{\pi} \theta} \bigg|_0^{\frac{\pi}{2}} = \frac{-\pi}{2aR} \left(e^{-aR} - 1\right) = \frac{\pi}{2aR} (1 - e^{-aR})
+		\end{align*}
 		
 		代回不等式：
-		\begin{equation}
+		\begin{equation*}
 			|I_R| \le M_R \cdot R \cdot 2 \cdot \frac{\pi}{2aR} (1 - e^{-aR}) \le \frac{M_R \cdot \pi}{a}
-		\end{equation}
+		\end{equation*}
 		当 $R \to \infty$ 时，$M_R \to 0$，故 $|I_R| \to 0$。
 	\end{proof}
 	
@@ -1413,21 +2067,17 @@ $ Q'(a)$ 存在, P(z) 在 $ a $ 点连续.若两个都解析，$Q'(a) $ 必存�
 由 Jordan 引理可得 $\int_{C_4} = 0$。
 
 在 $C_2$（小弧）上：
-\begin{align}
-	\int_{C_2} &= i \cdot (0 - \pi) \cdot \Res(f, 0) \\
-	&= -\pi i \cdot \lim_{z \to 0} (z-0) \frac{e^{iz}}{z-0} \\
-	&= -\pi i \cdot (1) = -\pi i
-\end{align}
+\begin{align*}
+	\int_{C_2} &= i \cdot (0 - \pi) \cdot \Res(f, 0) = -\pi i \cdot \lim_{z \to 0} (z-0) \frac{e^{iz}}{z-0}= -\pi i \cdot (1) = -\pi i
+\end{align*}
 
 由柯西定理（围道内无奇点）：
-\begin{equation}
+\begin{equation*}
 	\oint_C f(z) \diff z = \int_{C_1+C_3} + \int_{C_2} + \int_{C_4} = 0
-\end{equation}
-
-\begin{align}
-	\int_{C_1+C_3} =  \int_{-\infty}^{+\infty} \frac{e^{ix}}{x} \diff x &= - \int_{C_2} - \int_{C_4} \\
-	&= -(-\pi i) - 0 = \pi i
-\end{align}
+\end{equation*}
+\begin{align*}
+	\int_{C_1+C_3} =  \int_{-\infty}^{+\infty} \frac{e^{ix}}{x} \diff x = - \int_{C_2} - \int_{C_4} = -(-\pi i) - 0 = \pi i
+\end{align*}
 
 \begin{equation}
 	\int_{-\infty}^{+\infty} \frac{e^{ix}}{x} \diff x = \pi i
