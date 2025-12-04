@@ -1,0 +1,1516 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[UTF8]{ctex}
+\usepackage{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{mathtools,bm}
+\usepackage{empheq}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{caption}
+\usepackage{enumitem}
+\usepackage{chngcntr}
+\usepackage{tikz}
+\usetikzlibrary{decorations.markings, arrows.meta, shapes.geometric, calc}
+\usepackage{fancyhdr} 
+
+% ========== 页面布局 ==========
+\geometry{left=2.5cm,right=2.5cm,top=2.5cm,bottom=2.5cm}
+\setlength{\parskip}{0.5em}
+\renewcommand{\baselinestretch}{1.2}
+
+% ========== 页眉页脚设置 ==========
+\fancypagestyle{mymain}{%
+	\fancyhf{} 
+	\fancyhead[L]{\kaishu\leftmark}  
+	\fancyhead[R]{\kaishu\rightmark} 
+	\fancyfoot[C]{\thepage}          
+	\renewcommand{\headrulewidth}{0.4pt} 
+	\renewcommand{\footrulewidth}{0pt}   
+}
+
+\pagestyle{plain}
+
+% ========== 数学命令 ==========
+\newcommand{\diff}{\mathop{}\!\mathrm{d}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\Res}{Res} 
+\DeclareMathOperator{\sgn}{sgn}
+
+% ========== 编号系统 ==========
+\numberwithin{subsection}{section}
+\numberwithin{subsubsection}{subsection}
+\counterwithin{equation}{section} 
+
+% ========== 定理环境 ==========
+\theoremstyle{definition}
+\newtheorem{definition}{定义}[section]
+\newtheorem{example}{例题}[section]
+
+\theoremstyle{plain}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{solution}{解}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{注记}
+\newtheorem{verification}{验证}
+
+% 加载hyperref包
+\usepackage[colorlinks=true,urlcolor=red, linkcolor=black]{hyperref}
+
+% ========== 文档信息 ==========
+\title{复分析讲义}
+\author{Albert Chen}
+\date{2025年12月3日}
+
+\begin{document}
+	
+	\maketitle
+	
+	\newpage
+	\tableofcontents
+	\newpage
+	
+	\pagestyle{mymain}
+	
+	\section{洛朗级数 (Laurent Series)}
+	
+	\subsection{复变函数级数的收敛性}
+	
+	\begin{definition}[点态收敛]
+		对 $\forall x_0 \in X$, $\forall \varepsilon > 0$, 都 $\exists N$, 当 $n > N$ 时，满足：
+		\begin{equation}
+			|f_n(x_0) - f(x_0)| < \varepsilon
+		\end{equation}
+		此即点态收敛。
+		\begin{remark}
+			对于每个 $x_0$ 的 $\varepsilon$ 都有一个 $N$，故 $N$ 与 $x_0, \varepsilon$ 都相关，即 $N(\varepsilon, x)$。
+		\end{remark}
+	\end{definition}
+	
+	\begin{definition}[一致收敛]
+		若 $\forall \varepsilon > 0$, $\exists N$, 当 $n > N$ 时，对\textbf{所有} $x$ 都满足：
+		\begin{equation}
+			|f_n(x) - f(x)| < \varepsilon
+		\end{equation}
+		此即一致收敛（依无穷范数收敛）。
+		\begin{remark}
+			每个 $\varepsilon$ 都有一个 $N$（且该 $N$ 让所有 $x$ 都满足），故 $N$ 只与 $\varepsilon$ 相关，即 $N(\varepsilon)$。
+		\end{remark}
+	\end{definition}
+	
+	\subsection{洛朗级数的引入}
+	
+	\subsubsection{引例}
+	考虑函数 $f(z) = \frac{1}{1-z}$。
+	该函数在 $z \neq 1$ 处处处解析（$z=1$ 为奇点）。
+	
+	\paragraph{1. 泰勒展开（圆盘内）}
+	$f(z)$ 在 $|z| < 1$ 处的泰勒展开为：
+	\begin{equation}
+		f(z) = \frac{1}{1-z} = 1 + z + z^2 + \cdots + z^n + \cdots = \sum_{n=0}^{\infty} z^n
+	\end{equation}
+几何级数要收敛，$	\lim_{n \to +\infty} z^n = 0$，即$|z|<1$
+
+	$\therefore f(z)$ 在 $|z|<1$ 处幂级数收敛（幂级数正项展开）。
+	
+	\paragraph{2. 洛朗展开（圆盘外）}
+	我们还想在 $|z|>1$ 处展开。
+	故对函数做如下变形：
+	\begin{align}
+		f(z) &= \frac{1}{1-z} = \frac{1}{z(\frac{1}{z} - 1)} = - \frac{1}{z} \cdot \frac{1}{1 - \frac{1}{z}} \\
+		&= - \frac{1}{z} \cdot \left( 1 + \left(\frac{1}{z}\right)^1 + \left(\frac{1}{z}\right)^2 + \cdots + \left(\frac{1}{z}\right)^n + \cdots \right) \\
+		&= - \left( z^{-1} + z^{-2} + z^{-3} + \cdots + z^{-n} + \cdots \right)
+	\end{align}
+	该几何级数的收敛域为 $|\frac{1}{z}| < 1 \implies |z| > 1$（幂级数负项展开）。
+	
+\begin{figure}[h]
+	\centering
+	\begin{tikzpicture}[scale=1.6]
+		% --- 定义颜色 ---
+		\definecolor{innerColor}{RGB}{225, 245, 255} % 更淡的蓝
+		\definecolor{outerColor}{RGB}{255, 245, 230} % 更淡的橙
+		
+		% --- 1. 区域填充 ---
+		
+		% 外部区域 (|z|>1)
+		\fill[outerColor, even odd rule] (0,0) circle (2.8) (0,0) circle (1);
+		
+		% 内部区域 (|z|<1)
+		\fill[innerColor] (0,0) circle (1);
+		
+		% --- 2. 坐标轴 ---
+		% 轴线画在填充层之上
+		\draw[->, gray!80] (-2.5,0) -- (3,0) node[right, black] {Re};
+		\draw[->, gray!80] (0,-2.5) -- (0,2.5) node[above, black] {Im};
+		
+		% --- 3. 边界与奇点 ---
+		
+		% 单位圆边界
+		\draw[thick, dashed, blue!60!black] (0,0) circle (1);
+		
+		% 奇点 z=1 (关键点)
+		\filldraw[red] (1,0) circle (2pt) node[below right, black, font=\small] {$z=1$ (奇点)};
+		
+		% 原点 (稍微移开一点位置，避免和文字打架)
+		\filldraw[black] (0,0) circle (1pt) node[below right, gray, font=\scriptsize, xshift=1pt] {$0$};
+		
+		% --- 4. 文字标注 (关键修改：分区布局) ---
+		
+		% --- 内部区域 (左侧布局，避开右侧奇点) ---
+		% 左上：区域描述
+		\node[align=center, blue!40!black, font=\small] at (-0.5, 0.4) {
+			\textbf{圆盘内}\\
+			$|z| < 1$
+		};
+		% 左下：公式
+		\node[align=center, blue!60!black, font=\small] at (-0.5, -0.5) {
+			泰勒展开\\
+			$\displaystyle \sum_{n=0}^{\infty} z^n$
+		};
+		
+		% --- 外部区域 (右侧布局) ---
+		% 右上：区域描述
+		\node[align=center, orange!40!black] at (1.8, 1.5) {
+			\textbf{圆盘外}\\
+			$|z| > 1$
+		};
+		% 右下：公式
+		\node[align=center, orange!60!black] at (1.8, -1.5) {
+			洛朗展开\\
+			$\displaystyle -\sum_{n=1}^{\infty} z^{-n}$
+		};
+		
+		% --- 5. 半径标注 ---
+		% 放在右上象限，避开文字
+		\draw[->, blue!80!black] (0,0) -- (60:1) node[midway, fill=innerColor, inner sep=0.5pt, font=\scriptsize] {$R=1$};
+		
+	\end{tikzpicture}
+	\caption{函数 $f(z)=\frac{1}{1-z}$ 的泰勒展开与洛朗展开区域示意图}
+	\label{fig:laurent_example_1_over_1_minus_z}
+\end{figure}
+
+		综上，洛朗级数的一般形式为：
+		\begin{equation}
+			f(z) = \sum_{-\infty}^{+\infty} a_n (z - z_0)^n
+		\end{equation}
+		\begin{remark}	其中系数 $a_n = \frac{f^{(n)}(z_0)}{n!}$ 仅对 $n \in \mathbb{N}$ 成立（泰勒级数），对于负项系数我们还不知道。
+		
+		洛朗展开的特点(在下文多孤立奇点的洛朗展开会详细说明)：
+		\begin{itemize}
+			\item 在奇点内解析（小圆盘）：泰勒展开（正部）。
+			\item 在奇点外即大圆盘外（解析）：负部展开。
+			\item 那有两个孤立奇点 $S_1, S_2$，则 $S_1$ 奇点与 $S_2$ 奇点之间的圆环应该既有正部也有负部。
+		\end{itemize}
+	\end{remark}
+	
+	\subsection{洛朗级数的系数}
+	
+	\subsubsection{正交性}
+	我们需要计算积分 $\oint_C \frac{1}{(z - z_0)^{n+1}} \diff z$，其中 $n \in \mathbb{Z}$。
+	
+	设 $z - z_0 = r \cdot e^{i\theta}$，则 $\diff z = i \cdot r \cdot e^{i\theta} \diff \theta$。
+	代入积分式：
+	\begin{align}
+		\oint_C \frac{1}{(z - z_0)^{n+1}} \diff z &= \oint_C \frac{i \cdot r \cdot e^{i\theta}}{r^{n+1} \cdot e^{i\theta(n+1)}} \diff \theta \\
+		&= \frac{i}{r^n} \oint_C e^{-in\theta} \diff \theta
+	\end{align}
+	
+	分情况讨论：
+	\begin{enumerate}
+		\item 当 $n=0$ 时：
+		\begin{equation}
+			\oint_C \frac{1}{z - z_0} \diff z = \oint_C i \diff \theta = \int_{-\pi}^{\pi} i \diff \theta = 2\pi i
+		\end{equation}
+		
+		\item 当 $n > 0$ 时：
+		\begin{align}
+			\oint_C e^{-in\theta} \diff \theta &= \int_{-\pi}^{\pi} e^{-in\theta} \diff \theta = \frac{e^{-in\theta}}{-in} \bigg|_{-\pi}^{\pi} \\
+			&= - \frac{1}{in} (e^{-i\pi n} - e^{i\pi n}) \\
+			&= - \frac{1}{in} \cdot (-2i) \cdot \sin(\pi n) = 0
+		\end{align}
+		
+		\item 当 $n < 0$ 时：
+		此时 $n+1 \le 0$。设 $-(n+1) = k$，则 $k \ge 0$。
+		\begin{equation}
+			\oint_C (z - z_0)^{-(n+1)} \diff z = \oint_C (z - z_0)^k \diff z
+		\end{equation}
+		由于 $(z - z_0)^k$ 在全平面解析，由柯西积分定理可知上式积分为0.
+
+	\end{enumerate}
+	
+	\begin{lemma}[正交性]
+		\begin{equation} \label{eq:orthogonality}
+			\oint_C \frac{1}{(z - z_0)^{n+1}} \diff z = 
+			\begin{cases}
+				2\pi i, & n=0 \\
+				0, & n \neq 0,n \in \mathbb{Z}
+			\end{cases}
+		\end{equation}
+		
+	\end{lemma}
+	
+	\subsubsection{系数公式}
+	假设 $f(z)$ 可展开为洛朗级数，两边同时除以 $(z-z_0)^{n+1}$ 并积分：
+	\begin{equation}
+		\oint_C \frac{f(z)}{(z - z_0)^{n+1}} \diff z = \sum_{-\infty}^{+\infty} a_k \cdot \oint_C (z - z_0)^{k-n-1} \diff z
+	\end{equation}
+	这里 $n$ 为固定数，$n \in \mathbb{Z}$。根据正交性引理 \eqref{eq:orthogonality}：
+	\begin{equation}
+		\oint_C (z - z_0)^{k-n-1} \diff z = 
+		\begin{cases}
+			2\pi i, & k=n \\
+			0, & k \neq n
+		\end{cases}
+	\end{equation}
+	代回级数积分式：
+	\begin{equation}
+		\oint_C \frac{f(z)}{(z - z_0)^{n+1}} \diff z = 2\pi i \cdot a_k = 2\pi i \cdot a_n
+	\end{equation}
+	从而得到洛朗级数的系数公式：
+	\begin{equation} \label{eq:laurent_coeff}
+		a_n = \frac{1}{2\pi i} \oint_C \frac{f(z)}{(z - z_0)^{n+1}} \diff z
+	\end{equation}
+	
+	\subsubsection{系数计算的泛函分析视角,弧度制的洛朗级数就是傅里叶级数}
+	从泛函内积的角度去看系数（可看出弧度制的洛朗级数就是傅里叶级数）。
+	
+	定义复变函数内积：
+	\begin{equation}
+		<f(z), g(z)> = \int_0^{2\pi} f(\theta) \cdot \overline{g(\theta)} \cdot \diff \theta
+	\end{equation}
+	
+	设 $f(z) = \sum_{-\infty}^{+\infty} a_n \cdot (z - z_0)^n$。
+	令 $z - z_0 = R \cdot e^{i\theta}$，则：
+	\begin{align}
+		(z - z_0)^n &= R^n \cdot e^{in\theta} \\
+		\overline{(z - z_0)^n} &= R^n \cdot e^{-in\theta}
+	\end{align}
+	级数变为：
+	\begin{equation}
+		f(z) = \sum_{-\infty}^{+\infty} a_n \cdot R^n \cdot e^{in\theta}
+	\end{equation}
+	这即是傅里叶级数形式，系数为 $a_n \cdot R^n$。利用正交性求系数：
+	\begin{align}
+		a_n \cdot R^n &= \frac{<f(z), e^{in\theta}>}{<e^{in\theta}, e^{in\theta}>} \\
+		&= \frac{\int_0^{2\pi} f(z)  \cdot e^{-in\theta} \diff \theta}{\int_0^{2\pi}  e^{in\theta}  \cdot e^{-in\theta} \diff \theta} \\
+		&= \frac{\int_0^{2\pi} f(z_0 + R \cdot e^{i\theta}) \cdot e^{-in\theta} \diff \theta}{2\pi } \\
+	\end{align}
+	\begin{remark}
+		这表明洛朗级数就是傅里叶级数展开。
+	\end{remark}
+	再利用换元 $\diff z = \diff(R e^{i\theta}) = R e^{i\theta} \cdot i \cdot \diff \theta $
+	\begin{align}
+		a_n &= \frac{\int_0^{2\pi} f(z_0 + R \cdot e^{i\theta})}{2\pi \cdot R^n \cdot e^{in\theta}} \diff \theta \\
+		&= \frac{\oint_C f(z)}{2\pi \cdot R^n \cdot e^{in\theta} \cdot (R \cdot e^{i\theta} \cdot i)} R \cdot e^{i\theta} \cdot i \cdot \diff \theta \\
+		&= \frac{\oint_C f(z)}{2\pi i \cdot (z - z_0)^{n+1}} \diff z
+	\end{align}
+	这与公式 \eqref{eq:laurent_coeff} 一致。
+	
+	\subsection{多孤立奇点的洛朗展开}
+	
+	\begin{remark}[关于展开区域划分的说明]
+		展开区域的形状取决于奇点 $S_k$ 到展开中心 $z_0$ 的距离分布。下文列表及图示基于 $z_0$ 为正则点（非奇点）且各奇点模长不等 的一般情形。
+		
+		需注意以下两种特殊情形：
+		\begin{enumerate}
+			\item \textbf{若 $z_0$ 本身是孤立奇点}：此时不存在泰勒展开的“圆盘”区域。第一个收敛区域变为去心邻域 $0 < |z-z_0| < r_1$（可视作内径为0的圆环），在此区域内直接进行洛朗展开。
+			\item \textbf{若多个奇点位于同一圆周上}（即 $|S_i - z_0| = |S_j - z_0|$）：这些奇点共同决定同一个收敛半径，原本被它们隔开的圆环区域会消失（如下文图\ref{fig:laurent_z1.5} 的例子）。
+		\end{enumerate}
+	\end{remark}
+	
+\begin{figure}[h]
+	\centering
+	\begin{tikzpicture}[scale=1]
+		% 定义半径变量，方便调整
+		\def\rOne{1.5}
+		\def\rTwo{3.0}
+		\def\rThree{4.5}
+		\def\rExt{5.5} % 用于绘制外部区域的视觉边界
+		
+		% --- 1. 区域填充 (使用不同颜色) ---
+		
+		% 外部区域 (灰色)
+		\fill[gray!10, even odd rule] (0,0) circle (\rExt) (0,0) circle (\rThree);
+		
+		% 第二个圆环 (橙色)
+		\fill[orange!10, even odd rule] (0,0) circle (\rThree) (0,0) circle (\rTwo);
+		
+		% 第一个圆环 (绿色)
+		\fill[green!10, even odd rule] (0,0) circle (\rTwo) (0,0) circle (\rOne);
+		
+		% 中心圆盘 (蓝色)
+		\fill[blue!10] (0,0) circle (\rOne);
+		
+		% --- 2. 绘制边界圆 (虚线表示开区间) ---
+		\draw[thick, dashed, gray!80] (0,0) circle (\rOne);
+		\draw[thick, dashed, gray!80] (0,0) circle (\rTwo);
+		\draw[thick, dashed, gray!80] (0,0) circle (\rThree);
+		% 外部视觉边界(仅装饰)
+		\draw[gray!30] (0,0) circle (\rExt);
+		
+		% --- 3. 绘制奇点 (关键：奇点在边界上) ---
+		% S1 决定 r1
+		\filldraw[red] (\rOne, 0) circle (2pt) node[right, black] {$S_1$};
+		% S2 决定 r2 (放在不同角度)
+		\filldraw[red] (120:\rTwo) circle (2pt) node[above left, black] {$S_2$};
+		% S3 决定 r3
+		\filldraw[red] (220:\rThree) circle (2pt) node[below left, black] {$S_3$};
+		
+		% 中心点
+		\filldraw[black] (0,0) circle (2pt) node[below left] {$z_0$};
+		
+		% --- 4. 标注半径 (箭头) ---
+		\draw[->] (0,0) -- (-30:\rOne) node[midway, fill=blue!10, inner sep=1pt, font=\scriptsize] {$r_1$};
+		\draw[->] (0,0) -- (-45:\rTwo) node[midway, fill=green!10, inner sep=1pt, font=\scriptsize] {$r_2$};
+		\draw[->] (0,0) -- (-60:\rThree) node[midway, fill=orange!10, inner sep=1pt, font=\scriptsize] {$r_3$};
+		
+		% --- 5. 区域文字说明 ---
+		
+		% 圆盘
+		\node[align=center, font=\scriptsize] at (0,0.6) {
+			\textbf{圆盘}\\
+			$|z-z_0|<r_1$\\
+			泰勒展开\\(全正幂)
+		};
+		
+		% 圆环 1
+		\node[align=center, font=\scriptsize] at (45:2.25) {
+			\textbf{圆环 1}\\
+			$S_1$ 负展开\\
+			其他正展开
+		};
+		
+		% 圆环 2
+		\node[align=center, font=\scriptsize] at (150:3.75) {
+			\textbf{圆环 2}\\
+			$S_1, S_2$ 负展开\\
+			其他正展开
+		};
+		
+		% 外部区域
+		\node[align=center, font=\scriptsize] at (0, 5.0) {
+			\textbf{外部区域} ($|z-z_0|>r_{max}$)\\
+			所有奇点均负幂展开
+		};
+		
+	\end{tikzpicture}
+	\caption{由孤立奇点分布决定的洛朗级数收敛区域划分}
+\end{figure}
+
+	孤立奇点决定了同心圆的边界(即收敛半径),收敛半径不再需要用系数代入公式求：
+	\begin{itemize}
+		\item \textbf{圆盘} $|z - z_0| < r_1$：这里没有孤立奇点。函数全纯。所以泰勒级数（全部正幂级数）。
+		\item \textbf{第一个圆环} $r_1 < |z - z_0| < r_2$：跨过第一个孤立奇点 $S_1$。必须用洛朗级数($S_1$负展开，其他奇点正展开)。
+		\item \textbf{第二个圆环} $r_2 < |z - z_0| < r_3$：跨过 $S_2$。另一个洛朗级数($S_1$和负$S_2$展开，其他孤立奇点正展开)。
+		\item $\vdots$
+		\item \textbf{外部区域} $|z - z_0| > r_{max}$：全部孤立奇点负幂级数展开。
+	\end{itemize}
+	
+	\begin{example}
+		$f(z) = \frac{1}{(z-1)(z-2)} = \frac{1}{z-2} - \frac{1}{z-1}$。
+		在 $z=0$ 处洛朗展开。
+		
+		\textbf{1. 圆盘内 $|z| < 1$：}
+		两个都按泰勒展开，凑几何级数。
+		\begin{align}
+			\frac{1}{z-2} &= \frac{1}{-2(1 - \frac{z}{2})} = -\frac{1}{2} \cdot \sum_{n=0}^{\infty} \left(\frac{z}{2}\right)^n = - \sum_{n=0}^{\infty} \left(\frac{1}{2}\right)^{n+1} z^n \\
+			\frac{1}{z-1} &= \frac{1}{-(1-z)} = - \sum_{n=0}^{\infty} z^n \\
+			 f(z) &=  - \sum_{n=0}^{\infty} \left(\frac{1}{2}\right)^{n+1} z^n - (- \sum_{n=0}^{\infty} z^n) \\
+			&= \sum_{n=0}^{\infty} z^n \left[1 - \left(\frac{1}{2}\right)^{n+1}\right]
+		\end{align}
+		
+		\textbf{2. 第一圆环 $1 < |z| < 2$：}
+		$S_1$ ($z=1$) 按负部展开，$S_2$ ($z=2$) 按正部展开。
+		\begin{align}
+			\frac{1}{z-1} &= \frac{1}{z(1 - \frac{1}{z})} = \frac{1}{z} \cdot \frac{1}{1 - \frac{1}{z}} = \frac{1}{z} \cdot \sum_{n=0}^{\infty} \left(\frac{1}{z}\right)^n = \sum_{n=1}^{\infty} \left(\frac{1}{z}\right)^n \\
+			 f(z) &= - \sum_{n=0}^{\infty} z^n \cdot \left(\frac{1}{2}\right)^{n+1} - \sum_{n=1}^{\infty} \left(\frac{1}{z}\right)^n
+		\end{align}
+		
+		\textbf{3. 圆盘外 $|z| > 2$：}
+		$S_1, S_2$ 都按负部展开。
+		\begin{align}
+			\frac{1}{z-2} &= \frac{1}{z} \frac{1}{1 - \frac{2}{z}} = \frac{1}{z} \cdot \sum_{n=0}^{\infty} \left(\frac{2}{z}\right)^n = \sum_{n=1}^{\infty} \left(\frac{1}{z}\right)^n \cdot 2^{n-1} \\
+			 f(z) &= \sum_{n=1}^{\infty} \left(\frac{1}{z}\right)^n \cdot 2^{n-1} - \sum_{n=1}^{\infty} \left(\frac{1}{z}\right)^n = \sum_{n=1}^{\infty} \left(\frac{1}{z}\right)^n \cdot (2^{n-1} - 1)
+		\end{align}
+	\end{example}
+	
+\begin{remark}	
+	如果是任意点展开，比如 $z=a$。则公式为 $\frac{1}{1 - (\frac{z-a}{b})} = \sum_{n=0}^{\infty} (\frac{z-a}{b})^n$.
+	
+		记住“小的量除以大的量”即 $(|z'| < 1)$.
+	\end{remark}
+	
+	\begin{example}
+		求 $f(z) = \frac{1}{z-2} - \frac{1}{z-1}$ 在 $z=3$ 处的洛朗展开。
+		
+		先做变形：
+		\begin{align}
+			\frac{1}{z-2} &= \frac{1}{z-3+1} = \frac{1}{1 - (-(z-3))} = \sum_{n=0}^{\infty} (3-z)^n \\
+			\frac{1}{z-1} &= \frac{1}{z-3+2} = \frac{1}{2 - (-(z-3))} = \frac{1}{2} \cdot \frac{1}{1 - (\frac{3-z}{2})} \\
+			&= \frac{1}{2} \cdot \sum_{n=0}^{\infty} \left(\frac{3-z}{2}\right)^n = \sum_{n=0}^{\infty} (3-z)^n \cdot \left(\frac{1}{2}\right)^{n+1}
+		\end{align}
+		其中正部展开的收敛域为 $|3-z| < 1 $ 和 $|3-z| < 2$。
+		
+			\begin{figure}[h]
+			\centering
+			\begin{tikzpicture}[scale=1.2]
+				% 坐标轴
+				\draw[->, gray] (-0.5,0) -- (5.5,0) node[right, black] {$x$};
+				\draw[->, gray] (0,-2.5) -- (0,2.5) node[above, black] {$y$};
+				
+				% 定义点
+				\coordinate (Z0) at (3,0);
+				\coordinate (S1) at (2,0);
+				\coordinate (S2) at (1,0);
+				
+				% --- 区域填充 ---
+				
+				% 外部区域 (>2)
+				\fill[gray!10, even odd rule] (Z0) circle (2.4) (Z0) circle (2);
+				
+				% 中间圆环 (1 < r < 2)
+				\fill[green!10, even odd rule] (Z0) circle (2) (Z0) circle (1);
+				
+				% 内部圆盘 (<1)
+				\fill[blue!10] (Z0) circle (1);
+				
+				% --- 边界 ---
+				\draw[dashed, blue!50!black] (Z0) circle (1);
+				\draw[dashed, green!50!black] (Z0) circle (2);
+				
+				% --- 关键点标注 ---
+				% 中心 z=3
+				\filldraw[black] (Z0) circle (1.5pt) node[below] {$z_0=3$};
+				
+				% 奇点 z=2
+				\filldraw[red] (S1) circle (1.5pt) node[below left, black] {$S_1=2$};
+				
+				% 奇点 z=1
+				\filldraw[red] (S2) circle (1.5pt) node[below left, black] {$S_2=1$};
+				
+				% --- 文字说明 ---
+				\node[blue!60!black, font=\scriptsize, align=center] at (3, 0.5) {圆盘\\$|z-3|<1$};
+				\node[green!40!black, font=\scriptsize, align=center] at (3, 1.5) {圆环\\$1<|z-3|<2$};
+				\node[gray!60!black, font=\scriptsize, align=center] at (3, 2.6) {外部\\$|z-3|>2$};
+				
+			\end{tikzpicture}
+			\caption{函数 $f(z)$ 在 $z=3$ 处的洛朗展开区域}
+		\end{figure}
+		
+		\textbf{1. 圆盘内 $|3-z| < 1$：}
+		$S_1, S_2$ 都按泰勒展开。
+		\begin{align}
+			f(z) &= \sum_{n=0}^{\infty} (3-z)^n - \sum_{n=0}^{\infty} (3-z)^n \cdot \left(\frac{1}{2}\right)^{n+1} \\
+			&= \sum_{n=0}^{\infty} (3-z)^n \cdot \left[1 - \left(\frac{1}{2}\right)^{n+1}\right]
+		\end{align}
+		
+		\textbf{2. 圆环 $1 < |3-z| < 2$：}
+		$S_1$ 按负级数展开，$S_2$ 按正级数展开。
+		\begin{align}
+			\frac{1}{z-2} &= \frac{1}{1 -(3-z)} = - \frac{1}{3-z} \cdot \frac{1}{1 - \frac{1}{3-z}} \\
+			&= - \frac{1}{3-z} \cdot \sum_{n=0}^{\infty} \left(\frac{1}{3-z}\right)^n = - \sum_{n=1}^{\infty} \left(\frac{1}{3-z}\right)^n \\
+			 f(z) &= - \sum_{n=1}^{\infty} \left(\frac{1}{3-z}\right)^n - \sum_{n=0}^{\infty} (3-z)^n \cdot \left(\frac{1}{2}\right)^{n+1}
+		\end{align}
+		
+		\textbf{3. 外部 $|3-z| > 2$：}
+		$S_1, S_2$ 均按负级数展开。
+		\begin{align}
+			\frac{1}{z-1} &= \frac{1}{2} \cdot \frac{1}{1 - (\frac{3-z}{2})}  \\
+			&= - \frac{1}{2}\cdot \frac{1}{\frac{3-z}{2}} \cdot \frac{1}{1 - (\frac{2}{3-z})}  = - \frac{1}{3-z} \cdot \sum_{n=0}^{\infty} \left(\frac{2}{3-z}\right)^n \\
+			&= - \sum_{n=1}^{\infty} \left(\frac{1}{3-z}\right)^n \cdot 2^{n-1} \\
+			 f(z) &= - \sum_{n=1}^{\infty} \left(\frac{1}{3-z}\right)^n + \sum_{n=1}^{\infty} \left(\frac{1}{3-z}\right)^n \cdot 2^{n-1} \\
+			&= (2^{n-1} - 1) \cdot \sum_{n=1}^{\infty} \left(\frac{1}{3-z}\right)^n
+		\end{align}
+	\end{example}
+	
+
+	
+	\begin{figure}[h]
+		\centering
+		\begin{tikzpicture}[scale=2.4]
+			% 坐标轴
+			\draw[->, gray] (0,0) -- (3,0) node[right, black] {$x$};
+			\draw[->, gray] (0,-1.2) -- (0,1.2) node[above, black] {$y$};
+			
+			% 定义点
+			\coordinate (Z0) at (1.5,0);
+			\coordinate (S1) at (2,0);
+			\coordinate (S2) at (1,0);
+			
+			% --- 区域填充 ---
+			
+			% 外部区域 (>0.5)
+			\fill[gray!10, even odd rule] (Z0) circle (1.3) (Z0) circle (0.5);
+			
+			% 内部圆盘 (<0.5)
+			\fill[blue!10] (Z0) circle (0.5);
+			
+			% --- 边界 ---
+			\draw[dashed, red] (Z0) circle (0.5);
+			
+			% --- 关键点标注 ---
+			% 中心 z=1.5
+			\filldraw[black] (Z0) circle (1pt) node[below] {$z_0=1.5$};
+			
+			% 奇点 z=2
+			\filldraw[red] (S1) circle (1.5pt) node[below right, black] {$S_1=2$};
+			
+			% 奇点 z=1
+			\filldraw[red] (S2) circle (1.5pt) node[below left, black] {$S_2=1$};
+			
+			% --- 文字说明 ---
+			\node[blue!60!black, font=\scriptsize, align=center] at (1.5, 0.2) {圆盘\\$|z-1.5|<0.5$};
+			\node[gray!60!black, font=\scriptsize, align=center] at (1.5, 0.8) {外部区域\\$|z-1.5|>0.5$};
+			
+			% 额外标注
+			\node[red, font=\scriptsize, align=center] at (1.5, -0.7) {两奇点共圆\\$r_1=r_2=0.5$};
+			
+		\end{tikzpicture}
+		\caption{函数 $f(z)$ 在 $z=1.5$ 处的展开区域（特殊情形：奇点共圆）}
+		\label{fig:laurent_z1.5}
+	\end{figure}
+	
+	\begin{figure}[h]
+		\centering
+		\begin{tikzpicture}[scale=3]
+			% 坐标轴
+			\draw[->, gray] (0,0) -- (2.5,0) node[right, black] {$x$};
+			\draw[->, gray] (0,-1) -- (0,1) node[above, black] {$y$};
+			
+			% 定义点
+			\coordinate (Z0) at (1.25,0);
+			\coordinate (S1) at (1,0);
+			\coordinate (S2) at (2,0);
+			
+			% 定义半径
+			\def\rOne{0.25}
+			\def\rTwo{0.75}
+			
+			% --- 区域填充 ---
+			
+			% 外部区域 (>0.75)
+			\fill[gray!10, even odd rule] (Z0) circle (1.1) (Z0) circle (\rTwo);
+			
+			% 中间圆环 (0.25 < r < 0.75)
+			\fill[green!10, even odd rule] (Z0) circle (\rTwo) (Z0) circle (\rOne);
+			
+			% 内部圆盘 (<0.25)
+			\fill[blue!10] (Z0) circle (\rOne);
+			
+			% --- 边界 ---
+			\draw[dashed, blue!50!black] (Z0) circle (\rOne);
+			\draw[dashed, green!50!black] (Z0) circle (\rTwo);
+			
+			% --- 关键点标注 ---
+			% 中心 z=1.25
+			\filldraw[black] (Z0) circle (0.8pt) node[below, yshift=-2pt] {\scriptsize $z_0=\frac{5}{4}$};
+			
+			% 奇点 z=1
+			\filldraw[red] (S1) circle (1pt) node[below left, black] {$S_1=1$};
+			
+			% 奇点 z=2
+			\filldraw[red] (S2) circle (1pt) node[below right, black] {$S_2=2$};
+			
+			% --- 半径标注 (为了清晰，画在上方) ---
+			\draw[->, blue!80!black] (Z0) -- +(135:\rOne) node[midway, above, font=\tiny, xshift=-2pt] {$r_1$};
+			\draw[->, green!40!black] (Z0) -- +(45:\rTwo) node[midway, above, font=\tiny] {$r_2$};
+			
+			% --- 文字说明 ---
+			% 圆盘
+			\node[blue!60!black, font=\tiny, align=center] at (1.25, 0) {圆盘};
+			
+			% 圆环
+			\node[green!40!black, font=\scriptsize, align=center] at (1.25, 0.5) {圆环\\$0.25<|z-\frac{5}{4}|<0.75$};
+			
+			% 外部
+			\node[gray!60!black, font=\scriptsize, align=center] at (1.25, 0.9) {外部区域\\$|z-\frac{5}{4}|>0.75$};
+			
+		\end{tikzpicture}
+		\caption{函数 $f(z)$ 在 $z=5/4$ 处的洛朗展开区域}
+	\end{figure}
+	
+
+	\subsection{解析函数的$n$阶导数}
+	
+ $f(z)$ 全平面解析，
+	考虑积分 $\oint_C \frac{f(z)}{(z - z_0)^{n+1}} \diff z$。
+	
+	由于 $f(z)$ 全平面解析，$\frac{f(z)}{(z - z_0)^{n+1}}$ 在 $z_0$ 处不解析（$n \ge 0$ 时）。
+	$C$ 路径可无限逼近 $z_0$，记为 $C_\varepsilon$。在 $C_\varepsilon$ 中 $f(z) \approx f(z_0)$。
+	
+	\begin{equation}
+		\oint_C \frac{f(z)}{(z - z_0)^{n+1}} \diff z = \oint_{C_\varepsilon} \frac{f(z)}{(z - z_0)^{n+1}} \diff z = f(z_0) \oint_{C_\varepsilon} \frac{\diff z}{(z - z_0)^{n+1}} = f(z_0) \oint_C \frac{\diff z}{(z - z_0)^{n+1}}
+	\end{equation}
+	
+	\begin{enumerate}
+		\item 当 $n=0$ 时：
+		\begin{align}
+			\oint_C \frac{f(z)}{z - z_0} \diff z &= f(z_0) \oint_C \frac{1}{z - z_0} \diff z = f(z_0) \cdot 2\pi i \\
+			 f(z_0) &= \frac{1}{2\pi i} \oint_C \frac{f(z)}{z - z_0} \diff z
+		\end{align}
+		
+		\item 对 $z_0$ 求导：
+		\begin{equation}
+			f'(z_0) = \frac{1}{2\pi i} \cdot \oint_C \left(\frac{1}{z - z_0}\right)' f(z) \diff z = \frac{1}{2\pi i} \oint_C \frac{f(z)}{(z - z_0)^2} \diff z
+		\end{equation}
+		
+		\item 二阶导数：
+		\begin{align}
+			f''(z_0) = [f'(z_0)]' &= \frac{1}{2\pi i} \oint_C \left(\frac{1}{(z - z_0)^2}\right)' \cdot f(z) \diff z \\
+			&= \frac{1}{2\pi i} \int_C (z - z_0)^{-3} \cdot (-2) \cdot (-1) f(z) \diff z \\
+			&= \frac{2}{2\pi i} \oint_C \frac{f(z)}{(z - z_0)^3} \diff z
+		\end{align}
+		
+		\item 三阶导数：
+		\begin{align}
+			f'''(z_0) = [f''(z_0)]' &= \frac{2}{2\pi i} \cdot \oint_C \left[\frac{1}{(z - z_0)^3}\right]' f(z) \diff z \\
+			&= \frac{2}{2\pi i} \oint_C \frac{-3}{(z - z_0)^4} \cdot (-1) f(z) \diff z \\
+			&= \frac{2 \times 3}{2\pi i} \oint_C \frac{f(z)}{(z - z_0)^4} \diff z
+		\end{align}
+	\end{enumerate}
+	
+	综上，推广到 $n$ 阶：
+	\begin{equation}
+		f^{(n)}(z_0) = \frac{n!}{2\pi i} \oint_C \frac{f(z)}{(z - z_0)^{n+1}} \diff z
+	\end{equation}
+	
+	因此，当 $n \ge 0$ 时：
+	\begin{equation}
+		a_n = \frac{f^{(n)}(z_0)}{n!} = \frac{1}{2\pi i} \oint_C \frac{f(z)}{(z - z_0)^{n+1}} \diff z
+	\end{equation}
+	\begin{remark}
+		即洛朗展开的正幂项（泰勒展开）系数形式仍与实函数相同。
+	\end{remark}
+	
+	\section{留数 (Residue)}
+	
+	\subsection{由洛朗级数定义}
+	设 $f(z) = \sum_{-\infty}^{+\infty} a_n \cdot (z - z_0)^n, \quad n \in \mathbb{Z}$。
+	系数公式为：
+	\begin{equation}
+		a_n = \frac{1}{2\pi i} \oint_C \frac{f(z)}{(z - z_0)^{n+1}} \diff z
+	\end{equation}
+	
+	考虑积分 $\oint_C f(z) \diff z$：
+	\begin{equation}
+		\oint_C f(z) \diff z = \oint_C \sum_{-\infty}^{+\infty} a_n \cdot (z - z_0)^n \diff z = \sum_{-\infty}^{+\infty} a_n \oint_C (z - z_0)^n \diff z
+	\end{equation}
+	
+	由正交性：
+	\begin{itemize}
+		\item 当 $n = -1$ 时，$\oint_C \frac{1}{z - z_0} \diff z = 2\pi i$。
+		\item 当 $n \neq -1$ 时，$\oint_C \frac{1}{(z - z_0)^n} \diff z = 0$。
+	\end{itemize}
+	
+	\begin{equation}
+		 \oint_C f(z) \diff z = a_{-1} \cdot 2\pi i
+	\end{equation}
+	
+	\begin{definition}[留数]
+		称 $a_{-1}$ 为留数 (Residue)，记为 $\Res(f, a)$ 或 $\Res_{z=a} f(z)$。
+		\begin{equation}
+			\Res_{z=a} f(z) = a_{-1} = \frac{1}{2\pi i} \oint_C f(z) \diff z
+		\end{equation}
+	\end{definition}
+	
+	\subsection{留数定理}
+	若 $C$ 包含多个孤立奇点 $a_1, \dots, a_n$，则：
+	\begin{equation}
+		\oint_C = \oint_{C_1 + \cdots + C_n}
+	\end{equation}
+	其中 $C_n$ 为逼近各个孤立奇点的小圆道。
+	
+	\begin{figure}[h]
+		\centering
+		\begin{tikzpicture}[scale=1.2]
+			% --- 定义箭头样式 ---
+			\tikzset{
+				midarrow/.style={
+					decoration={markings, mark=at position 0.6 with {\arrow{>}}},
+					postaction={decorate}
+				}
+			}
+			
+			% --- 定义奇点坐标 ---
+			\coordinate (Z1) at (1.5, 1.5);
+			\coordinate (Z2) at (4.0, 1.2);
+			\coordinate (Zn) at (2.5, 2.8);
+			
+			% --- 1. 区域填充 (解析区域) ---
+			% 使用 even odd rule：大轮廓 减去 内部小圆
+			\fill[blue!5, even odd rule] 
+			plot [smooth cycle, tension=0.7] coordinates {(0,0.5) (3,0) (5.5,1) (5,4) (1,3.5)}
+			(Z1) circle (0.4)
+			(Z2) circle (0.4)
+			(Zn) circle (0.4);
+			
+			% --- 2. 绘制大围道 C ---
+			\draw[thick, midarrow] plot [smooth cycle, tension=0.7] coordinates {(0,0.5) (3,0) (5.5,1) (5,4) (1,3.5)};
+			\node at (5.2, 3.5) {$C$};
+			
+			% --- 3. 绘制小围道 C_k ---
+			\draw[thick, midarrow, fill=white] (Z1) circle (0.4);
+			\draw[thick, midarrow, fill=white] (Z2) circle (0.4);
+			\draw[thick, midarrow, fill=white] (Zn) circle (0.4);
+			
+			% --- 4. 绘制奇点 ---
+			\filldraw[red] (Z1) circle (1.5pt) node[below, black] {$a_1$};
+			\filldraw[red] (Z2) circle (1.5pt) node[below, black] {$a_2$};
+			\filldraw[red] (Zn) circle (1.5pt) node[below, black] {$a_n$};
+			
+			% --- 5. 标注小围道名称 ---
+			\node[font=\scriptsize] at ($(Z1)+(0,0.6)$) {$C_1$};
+			\node[font=\scriptsize] at ($(Z2)+(0,0.6)$) {$C_2$};
+			\node[font=\scriptsize] at ($(Zn)+(0,0.6)$) {$C_n$};
+			
+			% --- 6. 省略号 (表示还有更多) ---
+			\node at (3, 2) {$\dots$};
+			
+		\end{tikzpicture}
+		\caption{留数定理示意图：大围道 $C$ 内的积分等于各孤立奇点处小围道积分之和}
+		\label{fig:residue_theorem}
+	\end{figure}
+	
+	\begin{equation}
+		\oint_{C_n} f(z) \diff z = a_{-1}^{(n)} \cdot 2\pi i = 2\pi i \cdot \Res_{z=a_n} f(z)
+	\end{equation}
+	
+	\begin{theorem}[留数定理]
+		\begin{equation}
+			\oint_C f(z) \diff z = \sum_{k=1}^{n} 2\pi i \Res_{z=a_k} f(z)
+		\end{equation}
+	\end{theorem}
+	
+	\subsection{奇点的留数（计算公式）}
+	
+	\subsubsection{推论 1：n阶奇点处的留数}
+	
+	\paragraph{1. 一阶奇点}
+	设 $a$ 为 $f(z)$ 的一阶奇点。
+	\begin{align}
+		f(z) &= a_{-1} (z-a)^{-1} + a_0 + a_1 (z-a) + \cdots + a_n (z-a)^n + \cdots \\
+		(z-a) f(z) &= a_{-1} + a_0 (z-a) + a_1 (z-a)^2 + \cdots + a_{n+1} (z-a)^n + \cdots
+	\end{align}
+	取极限：
+	\begin{equation}
+		\lim_{z \to a} (z-a) f(z) = a_{-1} = \Res_{z=a} f(z)
+	\end{equation}
+	
+	\paragraph{2. 二阶奇点}
+	设 $a$ 为 $f(z)$ 的二阶奇点。
+	\begin{align}
+		f(z) &= a_{-2} (z-a)^{-2} + a_{-1} (z-a)^{-1} + a_0 + \cdots \\
+		 (z-a)^2 f(z) &= a_{-2} + a_{-1} (z-a) + a_0 (z-a)^2 + \cdots
+	\end{align}
+	求导：
+	\begin{equation}
+		\frac{\diff}{\diff z} [(z-a)^2 f(z)] = a_{-1} + 2a_0 (z-a) + \cdots + n \cdot a_{n-2} (z-a)^{n-1} + \cdots
+	\end{equation}
+	取极限：
+	\begin{equation}
+		\lim_{z \to a} \frac{\diff}{\diff z} [(z-a)^2 f(z)] = a_{-1} = \Res(f, a)
+	\end{equation}
+	
+	\paragraph{3. 三阶奇点}
+	设 $a$ 为三阶奇点。
+	\begin{align}
+		f(z) &= a_{-3} (z-a)^{-3} + a_{-2} (z-a)^{-2} + a_{-1} (z-a)^{-1} + \cdots \\
+		(z-a)^3 f(z) &= a_{-3} + a_{-2} (z-a) + a_{-1} (z-a)^2 + \cdots
+	\end{align}
+	求二阶导：
+	\begin{equation}
+		\lim_{z \to a}\frac{\diff^2}{\diff z^2} [(z-a)^3 f(z)] = 2a_{-1} 
+	\end{equation}
+	
+	\paragraph{4. 四阶奇点}
+	设 $a$ 为四阶奇点。
+	\begin{align}
+		f(z) &= a_{-4} (z-a)^{-4} + \cdots + a_{-1} (z-a)^{-1} + \cdots \\
+		(z-a)^4 f(z) &= a_{-4} + \cdots + a_{-1} (z-a)^3 + \cdots
+	\end{align}
+	求三阶导：
+	\begin{equation}
+		\lim_{z \to a}\frac{\diff^3}{\diff z^3} [(z-a)^4 f(z)] = 3 \cdot 2 \cdot 1 \cdot a_{-1}
+	\end{equation}
+	
+\begin{theorem}[高阶极点留数公式]
+	综上所述，由数学归纳法可得：若 $a$ 为 $f(z)$ 的 $n$ 阶极点，则其留数计算公式为：
+	\begin{equation} \label{eq:res_pole_general}
+		\Res(f, a) = \lim_{z \to a} \frac{1}{(n-1)!} \frac{\diff^{n-1}}{\diff z^{n-1}} \left[ (z-a)^n \cdot f(z) \right]
+	\end{equation}
+\end{theorem}
+
+	
+	\begin{example}
+		求 $\int_{-\infty}^{+\infty} \frac{1}{1+x^2} \diff x = A$。
+		
+		设 $f(z) = \frac{1}{1+z^2}$。
+		取围道 $C = C_1 + C_2$，其中 $C_1$ 为实轴 $[-R, R]$，$C_2$ 为上半圆弧。
+		\begin{equation}
+			\oint_C f(z) \diff z = 2\pi i \Res(f, i)
+		\end{equation}
+		\begin{equation}
+			\oint_C = A + \int_{C_2} = 2\pi i \Res(f, i)
+		\end{equation}
+		
+		ML 不等式：$\int_C f(z) \diff z \le \int_C |f(z)| |\diff z| \le ML$。
+		其中 $M = |f(z)|_{max}$ (在路径上)，$L = \int_C |\diff z|$ (曲线长度)。
+		
+		在 $|z| = R$ 上：
+		由 $|A+B| \ge ||A| - |B||$ (两边之差小于第三边)：
+		\begin{equation}
+			|1+z^2| \ge |z^2| - 1 = R^2 - 1
+		\end{equation}
+		\begin{equation}
+			\therefore \left|\frac{1}{1+z^2}\right| \le \frac{1}{R^2-1}
+		\end{equation}
+		
+		计算积分极限：
+		\begin{equation}
+			 \int_{C_2} f(z) \diff z \le \lim_{R \to \infty} \frac{\pi R}{R^2-1} = 0
+		\end{equation}
+		
+		因此：
+		\begin{equation}
+			\int_{-\infty}^{+\infty} \frac{1}{1+x^2} \diff x = A = 2\pi i \cdot \Res(f, i)
+		\end{equation}
+		$z=i$ 是一阶极点：
+		\begin{align}
+			&= 2\pi i \cdot \lim_{z \to i} (z-i) \frac{1}{(z-i)(z+i)} \\
+			&= 2\pi i \cdot \frac{1}{2i} = \pi
+		\end{align}
+	\end{example}
+	
+	\subsubsection{推论 2：分式函数一阶奇点的留数}
+	
+	\begin{theorem}[分式函数一阶奇点留数公式]
+		设 $f(z) = \frac{P(z)}{Q(z)}$。若 $P(z)$ 与 $Q(z)$ 在点 $a$ 处解析，且满足以下条件：
+		\begin{enumerate}
+			\item $P(a) \neq 0$；
+			\item $Q(a) = 0$ 且 $Q'(a) \neq 0$（即 $a$ 是 $Q(z)$ 的一阶零点）；
+		\end{enumerate}
+		则 $z=a$ 是 $f(z)$ 的一阶极点，其留数计算公式为：
+		\begin{equation} \label{eq:res_fraction_simple}
+			\Res(f, a) = \frac{P(a)}{Q'(a)}
+		\end{equation}
+	\end{theorem}
+	
+	\begin{proof}
+	\begin{align}
+		\Res(f, a) &= \lim_{z \to a} (z-a) f(z) = \lim_{z \to a} (z-a) \frac{P(z)}{Q(z)} \\
+		&= \lim_{z \to a} P(z) \cdot \frac{z-a}{Q(z) - Q(a)} \\
+		&= \lim_{z \to a} P(z) \cdot \frac{1}{\frac{Q(z)-Q(a)}{z-a}} \\
+		&= \lim_{z \to a} \frac{P(z)}{Q'(a)} = \frac{P(a)}{Q'(a)}
+	\end{align}
+	或者用洛必达法则：
+	\begin{equation}
+		\Res(f, a) = \lim_{z \to a} \frac{P(z) \cdot (z-a)}{Q(z)} = \lim_{z \to a} \frac{P'(z)(z-a) + P(z)}{Q'(z)} = \frac{P(a)}{Q'(a)}
+	\end{equation}
+\end{proof}
+
+\begin{remark}
+由上证明可知，需要满足 $P(a) \neq 0$,
+$ Q'(a)$ 存在, P(z) 在 $ a $ 点连续.若两个都解析，$Q'(a) $ 必存在，$P(z) $在 $ a $ 点必连续
+\end{remark}
+
+	\subsection{用留数计算贝塞尔问题}
+	
+	\begin{example}
+		计算 $\frac{1}{1^2} + \frac{1}{2^2} + \frac{1}{3^2} + \cdots = \sum_{n=1}^{\infty} \frac{1}{n^2} = ?$
+		
+		\begin{solution}
+			构造函数 $f(z) = \frac{1}{z^2 \tan \pi z} = \frac{\cos \pi z}{z^2 \cdot \sin \pi z}$。
+			
+			\textbf{奇点分析：}
+			\begin{itemize}
+				\item $\tan \pi z$ 在 $z=n$ 时 $\tan z = 0$(一阶零点，倒数就为一阶奇点)。
+				\item $z=0$ 处：$\sin \pi z \sim \pi z$，故分母 $\sim z^3$，为三阶奇点。
+				\item $z=n$ ($n \neq 0$) 处：$\sin \pi z$ 为一阶零点，故整体为一阶奇点。
+			\end{itemize}
+			
+			\textbf{围道积分：}
+			\begin{equation}
+				\oint_{C_N} f(z) \diff z = \sum_{i=1}^{N} 2\pi i \cdot \Res(f, a_i)
+			\end{equation}
+			
+			选取矩形区域 $C_N$，顶点为 $(N+\frac{1}{2}) (\pm 1 \pm i)$。
+			
+	\begin{figure}[h]
+		\centering
+		\begin{tikzpicture}[scale=0.8]
+			% --- 定义箭头样式 ---
+			\tikzset{
+				midarrow/.style={
+					decoration={markings, mark=at position 0.55 with {\arrow{>}}},
+					postaction={decorate}
+				}
+			}
+			
+			% 定义边界值 (绘图坐标)
+			\def\R{3.5} 
+			
+			% --- 1. 区域填充 ---
+			\fill[blue!5] (-\R,-\R) rectangle (\R,\R);
+			
+			% --- 2. 坐标轴 ---
+			\draw[->, gray] (-\R-1,0) -- (\R+1,0) node[right, black] {Re};
+			\draw[->, gray] (0,-\R-1) -- (0,\R+1) node[above, black] {Im};
+			
+			% --- 3. 绘制围道 C_N (正方形) ---
+			% 右边 (向上)
+			\draw[thick, midarrow] (\R,-\R) -- (\R,\R);
+			% 上边 (向左)
+			\draw[thick, midarrow] (\R,\R) -- (-\R,\R);
+			% 左边 (向下)
+			\draw[thick, midarrow] (-\R,\R) -- (-\R,-\R);
+			% 下边 (向右)
+			\draw[thick, midarrow] (-\R,-\R) -- (\R,-\R);
+			
+			% 围道标签
+			\node at (\R+0.5, \R) {$C_N$};
+			
+			% --- 4. 绘制奇点 (整数点) ---
+			% 原点
+			\filldraw[red] (0,0) circle (2pt);
+			% 正整数
+			\foreach \x in {1, 2, 3} {
+				\filldraw[red] (\x,0) circle (1.5pt);
+			}
+			% 负整数
+			\foreach \x in {-1, -2, -3} {
+				\filldraw[red] (\x,0) circle (1.5pt);
+			}
+			% 省略号
+			\node[red] at (2.5, 0.3) {\tiny $\dots$};
+			\node[red] at (-2.5, 0.3) {\tiny $\dots$};
+			
+			% --- 5. 坐标标注 ---
+			% x轴截距
+			\draw (\R, 0.1) -- (\R, -0.1) node[below right] {$N+\frac{1}{2}$};
+			\draw (-\R, 0.1) -- (-\R, -0.1) node[below left] {$-(N+\frac{1}{2})$};
+			
+			% y轴截距
+			\draw (0.1, \R) -- (-0.1, \R) node[above left] {$i(N+\frac{1}{2})$};
+			\draw (0.1, -\R) -- (-0.1, -\R) node[below left] {$-i(N+\frac{1}{2})$};
+			
+			% 顶点标注 (可选，为了不拥挤只标一个)
+			\node[font=\scriptsize, gray] at (\R+0.2, \R+0.2) {$(N+\frac{1}{2})(1+i)$};
+			
+		\end{tikzpicture}
+		\caption{用于级数求和的矩形围道 $C_N$，顶点为 $(N+\frac{1}{2})(\pm 1 \pm i)$}
+		\label{fig:contour_square_CN}
+	\end{figure}
+			
+			ML 不等式估值：
+			\begin{equation}
+				\oint_{C_N} f(z) \diff z \le ML
+			\end{equation}
+			路径长度 $L = 8(N + \frac{1}{2})$。
+			在路径上，$|z|_{min} = N + \frac{1}{2} > N$，故 $|\frac{1}{z^2}| < \frac{1}{N^2}$。
+			又 $|\frac{1}{\tan \pi z}|$ 在 $L$ 上有界，即 $|\frac{1}{\tan \pi z}| < M$。
+			\begin{equation}
+				 \oint_{C_N} f(z) \diff z \le \lim_{N \to \infty} \frac{8M(N+\frac{1}{2})}{N^2} \to 0
+			\end{equation}
+			
+			\textbf{留数计算：}
+			$f(z) = \frac{\cos \pi z / z^2}{\sin \pi z} = \frac{P(z)}{Q(z)}$。
+			
+			1. 当 $n \neq 0$ 时：
+			\begin{equation}
+				\Res(f, n) = \frac{P(n)}{Q'(n)} = \frac{\cos \pi n / n^2}{\pi \cdot \cos(\pi n)} = \frac{1}{\pi n^2}
+			\end{equation}
+			\begin{equation}
+				 \sum_{-\infty}^{-1} \Res(f, n) + \sum_{1}^{+\infty} \Res(f, n) = \sum_{-\infty}^{-1} \frac{1}{\pi n^2} + \sum_{1}^{+\infty} \frac{1}{\pi n^2} = 2 \sum_{1}^{+\infty} \frac{1}{\pi n^2}
+			\end{equation}
+			（注：若构造 $\frac{1}{n^3}, \frac{1}{n^4}$ 此类，则设 $f(z) = \frac{\cos \pi z / z^4}{\sin \pi z}$，其留数为 $\frac{1}{\pi n^4}$）。
+			
+			2. 当 $n=0$ 时（三阶奇点，通过洛朗展开看 $a_{-1}$）：
+			$f(z) = \frac{\cos \pi z}{z^2 \cdot \sin \pi z}$。
+			
+			展开 $\sin \pi z$：
+			\begin{align}
+				\sin \pi z &= \frac{e^{i\pi z} - e^{-i\pi z}}{2i} = \frac{\sum_{n=0}^{\infty} \frac{1}{n!} (i\pi z)^n - \sum_{n=0}^{\infty} \frac{1}{n!} (-i\pi z)^n}{2i} \\
+				&= \frac{2i\pi z + \frac{1}{3!} 2 (i\pi z)^3 + \frac{1}{5!} 2 (i\pi z)^5 + \cdots}{2i} \\
+				&= \pi z - \frac{1}{3!} (\pi z)^3 + \frac{1}{5!} (\pi z)^5 - \frac{1}{7!} (\pi z)^7 + \cdots
+			\end{align}
+			
+			展开 $\cos \pi z$：
+			\begin{align}
+				\cos \pi z &= \frac{e^{i\pi z} + e^{-i\pi z}}{2} = \frac{\sum_{n=0}^{\infty} \frac{1}{n!} (i\pi z)^n + \sum_{n=0}^{\infty} \frac{1}{n!} (-i\pi z)^n}{2} \\
+				&= \frac{2 + \frac{1}{2!} 2 (i\pi z)^2 + \frac{1}{4!} 2 (i\pi z)^4 + \cdots}{2} \\
+				&= 1 - \frac{1}{2!} (\pi z)^2 + \frac{1}{4!} (\pi z)^4 - \frac{1}{6!} (\pi z)^6 + \cdots
+			\end{align}
+			
+			\begin{remark}
+				常会犯的错误：$\frac{\sum A_n z^n}{\sum B_n z^n} \neq \sum \frac{A_n}{B_n} z^n$。必须用柯西乘积。
+			\end{remark}
+			
+			利用柯西乘积：
+			\begin{equation}
+				\frac{\cos \pi z}{z^2 \sin \pi z} = \sum A_n z^n \implies (\sum A_n z^n) \cdot (z^2 \cdot \sin \pi z) = \cos \pi z
+			\end{equation}
+			$z^2 \cdot \sin \pi z  = \pi z^3+...$（最低次 $z^3$）.
+			$\cos \pi z = 1+...$（最低次 $z^0$）.
+			$\therefore A_n z^n$ 最低次为 $z^{-3}$.
+			
+			设 $f(z) = a_{-3} z^{-3} + a_{-2} z^{-2} + a_{-1} z^{-1} + \cdots$
+			
+			方程：
+			\begin{equation}
+				(a_{-3} z^{-3} + a_{-2} z^{-2} + a_{-1} z^{-1} + \cdots) \cdot (\pi z^3 - \frac{\pi^3}{6} z^5 + \cdots) = 1 - \frac{\pi^2}{2} z^2 + \cdots
+			\end{equation}
+			
+			对比系数：
+			\begin{itemize}
+				\item 常数项 $z^0$：$a_{-3} \cdot \pi = 1 \implies a_{-3} = \frac{1}{\pi}$。
+				\item 二次项 $z^2$：$a_{-1} \cdot \pi + a_{-3} \cdot (-\frac{\pi^3}{6}) = -\frac{\pi^2}{2}$。
+			\end{itemize}
+			
+			代入 $a_{-3}$：
+			\begin{align}
+				a_{-1} \cdot \pi + \frac{1}{\pi} \cdot (-\frac{\pi^3}{6}) &= -\frac{\pi^2}{2} \\
+				a_{-1} &= -\frac{\pi}{3}
+			\end{align}
+			（注：$a_{-2}, a_0, \cdots$ 为 0，因为偶函数）。
+			
+			\textbf{最后求解：}
+			\begin{equation}
+				\Res(f, 0) = a_{-1} = -\frac{\pi}{3}
+			\end{equation}
+			根据留数定理，总积分（趋于0）等于所有留数之和：
+			\begin{align}
+				0 &= \Res(f, 0) + \sum_{n \neq 0} \Res(f, n) \\
+				0 &= -\frac{\pi}{3} + \frac{2}{\pi} \sum_{n=1}^{\infty} \frac{1}{n^2} \\
+	 \sum_{n=1}^{\infty} \frac{1}{n^2} &= \frac{\pi^2}{6}
+			\end{align}
+		\end{solution}
+	\end{example}
+	
+	\section{积分引理与应用}
+	
+	\subsection{小弧引理 (Small Arc Lemma)}
+	
+	\begin{lemma}
+		若 $a$ 为 $f(z)$ 的一阶奇点，则：
+		\begin{equation}
+			\lim_{\varepsilon \to 0} \int_{C_\varepsilon} f(z) \diff z = i(\theta_2 - \theta_1) \lambda = i(\theta_2 - \theta_1) \cdot \Res(f, a)
+		\end{equation}
+		其中 $C_\varepsilon$ 为 $z = a + \varepsilon \cdot e^{i\theta}$，积分从 $\theta_1$ 到 $\theta_2$。$\theta$主幅角的取值要保证是连续的.逆时针增加，顺时针减少.
+	\end{lemma}
+	
+	\begin{figure}[h]
+		\centering
+		\begin{tikzpicture}[scale=1.5]
+			% --- 定义样式 ---
+			\tikzset{
+				midarrow/.style={
+					decoration={markings, mark=at position 0.6 with {\arrow{>}}},
+					postaction={decorate}
+				}
+			}
+			
+			% 定义参数
+			\def\R{2.0}      % 半径
+			\def\angStart{30} % 起始角度 theta1
+			\def\angEnd{150}  % 终止角度 theta2
+			
+			% --- 1. 绘制参考线 (水平轴) ---
+			\draw[gray, dashed] (-1,0) -- (3,0) node[right, font=\scriptsize] {Re (参考轴)};
+			
+			% --- 2. 绘制圆弧 C_epsilon ---
+			\draw[thick, blue!80!black, midarrow] (\angStart:\R) arc (\angStart:\angEnd:\R);
+			\node[blue!80!black] at (90:\R+0.3) {$C_\varepsilon$};
+			
+			% --- 3. 绘制半径虚线 ---
+			\draw[dashed, gray] (0,0) -- (\angStart:\R);
+			\draw[dashed, gray] (0,0) -- (\angEnd:\R);
+			
+			% --- 4. 标注半径 epsilon ---
+			\draw[->] (0,0) -- (60:\R) node[midway, fill=white, inner sep=1pt] {$\varepsilon$};
+			
+			% --- 5. 绘制奇点 a ---
+			\filldraw[red] (0,0) circle (2pt) node[below=3pt, black] {$a$};
+			
+			% --- 6. 标注角度 theta1, theta2 ---
+			% theta 1
+			\draw[->, gray!80!black] (0.8,0) arc (0:\angStart:0.8) node[midway, right, font=\scriptsize] {$\theta_1$};
+			% theta 2
+			\draw[->, gray!80!black] (0.5,0) arc (0:\angEnd:0.5) node[midway, above, font=\scriptsize] {$\theta_2$};
+			
+			% --- 7. 端点标注 ---
+			\filldraw[blue!80!black] (\angStart:\R) circle (1pt);
+			\filldraw[blue!80!black] (\angEnd:\R) circle (1pt);
+			
+		\end{tikzpicture}
+		\caption{小弧引理示意图：路径 $C_\varepsilon$ 沿半径 $\varepsilon \to 0$ 绕过一阶奇点 $a$}
+		\label{fig:small_arc_lemma}
+	\end{figure}
+	
+	\begin{proof}
+		前提：$\lim_{z \to a} (z-a) \cdot f(z)$ 要存在（若$a$ 是一阶奇点，则为 $\Res(f, a)$）。
+		设 $\lambda = \lim_{z \to a} (z-a) \cdot f(z)$。
+		
+		构造辅助函数 $g(z) = (z-a) \cdot f(z) - \lambda$。显然 $\lim_{z \to a} g(z) = 0$。
+		则有：
+		\begin{equation}
+			(z-a) \cdot f(z) = g(z) + \lambda \implies f(z) = \frac{g(z)}{z-a} + \frac{\lambda}{z-a}
+		\end{equation}
+		
+		积分分解为两部分 $I_1$ 和 $I_2$：
+		\begin{equation}
+			\int_{C_\varepsilon} f(z) \diff z = \int_{C_\varepsilon} \frac{g(z)}{z-a} \diff z + \int_{C_\varepsilon} \frac{\lambda}{z-a} \diff z
+		\end{equation}
+		
+		计算 $I_1$：
+		\begin{align}
+			I_1 &= \lim_{\varepsilon \to 0} \int_{C_\varepsilon} \frac{g(z)}{z-a} \diff z \le \lim_{\varepsilon \to 0} \frac{|g(z)|_{max}}{\varepsilon} \cdot \varepsilon \cdot (\theta_2 - \theta_1) \\
+			&= \lim_{z \to a} |g(z)| \cdot (\theta_2 - \theta_1) = 0
+		\end{align}
+		
+		计算 $I_2$：
+		\begin{align}
+			I_2 &= \lim_{\varepsilon \to 0} \int_{C_\varepsilon} \frac{\lambda}{z-a} \diff z = \int_{\theta_1}^{\theta_2} \frac{\lambda}{\varepsilon \cdot e^{i\theta}} \cdot \varepsilon \cdot e^{i\theta} \cdot i \cdot \diff \theta \\
+			&= \lambda i \int_{\theta_1}^{\theta_2} \diff \theta = \lambda i \cdot (\theta_2 - \theta_1)
+		\end{align}
+		
+		当 $a$ 是 $f(z)$ 的一阶奇点时，$\lambda = \Res(f, a)$
+		\begin{equation}
+		 \int_{C_\varepsilon} f(z) \diff z = i \cdot (\theta_2 - \theta_1) \cdot \Res(f, a)
+		\end{equation}
+	\end{proof}
+	
+	\begin{example}
+		求 $A = \int_{-\infty}^{+\infty} \frac{\sin x}{x} \diff x$。
+		
+		\begin{solution}
+			构造函数 $f(z) = \frac{e^{iz}}{z} = \frac{\cos z + i \sin z}{z}$。
+			考虑积分：
+			\begin{equation}
+				\oint_C f(z) \diff z = \int_C \frac{e^{iz}}{z} \diff z = \int_C \frac{\cos z + i \sin z}{z} \diff z = i \int_C \frac{\sin z}{z} \diff z
+			\end{equation}
+			（注：实部积分由于奇偶性抵消）。
+			同理：$\int_C \frac{e^{-iz}}{z} \diff z = -i \cdot \int_C \frac{\sin z}{z} \diff z$。
+			
+			围道选取：$C = C_1 + C_2 + C_3 + C_4$（避开原点的上半圆围道）。
+	
+	\begin{figure}[h]
+		\centering
+		\begin{tikzpicture}[scale=1.2]
+			% --- 定义箭头样式 ---
+			\tikzset{
+				midarrow/.style={
+					decoration={markings, mark=at position 0.55 with {\arrow{>}}},
+					postaction={decorate}
+				}
+			}
+			
+			% 定义半径
+			\def\R{3.5}
+			\def\eps{0.6}
+			
+			% --- 1. 区域填充 (解析区域) ---
+			% 构造闭合路径进行填充
+			\fill[blue!5] 
+			(-\R,0) -- (-\eps,0) 
+			arc (180:0:\eps) 
+			-- (\R,0) 
+			arc (0:180:\R) 
+			-- cycle;
+			
+			% --- 2. 坐标轴 ---
+			\draw[->, gray] (-\R-0.5,0) -- (\R+0.5,0) node[right, black] {Re};
+			\draw[->, gray] (0,-0.5) -- (0,\R+0.5) node[above, black] {Im};
+			
+			% --- 3. 绘制围道分段 ---
+			
+			% C1: 负实轴段
+			\draw[thick, midarrow] (-\R,0) -- (-\eps,0) node[midway, below] {$C_1$};
+			
+			% C2: 小半圆 (上凸，顺时针方向绕过奇点，但在路径上是从左向右走)
+			% 注意：TikZ arc(180:0) 是逆时针画的，符合从 -eps 到 eps 的路径方向
+			\draw[thick, midarrow] (-\eps,0) arc (180:0:\eps) node[midway, above] {$C_2$};
+			
+			% C3: 正实轴段
+			\draw[thick, midarrow] (\eps,0) -- (\R,0) node[midway, below] {$C_3$};
+			
+			% C4: 大半圆
+			\draw[thick, midarrow] (\R,0) arc (0:180:\R) node[midway, above right] {$C_4$};
+			
+			% --- 4. 绘制奇点 ---
+			\filldraw[red] (0,0) circle (1.5pt) node[below, yshift=-5pt, black] {$0$};
+			
+			% --- 5. 坐标刻度标注 ---
+			\draw (\eps, 0.1) -- (\eps, -0.1) node[below, font=\scriptsize] {$\varepsilon$};
+			\draw (-\eps, 0.1) -- (-\eps, -0.1) node[below, font=\scriptsize] {$-\varepsilon$};
+			\draw (\R, 0.1) -- (\R, -0.1) node[below right, font=\scriptsize] {$R$};
+			\draw (-\R, 0.1) -- (-\R, -0.1) node[below left, font=\scriptsize] {$-R$};
+			
+		\end{tikzpicture}
+		\caption{用于计算广义积分的“挖洞”围道：沿上半平面大圆弧 $C_4$ 返回，并在原点处沿小圆弧 $C_2$ 绕过奇点}
+		\label{fig:contour_indented}
+	\end{figure}
+	
+			\textbf{关于 $C_4$ 的估值 (ML 不等式不够用)：}
+			$I_R \le ML = |f(z)|_{max} \cdot \pi R = M_R \cdot \pi R$。
+			当 $M_R = \frac{1}{R}$ 时，ML 不等式不起作用（极限为常数而非 0）。需要另一种估值 —— Jordan 引理。
+		\end{solution}
+	\end{example}
+	
+	\subsection{Jordan 引理}
+	
+	\begin{lemma}[Jordan 引理]
+	满足以下条件
+	
+		1. 当 $z \to \infty$ 时 $g(z) \to 0$（即 $\lim_{R \to \infty} M_R = 0$）。
+		
+		2. $a > 0$。
+		则有：
+		\begin{equation}
+			\lim_{R \to +\infty} \int_{C_R} g(z) \cdot e^{iaz} \diff z = 0
+		\end{equation}
+	\end{lemma}
+	
+	\begin{figure}[htbp]
+		\centering
+		\begin{tikzpicture}[scale=1.2]
+			% --- 定义箭头样式 ---
+			\tikzset{
+				midarrow/.style={
+					decoration={markings, mark=at position 0.55 with {\arrow{>}}},
+					postaction={decorate}
+				}
+			}
+			
+			% 定义半径
+			\def\R{3.0}
+			
+			% --- 1. 区域填充 (淡蓝色背景) ---
+			\fill[blue!5] (\R,0) arc (0:180:\R) -- cycle;
+			
+			% --- 2. 坐标轴 ---
+			\draw[->, gray] (-\R-0.8,0) -- (\R+0.8,0) node[right, black] {Re};
+			\draw[->, gray] (0,-0.5) -- (0,\R+0.5) node[above, black] {Im};
+			
+			% --- 3. 绘制大圆弧 C_R ---
+			% 蓝色加粗线，带箭头
+			\draw[thick, blue!80!black, midarrow] (\R,0) arc (0:180:\R);
+			
+			% 标注 C_R
+			\node[blue!80!black] at (135:\R+0.3) {$C_R$};
+			
+			% --- 4. 辅助线与标注 ---
+			% 标注半径 R (虚线)
+			\draw[dashed, gray] (0,0) -- (60:\R) node[midway, fill=blue!5, inner sep=1pt] {$R$};
+			
+			% 标注实轴上的点
+			\filldraw[black] (\R,0) circle (1pt) node[below] {$R$};
+			\filldraw[black] (-\R,0) circle (1pt) node[below] {$-R$};
+			\filldraw[black] (0,0) circle (1pt) node[below left] {$O$};
+			
+			% --- 5. 虚线连接实轴 (暗示闭合围道，但强调 Jordan 引理只关注圆弧) ---
+			\draw[dashed, gray] (-\R,0) -- (\R,0);
+			
+		\end{tikzpicture}
+		\caption{Jordan 引理积分路径示意图：上半平面大圆弧 $C_R$}
+		\label{fig:jordan_lemma_diagram}
+	\end{figure}
+	
+	\begin{proof}
+		设 $I_R = \int_{C_R} f(z) e^{iaz} \diff z \quad (a > 0)$   \quad
+		$C_R: z = R \cdot e^{i\theta} \quad 0 \le \theta \le \pi$,
+		$\diff z = i \cdot R \cdot e^{i\theta} \diff \theta$.
+		
+
+		
+		\begin{align}
+			|I_R| &= \left|\int_0^{\pi} f(z) e^{iaz} \diff z\right| \\
+			&= \left|\int_0^{\pi} f(Re^{i\theta}) \cdot e^{ia(R \cdot \cos \theta + i R \sin \theta)} \cdot i \cdot R e^{i\theta} \diff \theta\right| \\
+			&\le \int_0^{\pi} |f(Re^{i\theta})| \cdot |e^{iaR \cdot \cos \theta}| \cdot |e^{-aR \sin \theta}| \cdot R \cdot \diff \theta \\
+			&\le M_R \cdot R \cdot \int_0^{\pi} e^{-aR \sin \theta} \diff \theta
+		\end{align}
+		
+		利用对称性 $\int_0^{\pi} e^{-aR \sin \theta} \diff \theta = 2 \int_0^{\frac{\pi}{2}} e^{-aR \sin \theta} \diff \theta$。
+		
+		\textbf{Jordan 不等式：} 在 $[0, \frac{\pi}{2}]$ 上，$\sin \theta \ge \frac{2}{\pi} \theta$（弦在弧下方）。
+		
+		\begin{figure}[h]
+			\centering
+			\begin{tikzpicture}[scale=3]
+				% --- 定义参数 ---
+				\def\PIHALF{1.5707963} % pi/2 的近似值
+				
+				% --- 1. 绘制坐标轴 ---
+				\draw[->, thick, gray] (-0.2,0) -- (2.0,0) node[right, black] {$\theta$};
+				\draw[->, thick, gray] (0,-0.2) -- (0,1.3) node[above, black] {$y$};
+				
+				% --- 2. 绘制正弦曲线 (弧) ---
+				% sin(\x r) 中的 r 表示将弧度转换为度数，因为 tikz 默认用度
+				\draw[blue, very thick, domain=0:\PIHALF, samples=100] 
+				plot (\x, {sin(\x r)}) node[right] {$y=\sin\theta$};
+				
+				% --- 3. 绘制线性函数 (弦) ---
+				\draw[red, very thick] (0,0) -- (\PIHALF, 1) 
+				node[midway, below right] {$y=\frac{2}{\pi}\theta$};
+				
+				% --- 4. 填充区域 (强调不等式关系) ---
+				\fill[green!10, opacity=0.5] 
+				plot[domain=0:\PIHALF] (\x, {sin(\x r)}) -- (0,0) -- cycle;
+				% 这里的填充逻辑是：画曲线，连回原点，形成闭合区域，
+				% 但因为直线也在其中，视觉上就是曲线和直线之间的区域。
+				
+				% --- 5. 辅助线与标注 ---
+				% 虚线框
+				\draw[dashed, gray] (\PIHALF, 0) -- (\PIHALF, 1) -- (0, 1);
+				
+				% 坐标点标注
+				\node[below] at (\PIHALF, 0) {$\frac{\pi}{2}$};
+				\node[left] at (0, 1) {$1$};
+				\node[below left] at (0,0) {$0$};
+				
+				% --- 6. 不等式指示箭头 ---
+				% 在中间位置画一个箭头，表示曲线在直线上方
+				\draw[->, black, thick] (0.8, 0.55) -- (0.8, 0.7);
+				\node[font=\scriptsize, align=center] at (1.0, 0.6) {$\sin\theta \ge \frac{2}{\pi}\theta$};
+				
+			\end{tikzpicture}
+			\caption{Jordan 不等式几何示意图：在 $[0, \frac{\pi}{2}]$ 上，正弦曲线（弧）始终位于连接两端点的直线（弦）上方}
+			\label{fig:jordan_inequality}
+		\end{figure}
+		
+		\begin{align}
+			|I_R| &\le M_R \cdot R \cdot 2 \int_0^{\frac{\pi}{2}} e^{-aR \sin \theta} \diff \theta \\
+			&\le M_R \cdot R \cdot 2 \cdot \int_0^{\frac{\pi}{2}} e^{-aR \frac{2}{\pi} \theta} \diff \theta
+		\end{align}
+		
+		计算积分：
+		\begin{align}
+			\int_0^{\frac{\pi}{2}} e^{-aR \frac{2}{\pi} \theta} \diff \theta &= - \frac{1}{aR \frac{2}{\pi}} e^{-aR \frac{2}{\pi} \theta} \bigg|_0^{\frac{\pi}{2}} \\
+			&= \frac{-\pi}{2aR} \left(e^{-aR} - 1\right) \\
+			&= \frac{\pi}{2aR} (1 - e^{-aR})
+		\end{align}
+		
+		代回不等式：
+		\begin{equation}
+			|I_R| \le M_R \cdot R \cdot 2 \cdot \frac{\pi}{2aR} (1 - e^{-aR}) \le \frac{M_R \cdot \pi}{a}
+		\end{equation}
+		当 $R \to \infty$ 时，$M_R \to 0$，故 $|I_R| \to 0$。
+	\end{proof}
+	
+\subsection{应用：计算 Dirichlet 积分}
+
+
+
+回到 $f(z) = \frac{e^{iz}}{z}$。
+在 $C_4$ 上：$a=1 > 0$，且 $\lim_{R \to \infty} |\frac{1}{z}| = 0$。
+由 Jordan 引理可得 $\int_{C_4} = 0$。
+
+在 $C_2$（小弧）上：
+\begin{align}
+	\int_{C_2} &= i \cdot (0 - \pi) \cdot \Res(f, 0) \\
+	&= -\pi i \cdot \lim_{z \to 0} (z-0) \frac{e^{iz}}{z-0} \\
+	&= -\pi i \cdot (1) = -\pi i
+\end{align}
+
+由柯西定理（围道内无奇点）：
+\begin{equation}
+	\oint_C f(z) \diff z = \int_{C_1+C_3} + \int_{C_2} + \int_{C_4} = 0
+\end{equation}
+
+\begin{align}
+	\int_{C_1+C_3} =  \int_{-\infty}^{+\infty} \frac{e^{ix}}{x} \diff x &= - \int_{C_2} - \int_{C_4} \\
+	&= -(-\pi i) - 0 = \pi i
+\end{align}
+
+\begin{equation}
+	\int_{-\infty}^{+\infty} \frac{e^{ix}}{x} \diff x = \pi i
+\end{equation}
+比较虚部：
+\begin{equation}
+	\int_{-\infty}^{+\infty} \frac{\sin x}{x} \diff x = \pi
+\end{equation}
+\begin{equation}
+	\int_{0}^{+\infty} \frac{\sin x}{x} \diff x = \frac{\pi}{2}
+\end{equation}
+
+\begin{example}[傅里叶变换]
+	求 $F(\omega) = \frac{1}{2\pi} \int_{-\infty}^{+\infty} \frac{e^{-i\omega t}}{t} \diff t$（柯西主值，在分布下）。
+	
+	\begin{solution}
+		令 $f(z) = \frac{e^{-i\omega z}}{z}$。
+		
+		\begin{figure}[htbp]
+			\centering
+			\begin{tikzpicture}[scale=1.2]
+				% 箭头样式
+				\tikzset{midarrow/.style={decoration={markings, mark=at position 0.55 with {\arrow{>}}}, postaction={decorate}}}
+				
+				% 定义半径
+				\def\R{3.5}
+				\def\eps{0.6}
+				
+				% 区域填充
+				\fill[blue!5] (-\R,0) -- (-\eps,0) arc (180:0:\eps) -- (\R,0) arc (0:180:\R) -- cycle;
+				
+				% 坐标轴
+				\draw[->, gray] (-\R-0.5,0) -- (\R+0.5,0) node[right, black] {Re};
+				\draw[->, gray] (0,-0.5) -- (0,\R+0.5) node[above, black] {Im};
+				
+				% 围道绘制
+				\draw[thick, midarrow] (-\R,0) -- (-\eps,0) node[midway, below] {$C_1$};
+				\draw[thick, midarrow] (-\eps,0) arc (180:0:\eps) node[midway, above] {$C_2$};
+				\draw[thick, midarrow] (\eps,0) -- (\R,0) node[midway, below] {$C_3$};
+				\draw[thick, midarrow] (\R,0) arc (0:180:\R) node[midway, above right] {$C_4$};
+				
+				% 奇点
+				\filldraw[red] (0,0) circle (1.5pt) node[below, yshift=-5pt, black] {$0$};
+				
+				% 标注
+				\node[below, font=\scriptsize] at (\eps,0) {$\varepsilon$};
+				\node[below, font=\scriptsize] at (-\eps,0) {$-\varepsilon$};
+				\node[below, font=\scriptsize] at (\R,0) {$R$};
+				\node[below, font=\scriptsize] at (-\R,0) {$-R$};
+			\end{tikzpicture}
+			\caption{计算 $\text{PV} \int \frac{e^{iaz}}{z} \diff z$ 的围道：沿上半平面大圆弧返回，并在原点处沿小圆弧绕过奇点}
+			\label{fig:contour_pv}
+		\end{figure}
+		
+		        \textbf{情况 1：$\omega < 0$}
+		令 $a = -\omega > 0$。此时指数部分为 $e^{iaz}$。
+		选取如图 \ref{fig:contour_pv} 所示的围道 $C$，由实轴上的线段 $C_1, C_3$、绕原点的小半圆 $C_2$（顺时针）以及上半平面的大半圆 $C_4$ 组成。
+		
+		1. \textbf{大圆弧 $C_4$}：由于 $a > 0$，当 $R \to \infty$ 时，由 \textbf{Jordan 引理}可知：
+		\[ \lim_{R \to \infty} \int_{C_4} \frac{e^{iaz}}{z} \diff z = 0 \]
+		
+		2. \textbf{小圆弧 $C_2$}：$z=0$ 为一阶极点。路径为顺时针（$\pi \to 0$）。由小弧引理：
+		\[ \lim_{\varepsilon \to 0} \int_{C_2} f(z) \diff z = -i\pi \Res(f, 0) = -i\pi \cdot \lim_{z\to 0} \left( z \cdot \frac{e^{iaz}}{z} \right) = -i\pi \]
+		
+		3. \textbf{柯西定理}：围道内无奇点，总积分为 0。
+		\[ \text{PV} \int_{-\infty}^{+\infty} \frac{e^{iaz}}{z} \diff z + \int_{C_2} + \int_{C_4} = 0 \]
+		\[ \text{PV} - i\pi + 0 = 0 \implies \text{PV} = i\pi \]
+		
+		因此，当 $\omega < 0$ 时：
+		\[ F(\omega) = \frac{1}{\sqrt{2\pi}} (i\pi) = i\sqrt{\frac{\pi}{2}} \]
+		
+		\textbf{情况 2：$\omega > 0$}
+		此时 $a = -\omega < 0$，Jordan 引理失效，不能沿用上述围道。
+		可利用傅里叶变换的共轭对称性质：若 $f(t)$ 是实函数，则 $F(-\omega) = \overline{F(\omega)}$。
+		\[ F(\omega) = \overline{F(-\omega)} \]
+		因为 $\omega > 0 \implies -\omega < 0$，代入情况 1 的结果：
+		\[ F(\omega) = \overline{i\sqrt{\frac{\pi}{2}}} = -i\sqrt{\frac{\pi}{2}} \]
+		
+		\textbf{综上所述：}
+		\begin{equation}
+			F(\omega) = -i\sqrt{\frac{\pi}{2}} \sgn(\omega)
+		\end{equation}
+		\end{solution}
+	\end{example}
+	
+\end{document}
