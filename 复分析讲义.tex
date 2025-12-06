@@ -194,8 +194,90 @@
 		|z_1 z_2| = |z_1| |z_2| \implies |z_1| = \left| \frac{z_1}{z_2} \right| \cdot |z_2| \implies \left| \frac{z_1}{z_2} \right| = \frac{|z_1|}{|z_2|}
 	\end{equation}
 	
-	\subsubsection{欧拉公式的推导}
-	欧拉公式：
+	
+	\subsubsection{复指数函数的微分方程定义}
+	
+	\begin{definition}[指数函数]
+		定义复指数函数 $f(z) = e^z$ 为满足以下微分方程初值问题的解：
+		\begin{equation}
+			\begin{cases}
+				f'(z) = f(z) \\
+				f(0) = 1
+			\end{cases}
+		\end{equation}
+	\end{definition}
+	
+	\textbf{1. 级数展开的推导}
+	
+	假设可展为幂级数的形式为：
+	\begin{equation}
+		f(z) = a_0 + a_1 z + a_2 z^2 + \cdots + a_n z^n + \cdots
+	\end{equation}
+	逐项求导得：
+	\begin{equation*}
+		f'(z) = a_1 + 2a_2 z + \cdots + (n+1)a_{n+1} z^n + \cdots
+	\end{equation*}
+	
+	要满足方程 $f'(z) = f(z)$，比较同次幂系数可得：
+	\begin{equation*}
+		a_n = (n+1)a_{n+1} \implies a_{n+1} = \frac{a_n}{n+1}
+	\end{equation*}
+	即递推关系 $a_n = \frac{a_{n-1}}{n}$。由初值条件 $f(0) = 1$ 可知 $a_0 = 1$。
+	由数学归纳法可得通项公式,$
+		a_n = \frac{1}{n!}$
+	
+	因此，解为：
+	\begin{equation}
+		f(z) = \sum_{n=0}^{\infty} \frac{z^n}{n!}
+	\end{equation}
+	
+	\textbf{2. 收敛性分析}
+	
+	收敛半径$
+		\frac{1}{R} = \limsup_{n \to \infty} \sqrt[n]{|a_n|} = \lim_{n \to \infty} \sqrt[n]{\frac{1}{n!}} = 0$
+	$\therefore R = \infty$。即 $e^z$ 在全平面上收敛。
+	\begin{remark}
+	为了保证逻辑自洽，应该先看幂级数再回到这里按现在的顺序看下去。这样就不会循环论证。但如果只是为了速成，建议按章节顺序看。
+	\end{remark}
+	
+	\textbf{3. 加法定理的证明}
+	
+	下证：$e^{z_1 + z_2} = e^{z_1} \cdot e^{z_2}$。
+	
+	构造辅助函数（固定 $z_1$）：
+	\begin{equation}
+		g(z) = e^z \cdot e^{z_1 - z}
+	\end{equation}
+	对 $z$ 求导：
+	\begin{align*}
+		g'(z) &= (e^z)' \cdot e^{z_1 - z} + e^z \cdot (e^{z_1 - z})' = e^z \cdot e^{z_1 - z} + e^z \cdot e^{z_1 - z} \cdot (-1)= 0
+	\end{align*}
+	由于导数为 0，故 $g(z)$ 为复常数 $k$。代入 $z=0$ 确定常数：
+	\begin{equation*}
+		k = g(0) = e^0 \cdot e^{z_1 - 0} = 1 \cdot e^{z_1} = e^{z_1}
+	\end{equation*}
+	因此恒等式 $e^z \cdot e^{z_1 - z} = e^{z_1}$ 成立。
+	
+	令 $z = z_2$，并设 $z_1 = z_2 + z_3$（即代换变量），代入上式,$
+		e^{z_2} \cdot e^{(z_2 + z_3) - z_2} = e^{z_2 + z_3}$
+	\begin{equation}
+		e^{z_2} \cdot e^{z_3} = e^{z_2 + z_3}
+	\end{equation}
+	加法定理得证。
+	
+	\begin{remark}
+		虽然我们此时还未证明“解析函数都能幂级数展开”（这是后续内容），但上述推导证明了我们定义的指数函数（作为微分方程的解）是可以展开为幂级数的。
+	\end{remark}
+	
+		\begin{remark}[定义的唯一性与解析延拓视角]
+		我们之所以选择幂级数 $\sum \frac{z^n}{n!}$ 来定义 $e^z$，并非随意为之，而是基于\textbf{解析延拓}的必然结果。
+		
+		根据\textbf{解析函数唯一性定理}（Identity Theorem）：如果两个解析函数在包含聚点的集合（如实轴 $\mathbb{R}$）上相等，则它们在整个定义域上恒等。
+		
+		这意味着：如果我们希望将实函数 $e^x$ 推广到复平面，并保持其\textbf{处处可导（解析）}的性质，那么幂级数 $\sum \frac{z^n}{n!}$ 是\textbf{唯一}的选择。这也解释了为什么实函数中的代数恒等式（如 $e^{a+b}=e^a e^b$, $\sin^2 z + \cos^2 z = 1$）在复数域依然成立——因为它们本质上是同一个解析函数在更大定义域上的表现。如果从这个视角出发，指数律/同态等性质是自然成立的。
+	\end{remark}
+	
+	\subsubsection{欧拉公式}
 	\begin{equation}
 		e^{i\theta} = \cos \theta + i \sin \theta
 	\end{equation}
@@ -220,24 +302,7 @@
 	\begin{equation}
 		e^x = \sum_{n=0}^{\infty} \frac{x^n}{n!}
 	\end{equation}
-\begin{definition}[复指数函数]
-	对于复数 $z \in \mathbb{C}$，定义复指数函数 $e^z$ 为如下幂级数：
-	\begin{equation}
-		e^z \coloneqq \sum_{n=0}^{\infty} \frac{z^n}{n!}
-	\end{equation}
-\end{definition}
-	由比值判别法 $\lim_{n \to \infty} \left| \frac{a_{n+1}}{a_n} \right| = \lim_{n \to \infty} \frac{1}{n+1} = 0$，对 $\forall z \in \mathbb{C}$ 都成立，故级数在复平面上收敛。
-	
-	\begin{remark}
-	且下一章可知该定义下，满足 微分方程$\frac{\diff}{\diff z}(e^z) = e^z$，正是我们实函数最初用微分方程的定义。
-	\end{remark}
-	\begin{remark}[定义的唯一性与解析延拓视角]
-		我们之所以选择幂级数 $\sum \frac{z^n}{n!}$ 来定义 $e^z$，并非随意为之，而是基于\textbf{解析延拓}的必然结果。
-		
-		根据\textbf{解析函数唯一性定理}（Identity Theorem）：如果两个解析函数在包含聚点的集合（如实轴 $\mathbb{R}$）上相等，则它们在整个定义域上恒等。
-		
-		这意味着：如果我们希望将实函数 $e^x$ 推广到复平面，并保持其\textbf{处处可导（解析）}的性质，那么幂级数 $\sum \frac{z^n}{n!}$ 是\textbf{唯一}的选择。这也解释了为什么实函数中的代数恒等式（如 $e^{a+b}=e^a e^b$, $\sin^2 z + \cos^2 z = 1$）在复数域依然成立——因为它们本质上是同一个解析函数在更大定义域上的表现。如果从这个视角出发，指数律/同态等性质是自然成立的。
-	\end{remark}
+
 	
 令 $z = ix$，则：
 \begin{equation}
@@ -432,36 +497,7 @@
 	\subsection{复指数函数与复对数函数}
 	
 	\subsubsection{复指数函数}
-\textbf{1. 级数定义与指数律证明}
-
-在 1.2 节中，我们定义了复指数函数为幂级数：
-\begin{equation}
-	e^z = \sum_{n=0}^{\infty} \frac{z^n}{n!}
-\end{equation}
-该级数在复平面上绝对收敛。基于此定义，我们可以严格证明指数函数的加法定理（同态性）。
-
-\begin{proposition}[指数律/同态]
-	对任意 $z_1, z_2 \in \mathbb{C}$，有 $e^{z_1 + z_2} = e^{z_1} \cdot e^{z_2}$。
-\end{proposition}
-
-\begin{proof}
-	利用级数的柯西乘积（Cauchy Product）：
-	\begin{align*}
-		e^{z_1} \cdot e^{z_2} &= \left( \sum_{n=0}^{\infty} \frac{z_1^n}{n!} \right) \cdot \left( \sum_{m=0}^{\infty} \frac{z_2^m}{m!} \right) \\
-		&= \sum_{k=0}^{\infty} \sum_{j=0}^{k} \left( \frac{z_1^j}{j!} \cdot \frac{z_2^{k-j}}{(k-j)!} \right)
-	\end{align*}
-	为了凑出二项式系数，在通项中分子分母同乘 $k!$：
-	\begin{align*}
-		&= \sum_{k=0}^{\infty} \frac{1}{k!} \sum_{j=0}^{k} \frac{k!}{j!(k-j)!} z_1^j z_2^{k-j} \\
-		&= \sum_{k=0}^{\infty} \frac{1}{k!} \sum_{j=0}^{k} \binom{k}{j} z_1^j z_2^{k-j}
-	\end{align*}
-	根据二项式定理 $\sum_{j=0}^{k} \binom{k}{j} a^j b^{k-j} = (a+b)^k$，得：
-	\begin{equation*}
-		= \sum_{k=0}^{\infty} \frac{1}{k!} (z_1 + z_2)^k = e^{z_1 + z_2}
-	\end{equation*}
-\end{proof}
-
-\textbf{2. 坐标形式与几何意义}
+\textbf{1. 坐标形式与几何意义}
 
 令 $z = x + iy$。利用上述指数律以及欧拉公式（$e^{iy} = \cos y + i \sin y$），可得：
 \begin{equation}
@@ -472,7 +508,7 @@
 		\item $y \to$ 相位 $e^{iy}$
 	\end{itemize}
 	
-	\textbf{3. 周期性}
+	\textbf{2. 周期性}
 
 寻找同态核 $\ker \{ \exp \}$，即解方程 $e^z = 1$。
 \begin{equation*}
@@ -483,7 +519,7 @@
 	e^{z + 2k\pi i} = e^z
 \end{equation}
 	
-\textbf{4. 与实函数的极限行为对比}
+\textbf{3. 与实函数的极限行为对比}
 
 \begin{itemize}
 	\item \textbf{实函数}：$\lim_{x \to +\infty} e^x = +\infty$, $\lim_{x \to -\infty} e^x = 0$。
@@ -510,13 +546,60 @@
 	\end{equation}
 	
 	\textbf{1. 与实函数相同的性质（代数性质）：}
-	实变函数中的恒等式在复数域内依然成立(用复指数定义的级数来验证)，例如：
+	
+	实变函数中的恒等式在复数域内依然成立，例如：
 	\begin{itemize}
 		\item \textbf{奇偶性}：$\cos(-z) = \cos z$, $\sin(-z) = -\sin z$。
 		\item \textbf{周期性}：以 $2\pi$ 为周期。
 		\item \textbf{平方关系}：$\sin^2 z + \cos^2 z = 1$。
 		\item \textbf{和差角公式}：$\sin(z_1+z_2) = \sin z_1 \cos z_2 + \cos z_1 \sin z_2$ 等。
 	\end{itemize}
+	
+	\begin{proof}[1. 奇偶性证明]
+		直接代入 $-z$：
+		\begin{align*}
+			\cos(-z) &= \frac{e^{i(-z)} + e^{-i(-z)}}{2} = \frac{e^{-iz} + e^{iz}}{2} = \cos z \quad (\text{偶函数}) \\
+			\sin(-z) &= \frac{e^{i(-z)} - e^{-i(-z)}}{2i} = \frac{e^{-iz} - e^{iz}}{2i} = -\frac{e^{iz} - e^{-iz}}{2i} = -\sin z \quad (\text{奇函数})
+		\end{align*}
+	\end{proof}
+	
+	\begin{proof}[2. 周期性证明]
+		利用 $e^{z}$ 的周期性 $e^{z+2\pi i} = e^z$（即 $e^{2\pi i} = 1$）：
+		\begin{align*}
+			\cos(z + 2\pi) &= \frac{e^{i(z+2\pi)} + e^{-i(z+2\pi)}}{2} = \frac{e^{iz} \cdot e^{2\pi i} + e^{-iz} \cdot e^{-2\pi i}}{2} \\
+			&= \frac{e^{iz} \cdot 1 + e^{-iz} \cdot 1}{2} = \cos z
+		\end{align*}
+		同理可证 $\sin(z + 2\pi) = \sin z$。
+	\end{proof}
+	
+	\begin{proof}[3. 平方关系证明]
+		\begin{align*}
+			\sin^2 z + \cos^2 z &= \left( \frac{e^{iz} - e^{-iz}}{2i} \right)^2 + \left( \frac{e^{iz} + e^{-iz}}{2} \right)^2 \\
+			&= \frac{e^{2iz} - 2e^{iz}e^{-iz} + e^{-2iz}}{-4} + \frac{e^{2iz} + 2e^{iz}e^{-iz} + e^{-2iz}}{4} \\
+			&= -\frac{1}{4}(e^{2iz} - 2 + e^{-2iz}) + \frac{1}{4}(e^{2iz} + 2 + e^{-2iz}) \\
+			&= \frac{1}{4} \left( -e^{2iz} + 2 - e^{-2iz} + e^{2iz} + 2 + e^{-2iz} \right) \\
+			&= \frac{4}{4} = 1
+		\end{align*}
+	\end{proof}
+	
+	\begin{proof}[4. 和差角公式证明]
+		以 $\sin(z_1 + z_2)$ 为例。
+		利用定义：
+		\begin{equation*}
+			\sin(z_1 + z_2) = \frac{e^{i(z_1+z_2)} - e^{-i(z_1+z_2)}}{2i}
+		\end{equation*}
+		计算右边 $\sin z_1 \cos z_2 + \cos z_1 \sin z_2$：
+		\begin{align*}
+			\text{RHS} &= \frac{e^{iz_1} - e^{-iz_1}}{2i} \cdot \frac{e^{iz_2} + e^{-iz_2}}{2} + \frac{e^{iz_1} + e^{-iz_1}}{2} \cdot \frac{e^{iz_2} - e^{-iz_2}}{2i} \\
+			&= \frac{1}{4i} \left[ (e^{i(z_1+z_2)} + e^{i(z_1-z_2)} - e^{i(-z_1+z_2)} - e^{-i(z_1+z_2)}) \right. \\
+			&\quad \left. + (e^{i(z_1+z_2)} - e^{i(z_1-z_2)} + e^{i(-z_1+z_2)} - e^{-i(z_1+z_2)}) \right] \\
+			&= \frac{1}{4i} \left[ 2e^{i(z_1+z_2)} - 2e^{-i(z_1+z_2)} \right]  \\
+			&= \frac{e^{i(z_1+z_2)} - e^{-i(z_1+z_2)}}{2i} = \sin(z_1 + z_2)
+		\end{align*}
+		其他公式同理可证。
+	\end{proof}
+	
+
 	
 	\textbf{2. 与实函数不同的性质（有界性）：}
 	\begin{itemize}
@@ -689,31 +772,1389 @@
 	
 	\newpage
 	
-	\section{洛朗级数 (Laurent Series)}
+	\section{解析函数}
 	
-	\subsection{复变函数级数的收敛性}
+	\subsection{解析的定义}
 	
+	\begin{definition}[解析函数]
+	若函数在该点及其某一开邻域内处处可导，称在该点解析;若函数在定义域内处处可导，称为解析函数。
+	\end{definition}
+	
+	\begin{definition}[复函数的导数]
+		\begin{equation}
+			f'(z) = \lim_{h \to 0} \frac{f(z+h) - f(z)}{h}
+		\end{equation}
+	\end{definition}
+	
+	\begin{theorem}[可导必连续]
+		若复变函数 $f(z)$ 在点 $z$ 可导，则 $f(z)$ 在该点必连续。
+	\end{theorem}
+	
+	\begin{proof}
+		考察增量：
+		\begin{equation*}
+			f(z+h) - f(z) = h \cdot \left( \frac{f(z+h) - f(z)}{h} \right)
+		\end{equation*}
+		两边取极限：
+		\begin{align*}
+			\lim_{h \to 0} (f(z+h) - f(z)) &= \lim_{h \to 0} h \cdot \left[ \frac{f(z+h) - f(z)}{h} \right] \\
+			&= \lim_{h \to 0} h \cdot \lim_{h \to 0} \left[ \frac{f(z+h) - f(z)}{h} \right] \\
+			&= \lim_{h \to 0} h \cdot f'(z) = 0 \cdot f'(z) = 0
+		\end{align*}
+		即 $\lim_{h \to 0} f(z+h) = f(z)$，故函数连续。
+	\end{proof}
+	
+	若记 $f(z) = u(z) + i v(z)$，则由 $f(z)$ 连续也可得 $u(z), v(z)$ 都连续。
+	\begin{equation*}
+		f(x, y) = u(x, y) + i v(x, y)
+	\end{equation*}
+	
+	\subsection{柯西-黎曼方程 (C-R 方程)}
+	
+	\begin{theorem}[解析的充要条件]
+		函数 $f(z) = u(x,y) + iv(x,y)$ 在区域内解析的充分必要条件是：$u(x,y)$ 与 $v(x,y)$ 在该区域内具有连续的一阶偏导数，且满足柯西-黎曼方程（C-R 方程）。
+	\end{theorem}
+	
+	\subsubsection{必要性证明}
+	
+	\begin{proof}
+		当 $f(z)$ 为解析函数，意味着 $\forall z \in D$，$f'(z)$ 都存在。则必有一阶连续偏导数。而且 $h$ 从任何方向趋于 0，$f'(z)$ 结果都相同。
+		
+		1. \textbf{取 $h$ 为实数}：
+		\begin{align*}
+			f'(z) &= \lim_{h \to 0} \frac{f(z+h) - f(z)}{h} = \lim_{h \to 0} \frac{u(x+h, y) + i v(x+h, y) - [u(x, y) + i v(x, y)]}{h} \\
+			&= \frac{\partial f}{\partial x} = \lim_{h \to 0} \frac{[u(x+h, y) - u(x, y)] + i [v(x+h, y) - v(x, y)]}{h} \\
+			&= \frac{\partial u}{\partial x} + i \frac{\partial v}{\partial x} 
+		\end{align*}
+		
+		2. \textbf{取 $h$ 为虚数}，设 $h = ik$：
+		\begin{equation*}
+			\lim |ik| = 0 \iff \lim k = 0
+		\end{equation*}
+		\begin{align*}
+			f'(z) &= \lim_{ik \to 0} \frac{f(z+ik) - f(z)}{ik} = \lim_{k \to 0} \frac{u(x, y+k) + i v(x, y+k) - u(x, y) - i v(x, y)}{ik} \\
+			&= \frac{\partial f}{\partial y} \cdot \frac{1}{i} = \frac{\frac{\partial u}{\partial y} + \frac{\partial v}{\partial y} \cdot i}{i } \quad   = -i \frac{\partial u}{\partial y} + \frac{\partial v}{\partial y}
+		\end{align*}
+		
+		对比实部与虚部，得 C-R 方程第一种形式：
+		\begin{equation}\label{eq:CR_first}
+			f'(z) = \frac{\partial f}{\partial x} = \frac{1}{i} \frac{\partial f}{\partial y}
+		\end{equation}
+		
+		和 C-R 方程第二种形式（标准形式）：
+		\begin{equation} \label{eq:CR_standard}
+			\begin{cases}
+				\dfrac{\partial u}{\partial x} = \dfrac{\partial v}{\partial y} \\[10pt]
+				\dfrac{\partial u}{\partial y} = - \dfrac{\partial v}{\partial x}
+			\end{cases}
+		\end{equation}
+	\end{proof}
+	
+	\subsubsection{从矩阵向量角度证明 (C-R 方程的几何意义)}
+	
+	多元向量函数有：
+	\begin{equation*}
+		\begin{pmatrix} u(x, y) \\ v(x, y) \end{pmatrix} \approx \begin{pmatrix} u(x_0, y_0) \\ v(x_0, y_0) \end{pmatrix} + \begin{pmatrix} \frac{\partial u}{\partial x} & \frac{\partial u}{\partial y} \\ \frac{\partial v}{\partial x} & \frac{\partial v}{\partial y} \end{pmatrix} \begin{pmatrix} x - x_0 \\ y - y_0 \end{pmatrix} + \varepsilon
+	\end{equation*}
+	
+	复变函数微分形式：
+	\begin{equation*}
+		f(z) = f(z_0) + f'(z_0) \cdot (z - z_0) + \varepsilon
+	\end{equation*}
+	
+	设 $f'(z) = a + bi$。由复数乘法可知（对应矩阵变换）：
+	\begin{equation*}
+		f'(z) \cdot (z - z_0) \implies \begin{pmatrix} a & -b \\ b & a \end{pmatrix} \begin{pmatrix} x - x_0 \\ y - y_0 \end{pmatrix}
+	\end{equation*}
+	
+	得 C-R 方程第三种形式（雅可比矩阵形式）：
+	\begin{equation}
+		A = \begin{pmatrix} a & -b \\ b & a \end{pmatrix} = \begin{pmatrix} \frac{\partial u}{\partial x} & \frac{\partial u}{\partial y} \\ \frac{\partial v}{\partial x} & \frac{\partial v}{\partial y} \end{pmatrix}
+	\end{equation}
+	对比元素即可得 \eqref{eq:CR_standard}。
+	
+	\subsubsection{充分性证明}
+	
+	\begin{proof}
+		已知 $u, v$ 都有连续一阶偏导数且满足 C-R 方程。
+		
+		因为 $u, v$ 都有连续一阶偏导数，由全微分公式：
+		\begin{align*}
+			u(x+h, y+k) - u(x, y) &= \frac{\partial u}{\partial x} h + \frac{\partial u}{\partial y} k + \varepsilon_1 = \frac{\partial u}{\partial x} h - \frac{\partial v}{\partial x} k + \varepsilon_1 \\
+			v(x+h, y+k) - v(x, y) &= \frac{\partial v}{\partial x} h + \frac{\partial v}{\partial y} k + \varepsilon_2 = \frac{\partial v}{\partial x} h + \frac{\partial u}{\partial x} k + \varepsilon_2
+		\end{align*}
+		其中 $\varepsilon_1, \varepsilon_2$ 比 $h+ik$ 更快趋于 0，即当 $h+ik \to 0$ 时，$\frac{\varepsilon_1}{h+ik} \to 0, \frac{\varepsilon_2}{h+ik} \to 0$。
+		
+		设 $f(z) = u(x, y) + i v(x, y)$，则 $f(z+h+ik) = u(x+h, y+k) + i v(x+h, y+k)$。
+		\begin{align*}
+			f(z+h+ik) - f(z) &= [u(x+h, y+k) - u(x, y)] + i [v(x+h, y+k) - v(x, y)] \\
+			&= \frac{\partial u}{\partial x} h - \frac{\partial v}{\partial x} k + \varepsilon_1 + i \left( \frac{\partial v}{\partial x} h + \frac{\partial u}{\partial x} k + \varepsilon_2 \right) \\
+			&= h \left( \frac{\partial u}{\partial x} + i \frac{\partial v}{\partial x} \right) + k \left( - \frac{\partial v}{\partial x} + i \frac{\partial u}{\partial x} \right) + (\varepsilon_1 + i \varepsilon_2) \\
+			&= h \left( \frac{\partial u}{\partial x} + i \frac{\partial v}{\partial x} \right) + k \cdot i \left( \frac{\partial u}{\partial x} + i \frac{\partial v}{\partial x} \right) + (\varepsilon_1 + i \varepsilon_2) \\
+			&= (h + ik) \left( \frac{\partial u}{\partial x} + i \frac{\partial v}{\partial x} \right) + (\varepsilon_1 + i \varepsilon_2)
+		\end{align*}
+		
+		计算导数极限：
+		\begin{equation*}
+			\lim_{h+ik \to 0} \frac{f(z+h+ik) - f(z)}{h+ik} = \frac{\partial u}{\partial x} + i \frac{\partial v}{\partial x}
+		\end{equation*}
+		
+		因此 $f(z)$ 是解析的，且 $f'(z)$ 是连续的。
+	\end{proof}
+	
+	综上所述：C-R 方程 $+$ 一阶偏导数连续是函数解析的充要条件。
+	
+	\subsection{调和函数}
+	
+	\begin{definition}[调和函数]
+		定义拉普拉斯算子：
+		\begin{equation}
+			\Delta f(x_1, x_2, \dots, x_n) = \sum_{k=1}^{n} \frac{\partial^2 f}{\partial x_k^2}
+		\end{equation}
+		当 $\Delta f = 0$ 时，则称 $f$ 是\textbf{调和函数}。
+	\end{definition}
+	
+	\begin{theorem}
+		解析函数的实部函数 $u$ 和虚部函数 $v$ 都是调和函数。
+	\end{theorem}
+	
+	\begin{proof}
+		\begin{align*}
+			\Delta u &= \frac{\partial^2 u}{\partial x^2} + \frac{\partial^2 u}{\partial y^2} = \frac{\partial}{\partial x} \left( \frac{\partial u}{\partial x} \right) + \frac{\partial}{\partial y} \left( \frac{\partial u}{\partial y} \right) \\
+			&= \frac{\partial}{\partial x} \left( \frac{\partial v}{\partial y} \right) + \frac{\partial}{\partial y} \left( - \frac{\partial v}{\partial x} \right)= \frac{\partial^2 v}{\partial x \partial y} - \frac{\partial^2 v}{\partial y \partial x}
+		\end{align*}
+		因为 $u, v$ 都有二阶连续偏导数，所以混合偏导数相等。
+		所以 $ \Delta u = 0$, 同理可得 $\Delta v = 0$。
+		\begin{remark}
+			后面证明解析函数必能幂级数展开，还有幂级数必有$n$阶导数，则$u, v$必有二阶连续偏导数。故这里只需要解析这一个条件即可。
+		\end{remark}
+	\end{proof}
+	
+	\begin{definition}[共轭调和函数]
+		如果两个调和函数 $u$ 和 $v$ 满足 C-R 方程，则称 $v$ 为 $u$ 的共轭调和函数，或 $u$ 是 $-v$ 的共轭调和函数。
+	\end{definition}
+	
+	\begin{example}
+		已知 $u = x^2 - y^2$。
+		验证：$\Delta u = \frac{\partial^2 u}{\partial x^2} + \frac{\partial^2 u}{\partial y^2} = 2 - 2 = 0$，故 $u$ 是调和函数。
+		
+		求 $u$ 的共轭调和函数（用 ODE 中的全微分方法，可用不定积分，也可用曲线定积分）。
+		
+		由 C-R 方程：
+		\begin{equation*}
+			\frac{\partial u}{\partial x} = 2x = \frac{\partial v}{\partial y}, \quad \frac{\partial u}{\partial y} = -2y = - \frac{\partial v}{\partial x}
+		\end{equation*}
+		
+		对 $y$ 积分，$v = \int \frac{\partial v}{\partial y} \diff y + \phi(x) = \int 2x \diff y + \phi(x) = 2xy + \phi(x)$
+		
+		对 $x$ 求导并对照，$	\frac{\partial v}{\partial x} = \frac{\partial}{\partial x} (2xy + \phi(x)) = 2y + \phi'(x)$
+		
+		已知 $\frac{\partial v}{\partial x} = 2y$，故$2y + \phi'(x) = 2y \implies \phi'(x) = 0 \implies \phi(x) = C$,$\quad 
+		\therefore v = 2xy + C$
+		
+		解析函数 $f = (x^2 - y^2) + i(2xy + C) = z^2 + iC$。
+	\end{example}
+	
+	\subsubsection{形式导数}
+	
+	\begin{definition}[形式导数]
+		坐标变换 $z = x + iy, \quad \bar{z} = x - iy$ 可得
+		\begin{equation*}
+			x = \frac{1}{2}(z + \bar{z}), \quad y = -\frac{1}{2}i (z - \bar{z})
+		\end{equation*}
+		
+		利用链式法则定义形式导数：
+		\begin{equation*}
+			\frac{\partial f}{\partial \bar{z}} = \frac{1}{2} \left( \frac{\partial f}{\partial x} - i \frac{\partial f}{\partial y} \right), \quad \frac{\partial f}{\partial z} = \frac{1}{2} \left( \frac{\partial f}{\partial x} + i \frac{\partial f}{\partial y} \right)
+		\end{equation*}
+	\end{definition}
+	
+	\begin{proposition}
+		由 C-R 方程第一形式 \eqref{eq:CR_first} 可得，若 $f$ 解析，则：
+		\begin{equation}
+			\frac{\partial f}{\partial \bar{z}} = 0
+		\end{equation}
+		这意味着：解析函数与 $\bar{z}$ 无关，仅是 $z$ 的函数。
+	\end{proposition}
+	
+	\subsection{有理分式的解析函数}
+	
+	\begin{definition}[有理分式]
+		定义有理分式的解析函数
+		\begin{equation}
+			R(z) = \frac{P(z)}{Q(z)}
+		\end{equation}
+		其中 $P(z)$ 和 $Q(z)$ 为多项式，两者没有公因子（没有公共零点）
+		\begin{remark}
+		$n$ 为正整数的幂级数必是解析函数，解析函数的数乘，两解析函数加减乘除，除了除以0，还是解析函数，故 $R(z)$ 也是解析函数。
+		\end{remark}
+		
+	\end{definition}
+	
+	\textbf{奇点与零点}：
+	当 $Q(z) = 0$ 时 $P(z) \neq 0$，该点无定义，称该点为\textbf{奇点}（极点）。奇点的阶等于 $Q(z)$ 对应零点的阶数。设 $P(z)$ 最高次为 $n$，$Q(z)$ 最高次为 $m$，则 $R(z)$ 在有限复平面上有 $n$ 个零点，$m$ 个奇点。
+
+	\textbf{导数的性质}：
+	求导可得
+	\begin{equation}
+		R'(z) = \frac{P'(z)Q(z) - P(z)Q'(z)}{Q^2(z)}
+	\end{equation}
+	由此可知 $R'(z)$ 与 $R(z)$ 有相同奇点，且每一奇点阶数 $+1$。
+	
+	\textbf{扩充整个复平面研究（无穷远点）}：
+	当 $z \to \infty$ 时，研究 $R(z)$ 的零点或奇点。
+	可令 $u = \frac{1}{z}$。当 $z \to \infty$ 时 $u = 0$。
+	记 $R_1(u) = R(1/u)$（记为 $R_1(0) = R(\infty)$）。
+	此时，$R_1(0)$ 的零点对应 $R(\infty)$ 的零点；$R_1(0)$ 的奇点对应 $R(\infty)$ 的奇点。
+	
+	设 $R(z) = \frac{a_0 + a_1 z + \cdots + a_n z^n}{b_0 + b_1 z + \cdots + b_m z^m}$，代入 $z = 1/u$：
+	\begin{align*}
+		R_1(u) = R\left(\frac{1}{u}\right) &= \frac{[a_0 z^{-n} + a_1 z^{-n+1} + \cdots + a_n] \cdot z^n}{[b_0 z^{-m} + b_1 z^{-m+1} + \cdots + b_m] \cdot z^m} \\
+		&= z^{n-m} \frac{a_n + a_{n-1} u + \cdots + a_0 u^n}{b_m + b_{m-1} u + \cdots + b_0 u^m} \\
+		&= u^{m-n} \frac{a_n + a_{n-1} u + \cdots + a_0 u^n}{b_m + b_{m-1} u + \cdots + b_0 u^m}
+	\end{align*}
+	\begin{equation*}
+		R_1(0) = 0^{m-n} \cdot \frac{a_n}{b_m} \quad (n \text{次多项式最高次不为0})
+	\end{equation*}
+	
+	\textbf{分类讨论}：
+	
+	\textbf{1. 当 $m < n$ 时}：
+	$R_1(0)$ 有 $n-m$ 阶奇点（分母为0），0个零点。即 $R(\infty)$ 有 $n-m$ 个奇点。结合 $R(z)$ 在有限平面有 $m$ 个奇点，总共 $m + (n-m) = n$ 个奇点。 $R(z)$ 有 $n$ 个零点。
+	
+	\textbf{2. 当 $m > n$ 时}：
+	$R_1(0)$ 有 $m-n$ 阶零点，0个奇点。即 $R(\infty)$ 有 $m-n$ 个零点。结合 $R(z)$ 在有限平面有 $n$ 个零点，总共 $n + (m-n) = m$ 个零点。 $R(z)$奇点有 $m$ 个。
+	
+	\textbf{3. 当 $m = n$ 时}：
+	$R_1(0)$ 无零点也无奇点。零点和奇点个数都为 $m=n$ 个。
+	
+	\begin{definition}[有理函数的阶]
+		综上所述，$R(z)$ 零点和奇点个数都为 $\max\{m, n\}$。称 $\max\{m, n\}$ 为有理函数的\textbf{阶}。故 $p$ 阶有理分式 $R(z)$ 有 $p$ 个零点和 $p$ 个极点。
+	\end{definition}
+	
+	\begin{corollary}
+		设 $a$ 为任意常数，则 $R(z) - a$ 与 $R(z)$ 有相同奇点，有相同阶，故零点个数相同。
+		$\therefore R(z) - a = 0$ 即 $R(z) = a$ 的根个数就是 $R(z)$ 的阶。
+	\end{corollary}
+	
+	\newpage
+	
+\section{幂级数}
+
+\subsection{数列与级数的收敛性基础}
+
+\subsubsection{柯西列与收敛列等价}
+
+\begin{definition}[柯西列]
+	$\forall \varepsilon > 0$, $\exists N$, 当 $n, m > N$ 时, 满足 $d(X_n, X_m) < \varepsilon$.
+\end{definition}
+
+\begin{definition}[收敛列]
+	$\forall \varepsilon > 0$, $\exists N$, 当 $n > N$ 时, 满足 $d(X_n, A) < \varepsilon$, 其中 $A$ 为确定一个数.
+\end{definition}
+
+\begin{proposition}
+	收敛列必是柯西列.
+\end{proposition}
+
+\begin{proof}
+	由收敛定义可知：
+	\begin{itemize}
+		\item $\forall \varepsilon$, 当 $n > N$ 时, $d(X_n, A) < \frac{\varepsilon}{2}$.
+		\item $\forall \varepsilon$, 当 $m > N$ 时, $d(X_m, A) < \frac{\varepsilon}{2}$.
+	\end{itemize}
+	\begin{equation*}
+		d(X_n, X_m) \le d(X_n, A) + d(A, X_m) < \frac{\varepsilon}{2} + \frac{\varepsilon}{2} = \varepsilon
+	\end{equation*}
+	故得证.
+\end{proof}
+
+\begin{proposition}
+	柯西列必是收敛列.
+\end{proposition}
+
+\begin{proof}[\textbf{错误证明}]
+	$\forall \varepsilon$, 当 $n, m > N$ 时, $d(X_n, X_m) < \varepsilon$.
+	令 $m = N+1$, 则有：
+	\begin{equation*}
+		d(X_n, X_{N+1}) < \varepsilon
+	\end{equation*}
+	于是得出 $A = X_{N+1}$, 即 $\lim_{n \to \infty} X_n = A = X_{N+1}$.
+	
+	\textbf{错误原因}：因为 $N$ 与 $\varepsilon$ 有关, 当 $\varepsilon \to 0$ 时 $N \to +\infty$, $X_{N+1}$ 不是固定的数, 故结论错误.
+	(例如 $\varepsilon=0.1$ 时 $N$ 可能为 10; $\varepsilon=0.0001$ 时 $N$ 可能为 $10^5$).
+\end{proof}
+
+\begin{proof}[\textbf{正确的证明}]
+	原数列为 $\{a_n\}$, 我们构造一个单调数列 $\{A_n\}$.
+	
+	\textbf{1. 构造单调数列}
+	
+	从 $a_n$ 开始, 取上确界：
+	\begin{equation*}
+		A_n = \sup \{ a_k \mid k \ge n \} = \sup(a_n, a_{n+1}, a_{n+2}, \dots)
+	\end{equation*}
+	显然 $\{A_n\}$ 单调不增, 即 $A_1 \ge A_2 \ge A_3 \dots$.
+	且由定义知 $A_k \ge a_n$ ($k \le n$).
+	单调数列必有极限 (也可能为 $-\infty$).
+	
+	\textbf{2. 上极限}
+	
+	定义上极限：
+	\begin{equation*}
+		\varlimsup_{n \to \infty} a_n = \lim_{n \to \infty} A_n
+	\end{equation*}
+	若 $A$ 有限, 则 $A = \lim_{n \to \infty} A_n = \limsup_{n \to \infty} a_n$.
+	
+	\textbf{3. 关键性质}
+	
+	\begin{itemize}
+		\item \textbf{性质 1}: $\forall \varepsilon, \exists n_0$, 当 $n > n_0$ 时, $a_n \le A_{n_0} < A + \varepsilon$. (若 $A$ 有限)
+		
+		\textit{推导}：因为 $\lim_{n \to \infty} A_n = A$ 且 $A_n$ 单调不增, 所以对 $\forall \varepsilon > 0, \exists N$, 当 $n > N$ 时, $d(A_n, A) < \varepsilon$.
+		即 $\exists n_0 > N$, s.t. $A_{n_0} < A + \varepsilon$. 由 $A_n$ 定义可知, 当 $n > n_0$ 时, $a_n \le A_{n_0}$. 得证.
+		
+		\item \textbf{性质 2}: 对 $\forall \varepsilon > 0$, 有无穷多项 $a_n > A - \varepsilon$.(可导出$\exists n >N , a_n > A - \varepsilon$)
+		
+		\textit{反证}：假设只有有限个 $a_n > A - \varepsilon$, 则当 $n > n_0$ 时, $a_n \le A - \varepsilon$.
+		从而 $A_n = \sup_{k \ge n} a_k \le A - \varepsilon$.
+		取极限得 $\lim_{n \to \infty} A_n = A \le A - \varepsilon$, 即 $\varepsilon \le 0$, 矛盾.
+	\end{itemize}
+	
+	同理, 下确界 $a = \liminf_{n \to \infty} a_n$ 也有同样的性质.
+	
+	\textbf{4. 证明 $A=a$ 时数列收敛}
+	
+	当 $A=a=L$ 为有限数时, $A = a = \lim_{n \to \infty} a_n$.
+	由性质 1 可知, 对 $\forall \varepsilon > 0$, 存在 $N = \max\{N_1, N_2\}$, 当 $n > N$ 时：
+	\begin{equation*}
+		a - \varepsilon < a_n < A + \varepsilon
+	\end{equation*}
+	代入 $a=A=L$, 得：
+	\begin{equation*}
+		L - \varepsilon < a_n < L + \varepsilon \implies |a_n - L| < \varepsilon
+	\end{equation*}
+	$\therefore \lim_{n \to \infty} a_n = L$.
+	
+	\textbf{5. 证明 Cauchy 列必有界且 $A=a$}
+	
+	\textit{有界性}：取 $\varepsilon = 1, \exists N, \forall n, m > N$ 时, $|a_n - a_m| < 1$.
+	取 $m = N+1$, 对 $\forall n > N$：
+	\begin{equation*}
+		|a_n| = |a_n - a_{N+1} + a_{N+1}| \le |a_n - a_{N+1}| + |a_{N+1}| < 1 + |a_{N+1}|
+	\end{equation*}
+	$\therefore \{a_n\}$ 有界. 故上极限 $A$、下极限 $a$ 有限, 且 $a \le A$.
+	
+	\textit{证明 $A=a$}：反证 $A \neq a$, 令 $\varepsilon = \frac{A-a}{3}$.
+	由 Cauchy 列性质, $\exists n_0$, 对 $\forall n, m \ge n_0$ 时, $|a_n - a_m| < \varepsilon$.
+	由上下极限性质2：
+	\begin{itemize}
+		\item $\exists a_n < a + \varepsilon$
+		\item $\exists a_m > A - \varepsilon$
+	\end{itemize}
+	两式相减：
+	\begin{equation*}
+		a_m - a_n > (A - \varepsilon) - (a + \varepsilon) = A - a - 2\varepsilon = 3\varepsilon - 2\varepsilon = \varepsilon
+	\end{equation*}
+	这与 $\forall m, n > N, |a_m - a_n| < \varepsilon$ 矛盾.
+	$\therefore A = a$. 故 $\{a_n\}$ 收敛.
+\end{proof}
+
+\subsubsection{级数收敛性}
+
+\textbf{级数定义}: $S_n = a_1 + a_2 + \dots + a_n$.
+\begin{equation*}
+	\lim_{n \to \infty} S_n = \sum_{n=1}^{\infty} a_n
+\end{equation*}
+级数收敛即部分和数列 $S_n$ 收敛.
+
+\begin{enumerate}
+	\item 若 $S_n$ 是柯西列, 即 $\forall \varepsilon, \exists N$, 对 $\forall n, m > N$ 时 $d(S_m, S_n) < \varepsilon$.
+	即对 $\forall \varepsilon, \exists N$, 对 $\forall n > N, p > 0$：
+	\begin{equation*}
+		|a_{n+1} + a_{n+2} + \dots + a_{n+p}| < \varepsilon
+	\end{equation*} 
+	是充分必要条件 (柯西列).
+	\item 当 $m = n+1$ 时, $d(S_{n+1}, S_n) = |a_n| < \varepsilon$.
+
+是必要条件 (柯西列的特例).
+\end{enumerate}
+
+\textbf{绝对收敛}: 考虑级数 $|a_1| + |a_2| + \dots + |a_n| + \dots$.
+若 $S_n$ 绝对收敛, 则必为柯西列, 故：
+\begin{equation*}
+	|a_{n+1}| + |a_{n+2}| + \dots + |a_{n+p}| < \varepsilon
+\end{equation*}
+由三角不等式：
+\begin{equation*}
+	|a_{n+1} + \dots + a_{n+p}| < |a_{n+1}| + |a_{n+2}| + \dots + |a_{n+p}| < \varepsilon
+\end{equation*}
+$\therefore S_n$ 必收敛, 即\textbf{绝对收敛必收敛}.
+若 $S_n$ 收敛但不绝对收敛, 则称 $S_n$ 条件收敛.
+
+\subsection{函数项级数收敛与一致收敛}
+
 	\begin{definition}[点态收敛]
-		对 $\forall x_0 \in X$, $\forall \varepsilon > 0$, 都 $\exists N$, 当 $n > N$ 时，满足：
-		\begin{equation}
-			|f_n(x_0) - f(x_0)| < \varepsilon
-		\end{equation}
-		此即点态收敛。
-		\begin{remark}
-			对于每个 $x_0$ 的 $\varepsilon$ 都有一个 $N$，故 $N$ 与 $x_0, \varepsilon$ 都相关，即 $N(\varepsilon, x)$。
-		\end{remark}
-	\end{definition}
+	对 $\forall x_0 \in X$, $\forall \varepsilon > 0$, 都 $\exists N$, 当 $n > N$ 时，满足：
+	\begin{equation}
+		|f_n(x_0) - f(x_0)| < \varepsilon
+	\end{equation}
+	此即点态收敛。
+	\begin{remark}
+		对于每个 $x_0$ 的 $\varepsilon$ 都有一个 $N$，故 $N$ 与 $x_0, \varepsilon$ 都相关，即 $N(\varepsilon, x)$。
+	\end{remark}
+\end{definition}
+
+\begin{definition}[一致收敛]
+	若 $\forall \varepsilon > 0$, $\exists N$, 当 $n > N$ 时，对\textbf{所有} $x$ 都满足：
+	\begin{equation}
+		|f_n(x) - f(x)| < \varepsilon
+	\end{equation}
+	此即一致收敛（依无穷范数收敛）。
+	\begin{remark}
+		每个 $\varepsilon$ 都有一个 $N$（且该 $N$ 让所有 $x$ 都满足），故 $N$ 只与 $\varepsilon$ 相关，即 $N(\varepsilon)$。
+	\end{remark}
+\end{definition}
+
+\begin{theorem}
+	一致收敛的连续函数列, 其极限函数也是连续的.
+\end{theorem}
+
+\begin{proof}
+	 $f_n(x) \Rightarrow f(x)$, 即 $\forall x \in E, d(f_n(x), f(x)) < \frac{\varepsilon}{3}$.
+	因为 $f_n(x)$ 连续, 故当 $d(x_0, x) < \delta$ 时, $d(f_n(x_0), f_n(x)) < \frac{\varepsilon}{3}, x_0 \in E$.
+	\begin{align*}
+		d(f(x), f(x_0)) &\le d(f(x), f_n(x)) + d(f_n(x), f_n(x_0)) + d(f_n(x_0), f(x_0)) \\
+		&< \frac{\varepsilon}{3} + \frac{\varepsilon}{3} + \frac{\varepsilon}{3} = \varepsilon
+	\end{align*}
+	$\therefore f(x)$ 在 $x \in E$ 上也连续.
+\end{proof}
+
+\textbf{泛函分析视角}:
+函数列一致收敛等价于 $f_n(x)$ 依无穷范数收敛于 $f(x)$.
+\begin{equation*}
+	\|f\|_\infty = \sup_{x \in [a, b]} |f(x)|, \quad C[a, b]
+\end{equation*}
+\begin{equation*}
+	\lim_{n \to \infty} \|f_n - f\|_\infty = 0
+\end{equation*}
+由上可知其收敛列的极限仍在 $C[a, b]$ 中, 故 $C[a, b]$ 是完备赋范线性空间 (即 Banach 空间).
+泛函分析中把函数看作空间中一元素, 距离定义为一致收敛的距离.
+故函数列可看作点列 (柯西列, 收敛列这些只依赖距离, 故级数、点列、函数列都可讨论).
+
+\subsubsection{ M判别法(魏尔斯特拉斯判别法)}
+
+当 $n > N$ 时, 若有 $|f_n(x)| \le M_n$ 对 $\forall x$ 都成立, 且 $M_n$ 是收敛的正项级数.
+则：
+\begin{equation*}
+	|f_n(x)| + |f_{n+1}(x)| + \dots + |f_{n+p}(x)| \le M_n + M_{n+1} + \dots + M_{n+p} < \varepsilon
+\end{equation*}
+$\therefore f_n(x)$对 $\forall x$ 都 绝对收敛 ，$\therefore f_n(x)$ 收敛 $\therefore f_n(x)$ 一致收敛.
+\begin{remark}
+强级数与$x$无关，故$\therefore f_n(x)$ 一致收敛。若强级数与$x$有关，$ f_n(x)$ 只是收敛不是一致收敛。
+\end{remark}
+
+\subsection{幂级数的收敛半径}
+
+\subsubsection{幂级数收敛性}
+
+\textbf{几何级数}:
+\begin{equation*}
+	1 + z + z^2 + \dots + z^n = \frac{1-z^n}{1-z}
+\end{equation*}
+\begin{itemize}
+	\item 当 $|z| < 1$ 时, $\lim_{n \to \infty} z^n = 0$.
+	$\therefore \sum_{n=0}^{\infty} z^n = \lim_{n \to \infty} \frac{1-z^n}{1-z} = \frac{1}{1-z}$.
+	\item 当 $|z| \ge 1$ 时, 几何级数发散.
+\end{itemize}
+
+\textbf{幂级数}: $\sum_{n=0}^{\infty} a_n (z - z_0)^n$.
+可发现: 每个级数在一个圆内都收敛, 在圆外发散 (除了只在圆心收敛, 或对全平面都收敛).
+则必可研究收敛半径.
+
+\begin{theorem}[阿贝尔定理]
+	存在一个数 $R, 0 \le R \le \infty$, $R$ 称为收敛半径.
+	\begin{equation}
+		\frac{1}{R} = \limsup_{n \to \infty} \sqrt[n]{|a_n|}
+	\end{equation}
+\end{theorem}
+
+\begin{proof}
+	分三种情况讨论：
 	
-	\begin{definition}[一致收敛]
-		若 $\forall \varepsilon > 0$, $\exists N$, 当 $n > N$ 时，对\textbf{所有} $x$ 都满足：
+	\begin{enumerate}
+		\item \textbf{证明 $|z| < R$ 绝对收敛}
+		
+		对 $\forall z, |z| < R$, 总有 $|z| < \rho < R$. ($\rho$ 与 $z$ 有关)
+		\begin{equation*}
+			\therefore \frac{1}{\rho} > \frac{1}{R} = \limsup_{n \to \infty} \sqrt[n]{|a_n|}
+		\end{equation*}
+		当 $n > N$ 时, 由上极限性质 1 可得 $\sqrt[n]{|a_n|} < \frac{1}{\rho}$ (即 $\frac{1}{\rho} = A + \varepsilon > a_n$).
+		\begin{equation*}
+			\implies |a_n| < \left(\frac{1}{\rho}\right)^n \implies |a_n z^n| < \left(\frac{|z|}{\rho}\right)^n
+		\end{equation*}
+		由于 $\frac{|z|}{\rho} < 1$, 几何级数 $\left(\frac{|z|}{\rho}\right)^n$ 收敛.
+		$\therefore a_n z^n$ 在 $|z| < R$ 内绝对收敛.
+		
+		\item \textbf{证明 $|z| \le \rho < R$ 内闭一致收敛}
+		
+		 $\rho$，已给定，与$z$无关.选取 $\rho'$, s.t. $|z| \le \rho < \rho' < R$. (先限制 $|z| \le \rho$, $\rho'$ 就与 $z$ 无关)
+
+		同样可推出 
+		
+		当 $n > N$ 时, $|a_n| < \left(\frac{1}{\rho'}\right)^n$.$	|z| \le \rho \implies |z|^n \le \rho^n$ $
+			\therefore |a_n z^n| < \left(\frac{\rho}{\rho'}\right)^n$
+		
+		因为 $\frac{\rho}{\rho'} < 1$, 该几何级数收敛.
+		由 M 判别法可知 $\sum_{n=0}^{\infty} a_n z^n$ 在 $|z| \le \rho$ 内一致收敛. 故级数在 $|z| < R$ 内闭一致收敛.
+		
+\item \textbf{证明 $|z| > R$ 发散}
+
+对 $\forall z$ 满足 $|z| > R$，选取实数 $\rho$，使得 $R < \rho < |z|$。
+由收敛半径定义可知，上极限为 $A = \frac{1}{R}$。此时有：
+\begin{equation*}
+	\frac{1}{\rho} < \frac{1}{R} = A
+\end{equation*}
+令 $\varepsilon = A - \frac{1}{\rho} > 0$，则 $A - \varepsilon = \frac{1}{\rho}$。
+
+根据\textbf{上极限性质 2}：对 $\forall \varepsilon > 0$，有无穷多项 $x_n > A - \varepsilon$。
+在此处，数列 $x_n = \sqrt[n]{|a_n|}$，故存在\textbf{无穷多个} $n$ 满足：
+\begin{equation*}
+	\sqrt[n]{|a_n|} > A - \varepsilon = \frac{1}{\rho}
+\end{equation*}
+对这些 $n$ 整理不等式：
+\begin{equation*}
+	|a_n| > \left(\frac{1}{\rho}\right)^n \implies |a_n z^n| > \left(\frac{|z|}{\rho}\right)^n
+\end{equation*}
+由于我们在开头选取了 $\rho < |z|$，故 $\frac{|z|}{\rho} > 1$。
+
+这意味着有无穷多个项 $|a_n z^n|$ 大于 1（实际上随 $n$ 增大趋于无穷）。
+因此通项 $a_n z^n$ \textbf{不趋于 0}。
+根据级数收敛的必要条件，级数 $\sum a_n z^n$ 发散。
+	\end{enumerate}
+\end{proof}
+
+
+\subsection{幂级数的解析性}
+
+\subsubsection{幂级数在收敛域内可逐项求导}
+
+设 $f_1(z) = \sum_{n=1}^{\infty} n \cdot a_n \cdot z^{n-1}$.
+
+\textbf{1. 证明 $f_1(z)$ 与 $f(z)$ 有相同收敛半径 $R$}
+\begin{equation*}
+	\frac{1}{R_1} = \limsup_{n \to \infty} \sqrt[n]{|a_n \cdot n|} = \limsup_{n \to \infty} \sqrt[n]{|a_n|} \cdot \sqrt[n]{n} = \lim_{n \to \infty} \sqrt[n]{n} \cdot \limsup_{n \to \infty} \sqrt[n]{|a_n|}
+\end{equation*}
+当 $n \ge 2$ 时, $(\sqrt[n]{n})^n = n > 1 \therefore \sqrt[n]{n} > 1$.
+设 $\sqrt[n]{n} = 1 + \delta_n$, $n = (1 + \delta_n)^n$, $\delta_n > 0$.
+由二项式展开：
+\begin{align*}
+	(1 + \delta_n)^n &= C_n^0 + C_n^1 \delta_n + C_n^2 \delta_n^2 + \dots \\
+	\therefore n &= 1 + n \cdot \delta_n + \frac{n(n-1)}{2} \cdot \delta_n^2 + \dots + \delta_n^n \\
+	&> 1 + \frac{1}{2} n(n-1) \cdot \delta_n^2
+\end{align*}
+\begin{equation*}
+	\implies n-1 > \frac{1}{2} n(n-1) \cdot \delta_n^2 \implies \delta_n^2 < \frac{2}{n}
+\end{equation*}
+\begin{equation*}
+	\therefore 0 < \delta_n^2 < \frac{2}{n} \implies 0 < \delta_n < \left(\frac{2}{n}\right)^{\frac{1}{2}}
+\end{equation*}
+\begin{equation*}
+	\lim_{n \to \infty} \sqrt[n]{n} = \lim_{n \to \infty} (1 + \delta_n) < \lim_{n \to \infty} \left[ 1 + \left(\frac{2}{n}\right)^{\frac{1}{2}} \right] = 1
+\end{equation*}
+由夹逼定理可得 $\lim_{n \to \infty} \sqrt[n]{n} = 1$.
+$\therefore \frac{1}{R_1} = \limsup_{n \to \infty} \sqrt[n]{|a_n|} = \frac{1}{R}$.
+$\therefore R_1 = R$.
+
+\textbf{2. 证明 $f'(z) = f_1(z)$}
+
+记 $f(z) = \sum_{n=0}^{\infty} a_n z^n = S_n(z) + R_n(z)$.
+其中部分和 $S_n(z) = a_0 + a_1 z + \dots + a_n z^n$, 余项 $R_n(z) = \sum_{k=n}^{\infty} a_k z^k$.
+已知 $f_1(z) = \sum_{n=1}^{\infty} n a_n z^{n-1} = \lim_{n \to \infty} S_n'(z)$ ($S_n(z)$ 有限, 求导求和可换序).
+
+考察差值：
+\begin{align*}
+	\left| \frac{f(z) - f(z_0)}{z - z_0} - f_1(z_0) \right| &= \left| \left( \frac{S_n(z) - S_n(z_0)}{z - z_0} - S_n'(z_0) \right) + (S_n'(z_0) - f_1(z_0)) \right. \\
+	&\quad \left. + \left( \frac{R_n(z) - R_n(z_0)}{z - z_0} \right) \right|
+\end{align*}
+
+\textbf{Step A: 估计余项部分}
+\begin{align*}
+	R_n(z) - R_n(z_0) &= \sum_{k=n}^{\infty} a_k \cdot (z^k - z_0^k) \\
+	&= \sum_{k=n}^{\infty} a_k \cdot (z - z_0) \cdot (z^{k-1} + \dots + z_0^{k-1})
+\end{align*}
+\begin{equation*}
+	\therefore \frac{R_n(z) - R_n(z_0)}{z - z_0} = \sum_{k=n}^{\infty} a_k \cdot (z^{k-1} + z^{k-2} z_0 + \dots + z_0^{k-1})
+\end{equation*}
+取 $|z|, |z_0| < \rho < R$.
+\begin{equation*}
+	\left| \frac{R_n(z) - R_n(z_0)}{z - z_0} \right| < \sum_{k=n}^{\infty} |a_k| \cdot k \cdot \rho^{k-1}
+\end{equation*}
+因为 $f_1(\rho)$ 收敛, 故当 $n > N$ 时, 余项 $\sum_{k=n}^{\infty} |a_k| \cdot k \cdot \rho^{k-1} < \frac{\varepsilon}{3}$.
+
+\textbf{Step B: 估计 $S_n'$ 与 $f_1$ 的差}
+$S_n'(z) = a_1 + 2a_2 z + \dots + n \cdot a_n \cdot z^{n-1}$ 为 $f_1(z)$ 的部分和.
+当 $n > N$ 时, $|f_1(z) - S_n'(z)| = \left| \sum_{k=n}^{\infty} a_k \cdot k \cdot z^{k-1} \right| \le \sum_{k=n}^{\infty} |a_k| \cdot k \cdot \rho^{k-1} < \frac{\varepsilon}{3}$.
+
+\textbf{Step C: 估计有限项导数定义}
+$\frac{S_n(z) - S_n(z_0)}{z - z_0} - S_n'(z_0)$ 是有限项多项式的导数定义.
+只需要 $|z - z_0| < \delta$, 即可使其小于 $\frac{\varepsilon}{3}$ (与 $n$ 无关).
+
+\textbf{结论}:
+综上所述, 当 $0 < |z - z_0| < \delta$ 时：
+\begin{equation*}
+	\left| \frac{f(z) - f(z_0)}{z - z_0} - f_1(z_0) \right| < \frac{\varepsilon}{3} + \frac{\varepsilon}{3} + \frac{\varepsilon}{3} = \varepsilon
+\end{equation*}
+故证得 $f'(z)$ 存在, 并等于 $f_1(z)$.
+
+\textbf{推论}:
+\begin{enumerate}
+	\item $f(z)$ 在 $|z| < R$ 内解析. 可设 $f'(z) = \sum_{n=0}^{\infty} b_n \cdot z^n$. 同理可得 $f''(z)$ 存在并等于 $f_2(z)$.
+	\item $f(z)$ 具有相同收敛半径的各阶导数, 导数可通过逐项求导得 (求导与求和可换序).
+\end{enumerate}
+
+\textbf{3. 数学归纳法用导数表示幂级数系数}
+\begin{align*}
+	f(z) &= a_0 + a_1 z + a_2 z^2 + \dots \\
+	f'(z) &= a_1 + 2a_2 z + 3a_3 z^2 + \dots \\
+	f''(z) &= 2a_2 + 6a_3 z + \dots \\
+	&\vdots \\
+	f^{(n)}(z) &= n! a_n + \frac{(n+1)!}{1!} a_{n+1} z + \frac{(n+2)!}{2!} a_{n+2} z^2 + \dots
+\end{align*}
+
+令 $z=0$, 得 $f^{(n)}(0) = n! \cdot a_n \implies a_n = \frac{f^{(n)}(0)}{n!}$.
+
+\begin{equation}
+	f(z) = f(0) + f'(0)z + \frac{f''(0)}{2!} z^2 + \dots + \frac{f^{(n)}(0)}{n!} z^n + \dots
+\end{equation}
+	
+	\newpage
+	
+	\section{复积分}
+
+\subsection{线积分}
+
+\begin{figure}[h]
+	\centering
+	\begin{tikzpicture}[scale=1.2]
+		% 坐标轴
+		\draw[->, gray] (-0.5,0) -- (3,0) node[right, black] {$x$};
+		\draw[->, gray] (0,-0.5) -- (0,2) node[above, black] {$y$};
+		
+		% 曲线 C
+		\draw[thick, blue, postaction={decorate, decoration={markings, mark=at position 0.6 with {\arrow{>}}}}] 
+		(0.5, 0.5) to[out=60, in=180] (1.5, 1.5) to[out=0, in=120] (2.5, 1.0);
+		
+		% 端点
+		\filldraw[black] (0.5, 0.5) circle (1pt) node[below] {$a$};
+		\filldraw[black] (2.5, 1.0) circle (1pt) node[below] {$b$};
+		
+		% 标注
+		\node[blue] at (1.5, 1.7) {$C$};
+	\end{tikzpicture}
+	\caption{复平面上的积分路径}
+\end{figure}
+
+设 $f(z) = u(x, y) + i v(x, y)$ 沿曲线 $C$ 连续，则 $f(z)$ 沿 $C$ 可积。
+\begin{remark}
+	多元微积分中，连续必可积。解析 $\implies$ 可导 $\implies$ 连续
+\end{remark}
+
+复积分可以转化为两个实积分：
+\begin{equation}
+	\int_C f(z) \diff z = \int_C (u \diff x - v \diff y) + i \int_C (v \diff x + u \diff y)
+\end{equation}
+
+\textbf{推导方法 1：利用黎曼和定义}
+\begin{equation}
+	\int_C f(z) \diff z = \lim_{\delta \to 0} \sum_{k=1}^{n} f(\xi_k) \cdot \Delta z_k
+\end{equation}
+其中 $\Delta z_k = z_k - z_{k-1} = \Delta x_k + i \Delta y_k$。
+\begin{align*}
+	\sum_{k=1}^{n} f(\xi_k) \cdot \Delta z_k &= \sum_{k=1}^{n} [u_k + i v_k] \cdot (\Delta x_k + i \Delta y_k) \\
+	&= \sum_{k=1}^{n} (u_k \Delta x_k - v_k \Delta y_k) + i \sum_{k=1}^{n} (v_k \Delta x_k + u_k \Delta y_k)
+\end{align*}
+取极限即得：
+\begin{equation*}
+	= \int_C (u \diff x - v \diff y) + i \int_C (v \diff x + u \diff y)
+\end{equation*}
+
+\textbf{推导方法 2：利用微分形式}
+\begin{align*}
+	\int_C f(z) \diff z &= \int_C (u + iv) (\diff x + i \diff y) \\
+	&= \int_C u \diff x + i \int_C v \diff x + i \int_C u \diff y - \int_C v \diff y \\
+	&= \int_C (u \diff x - v \diff y) + i \int_C (v \diff x + u \diff y)
+\end{align*}
+即等于两个实积分（实分析中的二元函数积分）。
+
+\subsubsection{参数方程法}
+设积分路径 $C$ 的参数方程为：
+\begin{equation}
+	x = x(t), \quad y = y(t), \quad t: \alpha \to \beta
+\end{equation}
+即 $z(t) = x(t) + i y(t)$。则：
+\begin{equation}
+	\int_C f(z) \diff z = \int_{\alpha}^{\beta} f[z(t)] \cdot z'(t) \diff t
+\end{equation}
+
+\subsection{柯西积分定理}
+
+\subsubsection{柯西积分定理的证明}
+
+这是复分析中最核心的定理之一。我们首先在单连通区域中，利用二元微积分的格林公式（Green's Theorem）来证明它。
+
+\begin{theorem}[柯西积分定理 Cauchy's Integral Theorem]
+	设 $f(z)$ 在单连通区域 $D$ 内解析，且 $f'(z)$ 在 $D$ 内连续。设 $C$ 为 $D$ 内任意一条简单闭曲线，则：
+	\begin{equation}
+		\oint_C f(z) \diff z = 0
+	\end{equation}
+\end{theorem}
+
+\begin{proof}
+	设 $f(z) = u(x, y) + i v(x, y)$，其中 $z = x + iy$。
+	我们将复积分拆解为实部和虚部两个实线积分：
+	\begin{equation} \label{eq:split_integral}
+		\oint_C f(z) \diff z = \oint_C (u \diff x - v \diff y) + i \oint_C (v \diff x + u \diff y)
+	\end{equation}
+	
+	根据二元微积分中的\textbf{格林公式}（Green's Theorem）：
+	\begin{equation*}
+		\oint_C P \diff x + Q \diff y = \iint_D \left( \frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y} \right) \diff x \diff y
+	\end{equation*}
+	
+	由于 $f(z)$ 在 $D$ 内解析，其导数连续，满足\textbf{柯西-黎曼（C-R）方程}：
+	\begin{equation} \label{eq:CR_conditions}
+		\frac{\partial u}{\partial x} = \frac{\partial v}{\partial y}, \quad \frac{\partial u}{\partial y} = -\frac{\partial v}{\partial x}
+	\end{equation}
+	
+	我们分别计算式 \eqref{eq:split_integral} 中的实部和虚部积分：
+	
+	\textbf{1. 实部积分}：
+	令 $P = u, Q = -v$，应用格林公式及 C-R 方程：
+	\begin{align*}
+		\oint_C u \diff x - v \diff y &= \iint_D \left[ \frac{\partial (-v)}{\partial x} - \frac{\partial u}{\partial y} \right] \diff x \diff y \\
+		&= \iint_D \left( -\frac{\partial v}{\partial x} - \frac{\partial u}{\partial y} \right) \diff x \diff y \\
+		&= \iint_D \left( -\frac{\partial v}{\partial x} - \left(-\frac{\partial v}{\partial x}\right) \right) \diff x \diff y = 0
+	\end{align*}
+	
+	\textbf{2. 虚部积分}：
+	令 $P = v, Q = u$，应用格林公式及 C-R 方程：
+	\begin{align*}
+		\oint_C v \diff x + u \diff y &= \iint_D \left( \frac{\partial u}{\partial x} - \frac{\partial v}{\partial y} \right) \diff x \diff y \\
+		&= \iint_D \left( \frac{\partial u}{\partial x} - \frac{\partial u}{\partial x} \right) \diff x \diff y = 0
+	\end{align*}
+	
+	将上述结果代回式 \eqref{eq:split_integral}，即得：
+	\begin{equation*}
+		\oint_C f(z) \diff z = 0 + i \cdot 0 = 0
+	\end{equation*}
+\end{proof}
+
+\begin{remark}
+	上述证明假设了 $f'(z)$ 连续（即 $u, v$ 偏导连续）以使用格林公式。实际上，Goursat 证明了仅需 $f(z)$ 解析（可导）即可，无需假设导数连续（Cauchy-Goursat 定理）。但在实际应用中，解析函数导数总是连续的。
+\end{remark}
+
+\subsection{原函数与路径无关性}
+
+由柯西积分定理，我们可以推导出积分与路径无关。
+
+\begin{theorem}[路径无关性]
+	若 $f(z)$ 在单连通区域 $D$ 内解析，则 $\int_{C} f(z) \diff z$ 的值仅取决于起点和终点，而与连接这两点的具体路径 $C$ 无关。
+\end{theorem}
+
+\begin{figure}[h]
+	\centering
+	\begin{tikzpicture}[scale=1]
+		% --- 定义箭头样式 ---
+		\tikzset{midarrow/.style={decoration={markings, mark=at position 0.55 with {\arrow{>}}}, postaction={decorate}}}
+		
+		% --- 1. 绘制区域 D ---
+		% 使用 smooth cycle 绘制一个不规则的单连通区域
+		\fill[gray!10] plot [smooth cycle, tension=0.7] coordinates {(-1,-1) (3,-0.5) (3.5,2.5) (0,3) (-1.5,1.5)};
+		\node[gray] at (2.8, 2.5) {$D$};
+		
+		% --- 定义起点和终点 ---
+		\coordinate (z1) at (0,0.5);
+		\coordinate (z2) at (2.5,1.0);
+		
+		% --- 2. 绘制路径 C1 (上方路径) ---
+		\draw[thick, blue, midarrow] (z1) to[out=80, in=180] (1.2, 2.0) to[out=0, in=110] (z2);
+		\node[blue, above] at (1.2, 2.0) {$C_1$};
+		
+		% --- 3. 绘制路径 C2 (下方路径) ---
+		\draw[thick, red, midarrow] (z1) to[out=-20, in=220] (1.2, -0.2) to[out=40, in=-90] (z2);
+		\node[red, below] at (1.2, -0.2) {$C_2$};
+		
+		% --- 4. 绘制端点 ---
+		\filldraw[black] (z1) circle (1.5pt) node[left] {$z_1$};
+		\filldraw[black] (z2) circle (1.5pt) node[right] {$z_2$};
+		
+	\end{tikzpicture}
+	\caption{积分与路径无关示意图：在单连通区域内，沿不同路径 $C_1, C_2$ 积分结果相同}
+\end{figure}
+
+\begin{proof}
+	设 $z_1, z_2$ 为区域内任意两点，由两条不同的路径 $C_1$ 和 $C_2$ 连接。
+	构造闭曲线 $C = C_1 - C_2$（即沿 $C_1$ 从 $z_1$ 到 $z_2$，再沿 $C_2$ 反向回到 $z_1$）。
+	由柯西积分定理：
+	\begin{equation*}
+		\oint_C f(z) \diff z = \int_{C_1} f(z) \diff z - \int_{C_2} f(z) \diff z = 0
+	\end{equation*}
+	\begin{equation*}
+		\therefore \int_{C_1} f(z) \diff z = \int_{C_2} f(z) \diff z
+	\end{equation*}
+\end{proof}
+
+\begin{corollary}[牛顿-莱布尼茨公式]
+	由于积分与路径无关，我们可以定义原函数 $F(z) = \int_{z_0}^z f(\zeta) \diff \zeta$。此时有：
+	\begin{equation}
+		\int_{z_1}^{z_2} f(z) \diff z = F(z_2) - F(z_1)
+	\end{equation}
+	这使得复积分的计算变得像实积分一样简单。
+\end{corollary}
+
+
+\begin{remark}
+为什么积分与路径无关？从拓扑角度看，是因为路径可以“连续变形”。为了严谨描述这一过程，我们需要引入同伦的数学定义。
+
+\begin{definition}[同伦 Homotopy]
+	\textbf{直观定义}：
+	设 $C_1$ 和 $C_2$ 是区域 $D$ 内具有相同起点和终点的两条连续曲线（或是两条闭曲线）。如果 $C_1$ 可以通过在 $D$ 内连续移动（不经过 $D$ 之外的“洞”或奇点）变换为 $C_2$，则称 $C_1$ 与 $C_2$ 在 $D$ 内\textbf{同伦}，记为 $C_1 \sim C_2$。
+	
+	\textbf{形式化定义}：
+	设 $C_1: z_1(t)$ 和 $C_2: z_2(t)$ ($t \in [0, 1]$) 是区域 $D$ 内的两条曲线。若存在一个连续函数 $H(t, s): [0, 1] \times [0, 1] \to D$，满足：
+	\begin{enumerate}
+		\item \textbf{起始状态}：$H(t, 0) = z_1(t)$ （当 $s=0$ 时为曲线 $C_1$）；
+		\item \textbf{终止状态}：$H(t, 1) = z_2(t)$ （当 $s=1$ 时为曲线 $C_2$）；
+		\item \textbf{端点固定}（针对非闭曲线）：$H(0, s) = z_1(0) = z_2(0)$ 且 $H(1, s) = z_1(1) = z_2(1)$；
+		\textbf{或者 闭合性保持}（针对闭曲线）：$H(0, s) = H(1, s)$ 对所有 $s$ 成立。
+	\end{enumerate}
+	则称 $H$ 为从 $C_1$ 到 $C_2$ 的一个同伦变换，$s$ 称为变形参数。
+\end{definition}
+
+
+\begin{theorem}[闭路变形原理]
+	若 $f(z)$ 在区域 $D$ 内解析，且闭曲线 $C_1$ 与 $C_2$ 在 $D$ 内同伦（即 $C_1$ 可连续变形为 $C_2$ 且变形过程中不扫过奇点），则：
+	\begin{equation}
+		\oint_{C_1} f(z) \diff z = \oint_{C_2} f(z) \diff z
+	\end{equation}
+\end{theorem}
+
+
+\begin{figure}[h]
+	\centering
+	\begin{tikzpicture}[scale=1.2]
+		% 定义箭头样式
+		\tikzset{midarrow/.style={decoration={markings, mark=at position 0.6 with {\arrow{>}}}, postaction={decorate}}}
+		
+		% 奇点 (障碍物)
+		\filldraw[red] (0,0) circle (2pt) node[below] {奇点};
+		
+		% 路径 C1 (大圈)
+		\draw[thick, blue, midarrow] (0,0) circle (2);
+		\node[blue] at (1.5, 1.5) {$C_1$}; % 对应 s=0
+		
+		% 路径 C2 (小圈)
+		\draw[thick, red!80!black, midarrow] (0,0) circle (1);
+		\node[red!80!black] at (0.7, 0.7) {$C_2$}; % 对应 s=1
+		
+		% 变形过程示意 (虚线) - 中间状态
+		\draw[dashed, gray] (0,0) circle (1.5);
+		\node[gray, font=\scriptsize] at (0, 1.6) {$H(t, s)$};
+		
+		% 区域填充 (表示解析区域)
+		\fill[blue!5, even odd rule] (0,0) circle (2.5) (0,0) circle (0.2);
+		
+		% 说明
+		\node[align=center, font=\small] at (3,0) {变形过程\\不扫过奇点};
+	\end{tikzpicture}
+	\caption{闭路变形原理：只要变形不越过奇点，积分值保持不变}
+\end{figure}
+
+\end{remark}
+
+\subsection{区域的连通性}
+
+\subsubsection{拓扑定义与相对开集}
+
+\begin{definition}[开集与相对开集]
+	\leavevmode \\ % 强制换行
+	\textbf{开集}：设 $A$ 是复平面上的点集。若 $\forall z \in A, \exists \varepsilon > 0$，使得圆邻域 $B(z, \varepsilon) \subset A$，则称 $A$ 为开集。
+	
+	\textbf{相对开集}：设 $A \subset C \subset V$（其中 $V$ 为全空间）。若对于 $A$ 中任意一点 $z$，都存在 $z$ 在全空间 $V$ 中的开邻域 $U$，使得 $U \cap C \subset A$，则称 $A$ 是集合 $C$ 的\textbf{相对开集}。
+	（注：这等价于你之前的定义：在 $C$ 中存在相对邻域包含于 $A$）。
+\end{definition}
+
+\begin{example}[相对开集的例子]
+	\leavevmode \\
+	考虑集合 $A = [0, 0.5)$，全集 $V = \mathbb{R}$，以及中间集合 $C = [0, 1]$。
+	\begin{itemize}
+		\item 对于全集 $V$ 而言，$A$ 不是开集（因为在 $0$ 处，任意开区间 $(-\varepsilon, \varepsilon)$ 都不完全在 $A$ 内）。
+		\item 对于 $C$ 而言，$A$ 是\textbf{相对开集}。因为取开区间 $U=(-0.1, 0.5)$，则 $U \cap C = [0, 0.5) = A$。
+	\end{itemize}
+\end{example}
+
+\begin{definition}[连通性的拓扑定义]
+	\leavevmode \\
+	若一个区域不可表示为两个非空、不相交的相对开集的并，则称该区域是\textbf{连通}的。
+	
+	直观地，若区域是不连通的，则它可以被分离为两个“隔绝”的部分 $A$ 和 $B$。
+	此时，$\forall x \in A, \forall y \in B$，从 $x$ 到 $y$ 之间“无路可走”（路径必然要跨越区域外部）。
+\end{definition}
+
+\begin{figure}[h]
+	\centering
+	\begin{tikzpicture}[scale=1.2]
+		% 区域 A
+		\draw[thick, dashed, blue] (0,0) circle (0.8);
+		\node at (0, 0.3) {$A$};
+		\filldraw[black] (0, -0.2) circle (1pt) node[below] {$x$};
+		
+		% 区域 B
+		\draw[thick, dashed, blue] (2.5,0) circle (0.8);
+		\node at (2.5, 0.3) {$B$};
+		\filldraw[black] (2.5, -0.2) circle (1pt) node[below] {$y$};
+		
+		% 路径尝试 (被阻断)
+		\draw[->, red, dashed] (0.2, -0.2) -- (1.0, -0.2);
+		\draw[->, red, dashed] (2.3, -0.2) -- (1.5, -0.2);
+		\node[red, font=\scriptsize] at (1.25, -0.2) {断开};
+		
+	\end{tikzpicture}
+	\caption{不连通区域示意图：$A$ 与 $B$ 不相交，无法在区域内连接}
+\end{figure}
+
+\begin{definition}[单连通与多连通的正式定义]
+	\leavevmode \\
+	\textbf{单连通区域 (Simply Connected)}：若区域 $D$ 内任意一条闭曲线，其内部所包围的所有点都属于 $D$（即闭曲线可连续收缩为一点而不跑出 $D$），则称 $D$ 为单连通区域。
+	
+	\textbf{多连通区域 (Multiply Connected)}：若区域 $D$ 内存在一条闭曲线，其内部包含不属于 $D$ 的点（即区域内有“洞”），则称 $D$ 为多连通区域。
+\end{definition}
+
+\begin{remark}[直观理解]
+	\leavevmode
+	\begin{itemize}
+		\item \textbf{连通}：区域是“一块”完整的，直观上来说就是区域内任意两点至少有一条路，即任意两点间有路可走。
+		\item \textbf{单连通}：区域内\textbf{无洞}。
+		\item \textbf{多连通}：任意两点之间存在路径不在区域内。区域内\textbf{有洞}。
+	\end{itemize}
+\end{remark}
+
+\subsubsection{多连通区域的柯西积分定理}
+
+对于多连通区域，柯西积分定理 $\oint_C f(z) \diff z = 0$ 不再直接成立（当 $C$ 包围了洞时）。我们需要推广该定理。
+
+\begin{theorem}[多连通区域的柯西积分定理]
+	\leavevmode \\
+	设 $D$ 是由外边界 $C_1$ 和若干内边界 $C_2, C_3, \dots, C_n$ 所围成的多连通区域。
+	若函数 $f(z)$ 在闭区域 $\bar{D}$ 上解析，则沿外边界的积分等于沿所有内边界积分之和：
+	\begin{equation}
+		\oint_{C_1} f(z) \diff z = \sum_{k=2}^{n} \oint_{C_k} f(z) \diff z
+	\end{equation}
+	其中，所有曲线 $C_k$ 的积分方向均取\textbf{逆时针}（正向）。
+\end{theorem}
+
+\begin{figure}[h]
+	\centering
+	\begin{tikzpicture}[scale=1.5]
+		% 定义样式
+		\tikzset{midarrow/.style={decoration={markings, mark=at position 0.6 with {\arrow{>}}}, postaction={decorate}}}
+		\definecolor{myfill}{RGB}{235, 245, 255} % 区域填充色
+		
+		% --- 1. 区域填充 ---
+		% 填充大圆挖去两个小圆的区域
+		\fill[myfill, even odd rule] (0,0) ellipse (3 and 1.8) (-1.5,0) circle (0.5) (1.5,0) circle (0.5);
+		
+		% --- 2. 绘制边界 ---
+		
+		% 外边界 C1 (逆时针)
+		\draw[thick, blue, midarrow] (0,0) ellipse (3 and 1.8);
+		\node[blue] at (-2.3, 1.5) {$C_1$};
+		
+		% 内边界 C2 (红色虚线表示原本的圆，箭头表示作为总边界时的顺时针方向)
+		\draw[thick, red, postaction={decorate, decoration={markings, mark=at position 0.25 with {\arrow{<}}}}] (-1.5,0) circle (0.5);
+		\node[red] at (-1.5, 0) {$C_2$};
+		
+		% 内边界 C3
+		\draw[thick, red, postaction={decorate, decoration={markings, mark=at position 0.25 with {\arrow{<}}}}] (1.5,0) circle (0.5);
+		\node[red] at (1.5, 0) {$C_3$};
+		
+		% --- 3. 绘制桥 (切割线) ---
+		% 桥 L1
+		\draw[thick, black] (-0.5, 1.77) -- (-1.2, 0.4); 
+		\node[font=\scriptsize, rotate=60] at (-0.7, 1.1) {$L_1$};
+		% 箭头示意 L1 的来回
+		\draw[->, gray, thin] (-0.45, 1.77) -- (-1.15, 0.4); % 进
+		\draw[<-, gray, thin] (-0.55, 1.77) -- (-1.25, 0.4); % 出
+		
+		% 桥 L2
+		\draw[thick, black] (0.5, -1.77) -- (1.2, -0.4);
+		\node[font=\scriptsize, rotate=60] at (0.7, -1.1) {$L_2$};
+		% 箭头示意 L2 的来回
+		\draw[->, gray, thin] (0.55, -1.77) -- (1.25, -0.4); % 进
+		\draw[<-, gray, thin] (0.45, -1.77) -- (1.15, -0.4); % 出
+		
+		% --- 4. 说明 ---
+		\node[align=center, font=\small] at (0,0) {单连通区域 $\tilde{D}$};
+		
+	\end{tikzpicture}
+	\caption{搭桥法证明示意图：引入切口 $L$ 后，阴影区域 $\tilde{D}$ 变为单连通区域。总边界 $\Gamma = C_1 + L_1 + C_2^- + L_1^- + \dots$}
+\end{figure}
+
+\begin{proof}[证明思路（搭桥法）]
+	\leavevmode \\
+	如上图所示，我们在外边界 $C_1$ 与内边界 $C_2, C_3$ 之间引入互不相交的“桥”（切割线）$L_1, L_2$。
+	
+	这样，原本的多连通区域就变成了一个复杂的\textbf{单连通区域}。根据柯西积分定理，沿其\textbf{总边界} $\Gamma$ 的积分为 0：
+	\begin{equation}
+		\oint_{\Gamma} f(z) \diff z = 0
+	\end{equation}
+	总边界 $\Gamma$ 由以下几部分组成：
+	\begin{itemize}
+		\item 外边界 $C_1$（逆时针）；
+		\item 内边界 $C_2, C_3$（为了保持区域在左侧，需取顺时针方向，记为 $-C_2, -C_3$）；
+		\item 桥 $L_1, L_2$ 及其反向路径 $-L_1, -L_2$。
+	\end{itemize}
+	于是有：
+	\begin{equation}
+		\oint_{C_1} + \oint_{-C_2} + \oint_{-C_3} + \underbrace{\int_{L_1} + \int_{-L_1}}_{0} + \underbrace{\int_{L_2} + \int_{-L_2}}_{0} = 0
+	\end{equation}
+	由于沿桥往返的积分相互抵消，整理得：
+	\begin{equation}
+		\oint_{C_1} f(z) \diff z = \oint_{C_2} f(z) \diff z + \oint_{C_3} f(z) \diff z
+	\end{equation}
+\end{proof}
+
+
+	\subsection{核函数的正交性}
+我们需要计算积分 $\oint_C \frac{1}{(z - z_0)^{n+1}} \diff z$，其中 $n \in \mathbb{Z}$。
+
+设 $z - z_0 = r \cdot e^{i\theta}$，则 $\diff z = i \cdot r \cdot e^{i\theta} \diff \theta$。
+代入积分式：
+\begin{align}
+	\oint_C \frac{1}{(z - z_0)^{n+1}} \diff z = \oint_C \frac{i \cdot r \cdot e^{i\theta}}{r^{n+1} \cdot e^{i\theta(n+1)}} \diff \theta = \frac{i}{r^n} \oint_C e^{-in\theta} \diff \theta
+\end{align}
+
+分情况讨论：
+\begin{enumerate}
+	\item 当 $n=0$ 时：
+	\begin{equation*}
+		\oint_C \frac{1}{z - z_0} \diff z = \oint_C i \diff \theta = \int_{-\pi}^{\pi} i \diff \theta = 2\pi i
+	\end{equation*}
+	
+	\item 当 $n > 0$ 时：
+	\begin{align*}
+		\oint_C e^{-in\theta} \diff \theta &= \int_{-\pi}^{\pi} e^{-in\theta} \diff \theta = \frac{e^{-in\theta}}{-in} \bigg|_{-\pi}^{\pi} \\
+		&= - \frac{1}{in} (e^{-i\pi n} - e^{i\pi n}) \\
+		&= - \frac{1}{in} \cdot (-2i) \cdot \sin(\pi n) = 0
+	\end{align*}
+	
+	\item 当 $n < 0$ 时：
+	此时 $n+1 \le 0$。设 $-(n+1) = k$，则 $k \ge 0$。
+	\begin{equation*}
+		\oint_C (z - z_0)^{-(n+1)} \diff z = \oint_C (z - z_0)^k \diff z
+	\end{equation*}
+	由于 $(z - z_0)^k$ 在全平面解析，由柯西积分定理可知上式积分为0.
+	
+\end{enumerate}
+
+\begin{lemma}[正交性]
+	\begin{equation} \label{eq:orthogonality}
+		\oint_C \frac{1}{(z - z_0)^{n+1}} \diff z = 
+		\begin{cases}
+			2\pi i, & n=0 \\
+			0, & n \neq 0,n \in \mathbb{Z}
+		\end{cases}
+	\end{equation}
+\end{lemma}
+
+	\subsection{解析函数的$n$阶导数}
+
+$f(z)$ 全平面解析，
+考虑积分 $\oint_C \frac{f(z)}{z - z_0} \diff z$。
+
+由于 $f(z)$ 全平面解析，解析(可导)，则连续$\frac{f(z)}{z - z_0}$ 在 $z_0$ 处不解析（$n \ge 0$ 时）。
+$C$ 路径可无限逼近 $z_0$，记为 $C_\varepsilon$。在 $C_\varepsilon$ 中 $f(z) = f(z_0)$。
+
+\begin{equation}
+	\oint_C \frac{f(z)}{z - z_0} \diff z = \oint_{C_\varepsilon} \frac{f(z)}{z - z_0} \diff z = f(z_0) \oint_{C_\varepsilon} \frac{\diff z}{z - z_0} = f(z_0) \oint_C \frac{\diff z}{z - z_0}
+\end{equation}
+
+	\begin{align}
+		\oint_C \frac{f(z)}{z - z_0} \diff z &= f(z_0) \oint_C \frac{1}{z - z_0} \diff z = f(z_0) \cdot 2\pi i \\
+		f(z_0) &= \frac{1}{2\pi i} \oint_C \frac{f(z)}{z - z_0} \diff z
+	\end{align}
+	
+ 对 $z_0$ 求导：
+	\begin{equation*}
+		f'(z_0) = \frac{1}{2\pi i} \cdot \oint_C \left(\frac{1}{z - z_0}\right)' f(z) \diff z = \frac{1}{2\pi i} \oint_C \frac{f(z)}{(z - z_0)^2} \diff z
+	\end{equation*}
+ 二阶导数：
+	\begin{align*}
+		f''(z_0) = [f'(z_0)]' &= \frac{1}{2\pi i} \oint_C \left(\frac{1}{(z - z_0)^2}\right)' \cdot f(z) \diff z \\
+		&= \frac{1}{2\pi i} \int_C (z - z_0)^{-3} \cdot (-2) \cdot (-1) f(z) \diff z \\
+		&= \frac{2}{2\pi i} \oint_C \frac{f(z)}{(z - z_0)^3} \diff z
+	\end{align*}
+ 三阶导数：
+	\begin{align*}
+		f'''(z_0) = [f''(z_0)]' &= \frac{2}{2\pi i} \cdot \oint_C \left[\frac{1}{(z - z_0)^3}\right]' f(z) \diff z \\
+		&= \frac{2}{2\pi i} \oint_C \frac{-3}{(z - z_0)^4} \cdot (-1) f(z) \diff z \\
+		&= \frac{2 \times 3}{2\pi i} \oint_C \frac{f(z)}{(z - z_0)^4} \diff z
+	\end{align*}
+综上，推广到 $n$ 阶，得柯西积分公式：
+\begin{equation}
+	f^{(n)}(z_0) = \frac{n!}{2\pi i} \oint_C \frac{f(z)}{(z - z_0)^{n+1}} \diff z
+\end{equation}
+因此，解析函数必有$n$阶导，即复函数有一阶导则必有$n$阶导。有$n$阶导函数这点与幂级数(幂级数必是解析函数)相同，那两者是否等价？下面我们来证明解析函数都可以幂级数展开。
+
+\subsection{解析函数的泰勒展开}
+
+\subsubsection{泰勒展开定理}
+
+由解析函数的高阶导数公式可知：若 $f(z)$ 解析，则必有 $n$ 阶导数。这为泰勒展开提供了基础。
+
+\begin{theorem}[泰勒展开定理]
+	设 $f(z)$ 在以 $z_0$ 为圆心的圆域 $|z - z_0| < R$ 内解析。则对于该圆域内的任意点 $z$，$f(z)$ 可以展开为幂级数：
+	\begin{equation}
+		f(z) = \sum_{n=0}^{\infty} a_n (z - z_0)^n
+	\end{equation}
+	其中系数 $a_n$ 由 $f(z)$ 在 $z_0$ 处的导数确定：
+	\begin{equation}
+		a_n = \frac{f^{(n)}(z_0)}{n!} = \frac{1}{2\pi i} \oint_C \frac{f(\zeta)}{(\zeta - z_0)^{n+1}} \diff \zeta
+	\end{equation}
+\end{theorem}
+
+\begin{proof}
+	设 $z$ 为圆域 $|z - z_0| < R$ 内任意固定一点。
+	选取一个半径为 $r$ 的圆周 $C: |\zeta - z_0| = r$，使得 $|z - z_0| < r < R$。
+	
+	根据\textbf{柯西积分公式}：
+	\begin{equation}
+		f(z) = \frac{1}{2\pi i} \oint_C \frac{f(\zeta)}{\zeta - z} \diff \zeta
+	\end{equation}
+	
+	\textbf{1. 柯西核的变形与级数展开}
+	
+	对被积函数中的核 $\frac{1}{\zeta - z}$ 进行代数变形：
+	\begin{align*}
+		\frac{1}{\zeta - z} &= \frac{1}{(\zeta - z_0) - (z - z_0)} \\
+		&= \frac{1}{\zeta - z_0} \cdot \frac{1}{1 - \frac{z - z_0}{\zeta - z_0}}
+	\end{align*}
+	
+	由于 $\zeta$ 在圆周 $C$ 上（$|\zeta - z_0| = r$），而 $z$ 在圆内（$|z - z_0| < r$），定义公比 $q$：
+	\begin{equation*}
+		q = \left| \frac{z - z_0}{\zeta - z_0} \right| = \frac{|z - z_0|}{r} < 1
+	\end{equation*}
+	
+	根据几何级数求和公式 $\frac{1}{1-q} = \sum_{n=0}^{\infty} q^n$（当 $|q|<1$ 时）：
+	\begin{equation}
+		\frac{1}{1 - \frac{z - z_0}{\zeta - z_0}} = \sum_{n=0}^{\infty} \left( \frac{z - z_0}{\zeta - z_0} \right)^n
+	\end{equation}
+	代回核函数：
+	\begin{equation}
+		\frac{1}{\zeta - z} = \sum_{n=0}^{\infty} \frac{(z - z_0)^n}{(\zeta - z_0)^{n+1}}
+	\end{equation}
+	
+	\textbf{2. 积分与求和次序的交换（一致收敛性说明）}
+	
+	将级数代入积分式：
+	\begin{equation}
+		f(z) = \frac{1}{2\pi i} \oint_C f(\zeta) \left[ \sum_{n=0}^{\infty} \frac{(z - z_0)^n}{(\zeta - z_0)^{n+1}} \right] \diff \zeta
+	\end{equation}
+	
+	为了交换积分号 $\oint$ 与求和号 $\sum$，我们需要证明级数在积分路径 $C$ 上关于变量 $\zeta$ \textbf{一致收敛}。
+	
+	由于 $f(z)$ 在 $C$ 上连续，故有界，设 $|f(\zeta)| \le M$。
+	级数通项的模为：
+	\begin{equation*}
+		\left| \frac{f(\zeta)}{(\zeta - z_0)^{n+1}} (z - z_0)^n \right| = \frac{|f(\zeta)|}{|\zeta - z_0|} \cdot \left| \frac{z - z_0}{\zeta - z_0} \right|^n \le \frac{M}{r} \cdot q^n
+	\end{equation*}
+	其中 $q = \frac{|z - z_0|}{r} < 1$ 是常数。
+	由于几何级数 $\sum \frac{M}{r} q^n$ 收敛，根据\textbf{魏尔斯特拉斯 M 判别法}，被积函数的级数在 $C$ 上一致收敛。
+	
+	\textbf{3. 逐项积分求系数}
+	
+	因此，可以交换顺序：
+	\begin{align*}
+		f(z) = \sum_{n=0}^{\infty} (z - z_0)^n \cdot \left[ \frac{1}{2\pi i} \oint_C \frac{f(\zeta)}{(\zeta - z_0)^{n+1}} \diff \zeta \right] = \sum_{n=0}^{\infty} a_n (z - z_0)^n
+	\end{align*}
+	其中系数 $a_n$ 为：
+	\begin{equation}
+		a_n = \frac{1}{2\pi i} \oint_C \frac{f(\zeta)}{(\zeta - z_0)^{n+1}} \diff \zeta
+	\end{equation}
+	
+	根据解析函数的高阶导数公式 $f^{(n)}(z_0) = \frac{n!}{2\pi i} \oint_C \frac{f(\zeta)}{(\zeta - z_0)^{n+1}} \diff \zeta$，可得：
+	\begin{equation}
+		a_n = \frac{f^{(n)}(z_0)}{n!}
+	\end{equation}
+	
+	\textbf{结论}：解析函数 $f(z)$ 在其解析区域内必可展开为泰勒级数。且其幂级数展开必唯一。
+\end{proof}
+	
+	\subsection{解析函数的重要性质与应用}
+	
+	\subsubsection{柯西不等式 (Cauchy's Inequality)}
+	
+	\begin{theorem}[柯西不等式]
+		设 $f(z)$ 在圆域 $|z - z_0| < R$ 内解析，在闭圆 $|z - z_0| \le R$ 上连续。记 $M(R) = \max_{|z-z_0|=R} |f(z)|$。则 $f(z)$ 在圆心处的各阶导数满足：
 		\begin{equation}
-			|f_n(x) - f(x)| < \varepsilon
+			|f^{(n)}(z_0)| \le \frac{n! M(R)}{R^n}
 		\end{equation}
-		此即一致收敛（依无穷范数收敛）。
-		\begin{remark}
-			每个 $\varepsilon$ 都有一个 $N$（且该 $N$ 让所有 $x$ 都满足），故 $N$ 只与 $\varepsilon$ 相关，即 $N(\varepsilon)$。
-		\end{remark}
-	\end{definition}
+	\end{theorem}
+	
+	\begin{proof}
+		由解析函数的高阶导数公式：
+		\begin{equation*}
+			f^{(n)}(z_0) = \frac{n!}{2\pi i} \oint_C \frac{f(z)}{(z - z_0)^{n+1}} \diff z
+		\end{equation*}
+		其中 $C$ 为圆周 $|z - z_0| = R$。
+		利用估值不等式（ML不等式）：
+		\begin{align*}
+			|f^{(n)}(z_0)| &= \left| \frac{n!}{2\pi i} \oint_C \frac{f(z)}{(z - z_0)^{n+1}} \diff z \right| \\
+			&\le \frac{n!}{2\pi} \cdot \max_{z \in C} \left| \frac{f(z)}{(z - z_0)^{n+1}} \right| \cdot \text{Length}(C) \\
+			&= \frac{n!}{2\pi} \cdot \frac{M(R)}{R^{n+1}} \cdot 2\pi R = \frac{n! M(R)}{R^n}
+		\end{align*}
+	\end{proof}
+	
+	\subsubsection{刘维尔定理 (Liouville's Theorem)}
+	
+	\begin{theorem}[刘维尔定理]
+		有界整函数（在全平面解析）必为常数。
+	\end{theorem}
+	
+	\begin{proof}
+		设 $f(z)$ 在全平面解析（整函数），且有界，即存在常数 $M$，使得对于任意 $z$，都有 $|f(z)| \le M$。
+		
+		取 $n=1$ 时的柯西不等式：
+		\begin{equation*}
+			|f'(z_0)| \le \frac{M}{R}
+		\end{equation*}
+		由于 $f(z)$ 是整函数，此不等式对任意 $R > 0$ 都成立。
+		令 $R \to +\infty$，则 $\frac{M}{R} \to 0$。
+		\begin{equation*}
+			\therefore |f'(z_0)| = 0 \implies f'(z_0) = 0
+		\end{equation*}
+		因为 $z_0$ 是复平面内任意一点，故 $f'(z) \equiv 0$ 在全平面恒成立。
+		$\therefore f(z)$ 恒等于常数。
+	\end{proof}
+	
+	\subsubsection{代数基本定理 (Fundamental Theorem of Algebra)}
+	
+	\begin{theorem}[代数基本定理]
+		任何次数 $n \ge 1$ 的复系数多项式 $P(z) = a_0 z^n + a_1 z^{n-1} + \dots + a_n$ ($a_0 \neq 0$) 在复平面内至少有一个零点。
+	\end{theorem}
+	
+	\begin{proof}[反证法]
+		假设 $P(z)$ 在复平面内无零点。
+		则函数 $f(z) = \frac{1}{P(z)}$ 在全平面解析（因为分母永不为零）。
+		
+		考察 $z \to \infty$ 时的极限：
+		\begin{equation*}
+			\lim_{z \to \infty} P(z) = \lim_{z \to \infty} z^n \left( a_0 + \frac{a_1}{z} + \dots + \frac{a_n}{z^n} \right) = \infty
+		\end{equation*}
+		\begin{equation*}
+			\therefore \lim_{z \to \infty} f(z) = \lim_{z \to \infty} \frac{1}{P(z)} = 0
+		\end{equation*}
+		
+		根据极限定义，存在 $R > 0$，当 $|z| > R$ 时，$|f(z)| < 1$（有界）。
+		在闭圆盘 $|z| \le R$ 上，$f(z)$ 是解析函数（连续），闭区域上的连续函数必有界，设界为 $M$。
+		
+		综上，$f(z) = \frac{1}{P(z)}$ 在全平面有界。
+		由\textbf{刘维尔定理}，$f(z)$ 必为常数。
+		进而 $P(z)$ 也必须是常数。
+		这与 $P(z)$ 是 $n \ge 1$ 次多项式的假设矛盾。
+		
+		$\therefore P(z)$ 至少有一个零点。
+	\end{proof}
+	
+\subsubsection{莫雷拉定理 (Morera's Theorem)}
+
+\begin{theorem}[莫雷拉定理]
+	若函数 $f(z)$ 在单连通区域 $D$ 内连续，且对于 $D$ 内任意闭曲线 $C$，都有：
+	\begin{equation}
+		\oint_C f(z) \diff z = 0
+	\end{equation}
+	则 $f(z)$ 在 $D$ 内解析。
+\end{theorem}
+
+\begin{proof}
+	\textbf{第一步：构造原函数}
+	由于在 $D$ 内沿任意闭曲线积分为 0，根据前述定理，积分与路径无关。
+	固定 $z_0 \in D$，对于任意 $z \in D$，定义函数：
+	\begin{equation}
+		F(z) = \int_{z_0}^z f(\zeta) \diff \zeta
+	\end{equation}
+	
+	\textbf{第二步：证明 $F(z)$ 解析且 $F'(z) = f(z)$}
+	考察差商与 $f(z)$ 的差：
+	\begin{align*}
+		\frac{F(z+h) - F(z)}{h} - f(z) &= \frac{1}{h} \left( \int_{z_0}^{z+h} f(\zeta) \diff \zeta - \int_{z_0}^{z} f(\zeta) \diff \zeta \right) - f(z) \\
+		&= \frac{1}{h} \int_{z}^{z+h} f(\zeta) \diff \zeta - \frac{1}{h} \int_{z}^{z+h} f(z) \diff \zeta \\
+		&= \frac{1}{h} \int_{z}^{z+h} [f(\zeta) - f(z)] \diff \zeta
+	\end{align*}
+	取积分路径为连接 $z$ 到 $z+h$ 的直线段。由于 $f(z)$ 连续，对于任意 $\varepsilon > 0$，存在 $\delta > 0$，当 $|\zeta - z| \le |h| < \delta$ 时，有 $|f(\zeta) - f(z)| < \varepsilon$。
+	
+	利用估值不等式：
+	\begin{equation*}
+		\left| \frac{F(z+h) - F(z)}{h} - f(z) \right| \le \frac{1}{|h|} \cdot \max |f(\zeta) - f(z)| \cdot |h| < \varepsilon
+	\end{equation*}
+	令 $h \to 0$，即得 $F'(z) = f(z)$。
+	由于 $F(z)$ 在 $D$ 内处处可导，故 $F(z)$ 是解析函数。
+	
+	\textbf{第三步：利用解析函数性质得出结论}
+	因为 $F(z)$ 是解析函数，而\textbf{解析函数的导数仍然是解析函数}（由泰勒展开或柯西积分公式可知解析函数具有任意阶导数）。
+	所以 $F'(z)$ 也是解析函数。
+	即 $f(z)$ 在 $D$ 内解析。
+\end{proof}
+
+\subsection{解析函数充要条件的总结}
+
+综合前述内容，我们可以从微分、级数、几何和积分四个维度总结解析函数的等价刻画。
+
+\textbf{1. 代数/微分视角：柯西-黎曼方程 (C-R) + 可微性}
+
+$f(z) = u + iv$ 解析 $\iff u, v$ 可微且满足 C-R 方程：
+\begin{equation*}
+	\frac{\partial u}{\partial x} = \frac{\partial v}{\partial y}, \quad \frac{\partial u}{\partial y} = -\frac{\partial v}{\partial x}
+\end{equation*}
+
+\textbf{2. 级数视角：可泰勒展开}
+
+由泰勒展开定理可知，\textbf{可展开为幂级数是解析函数的第二个充分必要条件}。
+即：函数解析 $\iff$ 函数可在邻域内展开为收敛的幂级数 $\sum a_n (z-z_0)^n$。
+
+\textbf{3. 几何/位势视角：实部虚部互为共轭调和函数}
+
+\textbf{共轭调和是解析函数的第三个充分必要条件}。
+
+\begin{theorem}[共轭调和与解析性]
+	设 $u(x, y), v(x, y)$ 在区域 $D$ 内具有二阶连续偏导数。则 $f(z) = u + iv$ 在 $D$ 内解析的充要条件是：$u$ 和 $v$ 都是调和函数，且 $v$ 是 $u$ 的共轭调和函数（即满足 C-R 方程）。
+\end{theorem}
+
+\begin{proof}
+	\textbf{必要性 ($\implies$)}：
+	若 $f(z)$ 解析，则 $f'(z)$ 存在。由泰勒展开定理可知，解析函数具有任意阶导数，因此 $u, v$ 具有任意阶连续偏导数（满足二阶连续条件）。
+	在解析函数一章中已证，解析函数的实部和虚部必然满足 C-R 方程，且 $\Delta u = 0, \Delta v = 0$。
+	
+	\textbf{充分性 ($\Longleftarrow$)}：
+	若 $u, v$ 均为调和函数且满足 C-R 方程。
+	由于已知 $u, v$ 有二阶连续偏导数，则显然满足“一阶偏导数连续”这一条件。
+	根据解析函数的定义（C-R 方程 + $C^1$ 连续），$f(z) = u + iv$ 必定在 $D$ 内处处可导，即 $f(z)$ 解析。
+\end{proof}
+
+\textbf{4. 积分视角：莫雷拉定理（连续性 + 零积分）}
+
+结合柯西积分定理（必要性）和莫雷拉定理（充分性），这是\textbf{解析函数的第四个充分必要条件}。
+
+函数 $f(z)$ 在单连通区域 $D$ 内解析 $\iff$ $f(z)$ 在 $D$ 内连续，且沿 $D$ 内任意闭曲线 $C$ 的积分为 0（等价于积分与路径无关）。
+
+\begin{remark}
+	这四个视角展现了复分析的完美性：一个简单的“复可导”定义，竟然同时蕴含了如此丰富的代数结构、级数性质、几何调和性以及积分拓扑性质。
+\end{remark}
+	
+	\newpage
+	
+	\section{洛朗级数 (Laurent Series)}
 	
 	\subsection{洛朗级数的引入}
 	
@@ -820,48 +2261,6 @@
 	
 	\subsection{洛朗级数的系数}
 	
-	\subsubsection{正交性}
-	我们需要计算积分 $\oint_C \frac{1}{(z - z_0)^{n+1}} \diff z$，其中 $n \in \mathbb{Z}$。
-	
-	设 $z - z_0 = r \cdot e^{i\theta}$，则 $\diff z = i \cdot r \cdot e^{i\theta} \diff \theta$。
-	代入积分式：
-	\begin{align}
-		\oint_C \frac{1}{(z - z_0)^{n+1}} \diff z = \oint_C \frac{i \cdot r \cdot e^{i\theta}}{r^{n+1} \cdot e^{i\theta(n+1)}} \diff \theta = \frac{i}{r^n} \oint_C e^{-in\theta} \diff \theta
-	\end{align}
-	
-	分情况讨论：
-	\begin{enumerate}
-		\item 当 $n=0$ 时：
-		\begin{equation*}
-			\oint_C \frac{1}{z - z_0} \diff z = \oint_C i \diff \theta = \int_{-\pi}^{\pi} i \diff \theta = 2\pi i
-		\end{equation*}
-		
-		\item 当 $n > 0$ 时：
-		\begin{align*}
-			\oint_C e^{-in\theta} \diff \theta &= \int_{-\pi}^{\pi} e^{-in\theta} \diff \theta = \frac{e^{-in\theta}}{-in} \bigg|_{-\pi}^{\pi} \\
-			&= - \frac{1}{in} (e^{-i\pi n} - e^{i\pi n}) \\
-			&= - \frac{1}{in} \cdot (-2i) \cdot \sin(\pi n) = 0
-		\end{align*}
-		
-		\item 当 $n < 0$ 时：
-		此时 $n+1 \le 0$。设 $-(n+1) = k$，则 $k \ge 0$。
-		\begin{equation*}
-			\oint_C (z - z_0)^{-(n+1)} \diff z = \oint_C (z - z_0)^k \diff z
-		\end{equation*}
-		由于 $(z - z_0)^k$ 在全平面解析，由柯西积分定理可知上式积分为0.
-
-	\end{enumerate}
-	
-	\begin{lemma}[正交性]
-		\begin{equation} \label{eq:orthogonality}
-			\oint_C \frac{1}{(z - z_0)^{n+1}} \diff z = 
-			\begin{cases}
-				2\pi i, & n=0 \\
-				0, & n \neq 0,n \in \mathbb{Z}
-			\end{cases}
-		\end{equation}
-		
-	\end{lemma}
 	
 	\subsubsection{系数公式}
 	假设 $f(z)$ 可展开为洛朗级数，两边同时除以 $(z-z_0)^{n+1}$ 并积分：
@@ -1243,57 +2642,7 @@
 	\end{figure}
 	
 
-	\subsection{解析函数的$n$阶导数}
-	
- $f(z)$ 全平面解析，
-	考虑积分 $\oint_C \frac{f(z)}{(z - z_0)^{n+1}} \diff z$。
-	
-	由于 $f(z)$ 全平面解析，$\frac{f(z)}{(z - z_0)^{n+1}}$ 在 $z_0$ 处不解析（$n \ge 0$ 时）。
-	$C$ 路径可无限逼近 $z_0$，记为 $C_\varepsilon$。在 $C_\varepsilon$ 中 $f(z) \approx f(z_0)$。
-	
-	\begin{equation}
-		\oint_C \frac{f(z)}{(z - z_0)^{n+1}} \diff z = \oint_{C_\varepsilon} \frac{f(z)}{(z - z_0)^{n+1}} \diff z = f(z_0) \oint_{C_\varepsilon} \frac{\diff z}{(z - z_0)^{n+1}} = f(z_0) \oint_C \frac{\diff z}{(z - z_0)^{n+1}}
-	\end{equation}
-	
-	\begin{enumerate}
-		\item 当 $n=0$ 时：
-		\begin{align}
-			\oint_C \frac{f(z)}{z - z_0} \diff z &= f(z_0) \oint_C \frac{1}{z - z_0} \diff z = f(z_0) \cdot 2\pi i \\
-			 f(z_0) &= \frac{1}{2\pi i} \oint_C \frac{f(z)}{z - z_0} \diff z
-		\end{align}
-		
-		\item 对 $z_0$ 求导：
-		\begin{equation*}
-			f'(z_0) = \frac{1}{2\pi i} \cdot \oint_C \left(\frac{1}{z - z_0}\right)' f(z) \diff z = \frac{1}{2\pi i} \oint_C \frac{f(z)}{(z - z_0)^2} \diff z
-		\end{equation*}
-		
-		\item 二阶导数：
-		\begin{align*}
-			f''(z_0) = [f'(z_0)]' &= \frac{1}{2\pi i} \oint_C \left(\frac{1}{(z - z_0)^2}\right)' \cdot f(z) \diff z \\
-			&= \frac{1}{2\pi i} \int_C (z - z_0)^{-3} \cdot (-2) \cdot (-1) f(z) \diff z \\
-			&= \frac{2}{2\pi i} \oint_C \frac{f(z)}{(z - z_0)^3} \diff z
-		\end{align*}
-		
-		\item 三阶导数：
-		\begin{align*}
-			f'''(z_0) = [f''(z_0)]' &= \frac{2}{2\pi i} \cdot \oint_C \left[\frac{1}{(z - z_0)^3}\right]' f(z) \diff z \\
-			&= \frac{2}{2\pi i} \oint_C \frac{-3}{(z - z_0)^4} \cdot (-1) f(z) \diff z \\
-			&= \frac{2 \times 3}{2\pi i} \oint_C \frac{f(z)}{(z - z_0)^4} \diff z
-		\end{align*}
-	\end{enumerate}
-	
-	综上，推广到 $n$ 阶：
-	\begin{equation}
-		f^{(n)}(z_0) = \frac{n!}{2\pi i} \oint_C \frac{f(z)}{(z - z_0)^{n+1}} \diff z
-	\end{equation}
-	
-	因此，当 $n \ge 0$ 时：
-	\begin{equation}
-		a_n = \frac{f^{(n)}(z_0)}{n!} = \frac{1}{2\pi i} \oint_C \frac{f(z)}{(z - z_0)^{n+1}} \diff z
-	\end{equation}
-	\begin{remark}
-		即洛朗展开的正幂项（泰勒展开）系数形式仍与实函数相同。
-	\end{remark}
+
 	
 	\newpage
 	
@@ -1845,7 +3194,7 @@ $ Q'(a)$ 存在, P(z) 在 $ a $ 点连续.若两个都解析，$Q'(a) $ 必存�
 	\end{proof}
 	
 	\begin{example}
-		求 $A = \int_{-\infty}^{+\infty} \frac{\sin x}{x} \diff x$。
+		求 $A = P.V\int_{-\infty}^{+\infty} \frac{\sin x}{x} \diff x$。
 		
 		\begin{solution}
 			构造函数 $f(z) = \frac{e^{iz}}{z} = \frac{\cos z + i \sin z}{z}$。
@@ -2058,7 +3407,7 @@ $ Q'(a)$ 存在, P(z) 在 $ a $ 点连续.若两个都解析，$Q'(a) $ 必存�
 		当 $R \to \infty$ 时，$M_R \to 0$，故 $|I_R| \to 0$。
 	\end{proof}
 	
-\subsection{应用：计算 Dirichlet 积分}
+\subsection{应用}
 
 
 
@@ -2080,14 +3429,14 @@ $ Q'(a)$ 存在, P(z) 在 $ a $ 点连续.若两个都解析，$Q'(a) $ 必存�
 \end{align*}
 
 \begin{equation}
-	\int_{-\infty}^{+\infty} \frac{e^{ix}}{x} \diff x = \pi i
+P.V	\int_{-\infty}^{+\infty} \frac{e^{ix}}{x} \diff x = \pi i
 \end{equation}
 比较虚部：
 \begin{equation}
-	\int_{-\infty}^{+\infty} \frac{\sin x}{x} \diff x = \pi
+P.V	\int_{-\infty}^{+\infty} \frac{\sin x}{x} \diff x = \pi
 \end{equation}
 \begin{equation}
-	\int_{0}^{+\infty} \frac{\sin x}{x} \diff x = \frac{\pi}{2}
+P.V	\int_{0}^{+\infty} \frac{\sin x}{x} \diff x = \frac{\pi}{2}
 \end{equation}
 
 \begin{example}[傅里叶变换]
@@ -2162,5 +3511,109 @@ $ Q'(a)$ 存在, P(z) 在 $ a $ 点连续.若两个都解析，$Q'(a) $ 必存�
 		\end{equation}
 		\end{solution}
 	\end{example}
+	
+	\newpage
+	
+	% ======================================
+	% 在这里插入 \appendix，后面的 section 就会变成附录
+	% ======================================
+	\appendix
+	
+		\section{复指数函数的极限定义}
+	
+	另一种定义复指数函数的方法是利用极限，这种方法类比实指数函数的欧拉定义。
+	
+	\begin{proposition}[指数函数的极限定义]
+		对于任意 $z \in \mathbb{C}$，极限 $e^z = \lim_{n \to \infty} \left( 1 + \frac{z}{n} \right)^n$ 存在。
+	\end{proposition}
+	
+	\begin{proof}
+		证明分为以下步骤：
+		
+		\textbf{1) 若 $z = x \in \mathbb{R}$：}
+		由实分析可知，极限为实指数函数 $e^x$。
+		
+		\textbf{2) 若 $z = iy$ ($y \in \mathbb{R}$)：}
+		下证极限为 $\cos y + i \sin y$。
+		
+		将复数转化为极坐标形式：
+		\begin{equation*}
+			1 + \frac{iy}{n} = r_n (\cos \theta_n + i \sin \theta_n)
+		\end{equation*}
+		其中模长 $r_n = \sqrt{1 + \frac{y^2}{n^2}}$，辐角 $\theta_n = \arctan \frac{y}{n}$。
+		
+		根据棣莫弗公式：
+		\begin{equation*}
+			\left( 1 + \frac{iy}{n} \right)^n = r_n^n (\cos n\theta_n + i \sin n\theta_n)
+		\end{equation*}
+		
+		由于复数乘法是连续映射，我们可以分别求模长和辐角的极限：
+		\begin{equation*}
+			\lim_{n \to \infty} \left( 1 + \frac{iy}{n} \right)^n = \left( \lim_{n \to \infty} r_n^n \right) \left( \cos(\lim_{n \to \infty} n\theta_n) + i \sin(\lim_{n \to \infty} n\theta_n) \right)
+		\end{equation*}
+		
+		考察模长的极限：
+		\begin{equation*}
+			\lim_{n \to \infty} r_n^n = \lim_{n \to \infty} \left( 1 + \frac{y^2}{n^2} \right)^{\frac{n}{2}} = \lim_{n \to \infty} \left[ \left( 1 + \frac{y^2}{n^2} \right)^{\frac{n^2}{y^2}} \right]^{\frac{y^2}{2n}} = e^0 = 1
+		\end{equation*}
+		
+		考察辐角的极限：
+		\begin{equation*}
+			\lim_{n \to \infty} n\theta_n = \lim_{n \to \infty} n \arctan \frac{y}{n} = \lim_{t \to 0} \frac{\arctan(yt)}{t} = y
+		\end{equation*}
+		
+		因此：
+		\begin{equation*}
+			\lim_{n \to \infty} \left( 1 + \frac{iy}{n} \right)^n = 1 \cdot (\cos y + i \sin y) = \cos y + i \sin y
+		\end{equation*}
+		
+		\textbf{3) 指数函数的加法性质：}
+		说明若 $\lim_{n \to \infty} \left( 1 + \frac{z_k}{n} \right)^n$ 存在 ($k=1,2$)，则和的极限也存在且等于积。
+		
+		考察以下代数恒等式：
+		\begin{align*}
+			\left( 1 + \frac{z_1 + z_2}{n} \right) &= \left( 1 + \frac{z_1}{n} + \frac{z_2}{n} \right) \\
+			&= \frac{\left( 1 + \frac{z_1}{n} \right) \left( 1 + \frac{z_2}{n} \right)}{1 + \frac{z_1 z_2 / n^2}{1 + \frac{z_1+z_2}{n}}}
+		\end{align*}
+		两边取 $n$ 次方并取极限：
+		\begin{align*}
+			\lim_{n \to \infty} \left( 1 + \frac{z_1 + z_2}{n} \right)^n &= \frac{\lim_{n \to \infty} \left( 1 + \frac{z_1}{n} \right)^n \cdot \lim_{n \to \infty} \left( 1 + \frac{z_2}{n} \right)^n}{\lim_{n \to \infty} \left( 1 + \frac{1}{n^2} \frac{z_1 z_2}{1 + \frac{z_1+z_2}{n}} \right)^n}
+		\end{align*}
+		对于分母部分，利用引理 $\lim_{n \to \infty} (1 + \frac{C}{n^2})^n = 1$（其中 $C$ 为有界量），可知分母极限为 1。
+		
+		因此：
+		\begin{equation*}
+			\lim_{n \to \infty} \left( 1 + \frac{z_1 + z_2}{n} \right)^n = \lim_{n \to \infty} \left( 1 + \frac{z_1}{n} \right)^n \cdot \lim_{n \to \infty} \left( 1 + \frac{z_2}{n} \right)^n
+		\end{equation*}
+		这确立了 $e^{z_1+z_2} = e^{z_1} e^{z_2}$。
+		
+		\textbf{4) 综合结论：}
+		对于任意 $z = x + iy$，由步骤 3 的加法性质及步骤 1、2 的结果可得：
+		\begin{equation}
+			e^{x+iy} = e^x \cdot e^{iy} = e^x (\cos y + i \sin y)
+		\end{equation}
+	\end{proof}
+	
+	\section{微分方程定义的复指数函数用柯西乘积证明指数律}
+	\begin{proposition}[指数律/同态]
+		对任意 $z_1, z_2 \in \mathbb{C}$，有 $e^{z_1 + z_2} = e^{z_1} \cdot e^{z_2}$。
+	\end{proposition}
+	
+	\begin{proof}
+		利用级数的柯西乘积（Cauchy Product）：
+		\begin{align*}
+			e^{z_1} \cdot e^{z_2} &= \left( \sum_{n=0}^{\infty} \frac{z_1^n}{n!} \right) \cdot \left( \sum_{m=0}^{\infty} \frac{z_2^m}{m!} \right) \\
+			&= \sum_{k=0}^{\infty} \sum_{j=0}^{k} \left( \frac{z_1^j}{j!} \cdot \frac{z_2^{k-j}}{(k-j)!} \right)
+		\end{align*}
+		为了凑出二项式系数，在通项中分子分母同乘 $k!$：
+		\begin{align*}
+			&= \sum_{k=0}^{\infty} \frac{1}{k!} \sum_{j=0}^{k} \frac{k!}{j!(k-j)!} z_1^j z_2^{k-j} \\
+			&= \sum_{k=0}^{\infty} \frac{1}{k!} \sum_{j=0}^{k} \binom{k}{j} z_1^j z_2^{k-j}
+		\end{align*}
+		根据二项式定理 $\sum_{j=0}^{k} \binom{k}{j} a^j b^{k-j} = (a+b)^k$，得：
+		\begin{equation*}
+			= \sum_{k=0}^{\infty} \frac{1}{k!} (z_1 + z_2)^k = e^{z_1 + z_2}
+		\end{equation*}
+	\end{proof}
 	
 \end{document}
