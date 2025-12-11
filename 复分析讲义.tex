@@ -68,7 +68,7 @@
 % ========== 文档信息 ==========
 \title{复分析讲义}
 \author{Albert Chen}
-\date{2025年12月4日}
+\date{2025年12月6日}
 
 \begin{document}
 	
@@ -1993,7 +1993,7 @@ $C$ 路径可无限逼近 $z_0$，记为 $C_\varepsilon$。在 $C_\varepsilon$ �
 	
 	\subsection{解析函数的重要性质与应用}
 	
-	\subsubsection{柯西不等式 (Cauchy's Inequality)}
+	\subsubsection{柯西不等式}
 	
 	\begin{theorem}[柯西不等式]
 		设 $f(z)$ 在圆域 $|z - z_0| < R$ 内解析，在闭圆 $|z - z_0| \le R$ 上连续。记 $M(R) = \max_{|z-z_0|=R} |f(z)|$。则 $f(z)$ 在圆心处的各阶导数满足：
@@ -2016,7 +2016,7 @@ $C$ 路径可无限逼近 $z_0$，记为 $C_\varepsilon$。在 $C_\varepsilon$ �
 		\end{align*}
 	\end{proof}
 	
-	\subsubsection{刘维尔定理 (Liouville's Theorem)}
+	\subsubsection{刘维尔定理}
 	
 	\begin{theorem}[刘维尔定理]
 		有界整函数（在全平面解析）必为常数。
@@ -2038,7 +2038,7 @@ $C$ 路径可无限逼近 $z_0$，记为 $C_\varepsilon$。在 $C_\varepsilon$ �
 		$\therefore f(z)$ 恒等于常数。
 	\end{proof}
 	
-	\subsubsection{代数基本定理 (Fundamental Theorem of Algebra)}
+	\subsubsection{代数基本定理}
 	
 	\begin{theorem}[代数基本定理]
 		任何次数 $n \ge 1$ 的复系数多项式 $P(z) = a_0 z^n + a_1 z^{n-1} + \dots + a_n$ ($a_0 \neq 0$) 在复平面内至少有一个零点。
@@ -2067,7 +2067,7 @@ $C$ 路径可无限逼近 $z_0$，记为 $C_\varepsilon$。在 $C_\varepsilon$ �
 		$\therefore P(z)$ 至少有一个零点。
 	\end{proof}
 	
-\subsubsection{莫雷拉定理 (Morera's Theorem)}
+\subsubsection{莫雷拉定理}
 
 \begin{theorem}[莫雷拉定理]
 	若函数 $f(z)$ 在单连通区域 $D$ 内连续，且对于 $D$ 内任意闭曲线 $C$，都有：
@@ -2154,9 +2154,11 @@ $f(z) = u + iv$ 解析 $\iff u, v$ 可微且满足 C-R 方程：
 	
 	\newpage
 	
-	\section{洛朗级数 (Laurent Series)}
+	\section{洛朗级数}
 	
 	\subsection{洛朗级数的引入}
+	
+	
 	
 	\subsubsection{引例}
 	考虑函数 $f(z) = \frac{1}{1-z}$。
@@ -2259,13 +2261,113 @@ $f(z) = u + iv$ 解析 $\iff u, v$ 可微且满足 C-R 方程：
 		\end{itemize}
 	\end{remark}
 	
-	\subsection{洛朗级数的系数}
+	\subsection{洛朗级数展开定理的严格证明}
 	
+	\begin{theorem}[洛朗展开定理]
+		设 $f(z)$ 在圆环域 $D: r < |z - z_0| < R$ 内解析。则对 $D$ 内任意点 $z$，$f(z)$ 必可展开为双边幂级数：
+		\begin{equation}
+			f(z) = \sum_{n=-\infty}^{+\infty} a_n (z - z_0)^n
+		\end{equation}
+		其中系数 $a_n$ 由下式给出（$C$ 为 $D$ 内绕 $z_0$ 的任意正向简单闭曲线）：
+		\begin{equation}
+			a_n = \frac{1}{2\pi i} \oint_C \frac{f(\zeta)}{(\zeta - z_0)^{n+1}} \diff \zeta, \quad n \in \mathbb{Z}
+		\end{equation}
+	\end{theorem}
 	
-	\subsubsection{系数公式}
-	假设 $f(z)$ 可展开为洛朗级数，两边同时除以 $(z-z_0)^{n+1}$ 并积分：
+	\begin{proof}
+		设 $z$ 为圆环域内任意固定一点。在 $D$ 内取两个以 $z_0$ 为圆心的圆周 $C_1$ 和 $C_2$，半径分别为 $r_1$ 和 $r_2$，满足 $r < r_1 < |z - z_0| < r_2 < R$。
+		\begin{remark}
+		用解析函数必能泰勒展开的证明方法，利用核函数的几何级数展开并证明一致收敛，符号换序得出。
+		\end{remark}
+		
+		根据\textbf{多连通区域的柯西积分公式}：
+		\begin{equation} \label{eq:laurent_split}
+			f(z) = \frac{1}{2\pi i} \oint_{C_2} \frac{f(\zeta)}{\zeta - z} \diff \zeta - \frac{1}{2\pi i} \oint_{C_1} \frac{f(\zeta)}{\zeta - z} \diff \zeta
+		\end{equation}
+		我们将这两部分积分分别称为正幂部（解析部）和负幂部（主要部）。
+		
+		\textbf{1. 正幂部分的展开（与泰勒展开相同）}
+		
+		对于 $C_2$ 上的积分，由于 $\zeta \in C_2$，有 $|\zeta - z_0| = r_2 > |z - z_0|$。
+		\begin{equation*}
+			\frac{1}{\zeta - z} = \frac{1}{(\zeta - z_0) - (z - z_0)} = \frac{1}{\zeta - z_0} \cdot \frac{1}{1 - \frac{z - z_0}{\zeta - z_0}}
+		\end{equation*}
+		令 $q = \frac{z - z_0}{\zeta - z_0}$，则 $|q| = \frac{|z - z_0|}{r_2} < 1$。展开为几何级数：
+		\begin{equation*}
+			\frac{1}{\zeta - z} = \sum_{n=0}^{\infty} \frac{(z - z_0)^n}{(\zeta - z_0)^{n+1}}
+		\end{equation*}
+		
+		\textbf{关于积分与求和交换次序的证明（一致收敛性）：}
+		由于 $f(z)$ 在 $C_2$ 上连续，设 $|f(\zeta)| \le M_2$。
+		级数通项的模为：
+		\begin{equation*}
+			\left| \frac{f(\zeta)}{(\zeta - z_0)^{n+1}} (z - z_0)^n \right| = \frac{|f(\zeta)|}{|\zeta - z_0|} \cdot \left| \frac{z - z_0}{\zeta - z_0} \right|^n \le \frac{M_2}{r_2} \cdot \left( \frac{|z - z_0|}{r_2} \right)^n
+		\end{equation*}
+		由于 $|z-z_0| < r_2$，公比 $q < 1$，上述几何级数收敛且与积分变量 $\zeta$ 无关。
+		根据 \textbf{魏尔斯特拉斯 M 判别法}，该级数在 $C_2$ 上关于 $\zeta$ 一致收敛。因此可以逐项积分：
+		\begin{align*}
+			\frac{1}{2\pi i} \oint_{C_2} \frac{f(\zeta)}{\zeta - z} \diff \zeta &= \sum_{n=0}^{\infty} (z - z_0)^n \cdot \left[ \frac{1}{2\pi i} \oint_{C_2} \frac{f(\zeta)}{(\zeta - z_0)^{n+1}} \diff \zeta \right] \\
+			&= \sum_{n=0}^{\infty} a_n (z - z_0)^n
+		\end{align*}
+		
+		\textbf{2. 负幂部分的展开（洛朗特有）}
+		
+		对于 $C_1$ 上的积分，由于 $\zeta \in C_1$，有 $|\zeta - z_0| = r_1 < |z - z_0|$。
+		我们需要提取大的部分 $(z - z_0)$：
+		\begin{align*}
+			- \frac{1}{\zeta - z} &= \frac{1}{z - \zeta} = \frac{1}{(z - z_0) - (\zeta - z_0)} \\
+			&= \frac{1}{z - z_0} \cdot \frac{1}{1 - \frac{\zeta - z_0}{z - z_0}}
+		\end{align*}
+		令 $q = \frac{\zeta - z_0}{z - z_0}$，则 $|q| = \frac{r_1}{|z - z_0|} < 1$。展开为几何级数：
+		\begin{equation*}
+			- \frac{1}{\zeta - z} = \frac{1}{z - z_0} \sum_{k=0}^{\infty} \left( \frac{\zeta - z_0}{z - z_0} \right)^k = \sum_{k=0}^{\infty} \frac{(\zeta - z_0)^k}{(z - z_0)^{k+1}}
+		\end{equation*}
+		
+		\textbf{同样利用 M 判别法证明一致收敛性：}
+		在 $C_1$ 上，$\left| \frac{(\zeta - z_0)^k}{(z - z_0)^{k+1}} f(\zeta) \right| \le \frac{M_1}{|z - z_0|} \cdot \left( \frac{r_1}{|z - z_0|} \right)^k$。
+		因为 $r_1 < |z - z_0|$，级数一致收敛，可逐项积分：
+		\begin{align*}
+			- \frac{1}{2\pi i} \oint_{C_1} \frac{f(\zeta)}{\zeta - z} \diff \zeta &= \frac{1}{2\pi i} \oint_{C_1} f(\zeta) \left( \sum_{k=0}^{\infty} \frac{(\zeta - z_0)^k}{(z - z_0)^{k+1}} \right) \diff \zeta \\
+			&= \sum_{k=0}^{\infty} \frac{1}{(z - z_0)^{k+1}} \cdot \left[ \frac{1}{2\pi i} \oint_{C_1} f(\zeta) (\zeta - z_0)^k \diff \zeta \right]
+		\end{align*}
+		
+		\textbf{3. 系数的统一}
+		
+		令 $n = -(k+1)$，则 $k = -n-1$。当 $k=0$ 时 $n=-1$；当 $k \to \infty$ 时 $n \to -\infty$。
+		上式变为：
+		\begin{equation*}
+			\sum_{n=-\infty}^{-1} (z - z_0)^n \cdot \left[ \frac{1}{2\pi i} \oint_{C_1} \frac{f(\zeta)}{(\zeta - z_0)^{n+1}} \diff \zeta \right]
+		\end{equation*}
+		
+		注意积分路径 $C_1$ 和 $C_2$ 都在解析区域 $D$ 内。根据\textbf{柯西积分定理（多连通区域变形）}，被积函数 $\frac{f(\zeta)}{(\zeta - z_0)^{n+1}}$ 在 $C_1$ 和 $C_2$ 之间的区域解析，因此沿 $C_1$、$C_2$ 或任意中间路径 $C$ 的积分值相等。
+		
+		统一记为 $a_n = \frac{1}{2\pi i} \oint_C \frac{f(\zeta)}{(\zeta - z_0)^{n+1}} \diff \zeta$。
+		
+		将正幂部分 ($n \ge 0$) 和负幂部分 ($n < 0$) 合并，即得：
+		\begin{equation*}
+			f(z) = \sum_{n=-\infty}^{+\infty} a_n (z - z_0)^n
+		\end{equation*}
+	\end{proof}
+	
+	\subsection{利用核函数正交性形式证明洛朗级数}
+	
+	\begin{remark}
+		在 5.2 节中，我们通过柯西积分公式和几何级数展开，\textbf{构造性地}证明了洛朗级数的存在性，并利用魏尔斯特拉斯 M 判别法证明了该级数在积分路径上是一致收敛的。
+		
+		基于此结论，我们可以合法地交换积分与求和的顺序，从而利用\textbf{正交性}反推系数。这提供了一种计算系数的直观方法。
+	\end{remark}
+	
+	假设 $f(z)$ 在圆环域内已展开为一致收敛的洛朗级数：
 	\begin{equation}
-		\oint_C \frac{f(z)}{(z - z_0)^{n+1}} \diff z = \sum_{-\infty}^{+\infty} a_k \cdot \oint_C (z - z_0)^{k-n-1} \diff z
+		f(z) = \sum_{k=-\infty}^{+\infty} a_k (z - z_0)^k
+	\end{equation}
+	为了求出特定的系数 $a_n$（$n \in \mathbb{Z}$），我们在等式两边同时乘以 $(z - z_0)^{-n-1}$，然后沿圆环内绕 $z_0$ 的正向闭曲线 $C$ 积分：
+	\begin{equation}
+		\oint_C \frac{f(z)}{(z - z_0)^{n+1}} \diff z = \oint_C \left( \sum_{k=-\infty}^{+\infty} a_k (z - z_0)^{k-n-1} \right) \diff z
+	\end{equation}
+	由于级数的一致收敛性（由 5.2 节定理保证），我们可以交换积分与求和的次序：
+	\begin{equation}
+		\oint_C \frac{f(z)}{(z - z_0)^{n+1}} \diff z = \sum_{k=-\infty}^{+\infty} a_k \cdot \oint_C (z - z_0)^{k-n-1} \diff z
 	\end{equation}
 	这里 $n$ 为固定数，$n \in \mathbb{Z}$。根据正交性引理 \eqref{eq:orthogonality}：
 	\begin{equation}
@@ -2284,8 +2386,7 @@ $f(z) = u + iv$ 解析 $\iff u, v$ 可微且满足 C-R 方程：
 		a_n = \frac{1}{2\pi i} \oint_C \frac{f(z)}{(z - z_0)^{n+1}} \diff z
 	\end{equation}
 	
-	\subsubsection{系数计算的泛函分析视角,弧度制的洛朗级数就是傅里叶级数}
-	从泛函内积的角度去看系数（可看出弧度制的洛朗级数就是傅里叶级数）。
+	\subsection{利用泛函分析内积形式证明洛朗级数,弧度制下是傅里叶级数}
 	
 	定义复变函数内积：
 	\begin{equation}
@@ -2301,7 +2402,7 @@ $f(z) = u + iv$ 解析 $\iff u, v$ 可微且满足 C-R 方程：
 	\begin{equation}
 		f(z) = \sum_{-\infty}^{+\infty} a_n \cdot R^n \cdot e^{in\theta}
 	\end{equation}
-	这即是傅里叶级数形式，系数为 $a_n \cdot R^n$。利用正交性求系数：
+	这即是傅里叶级数形式，系数为 $a_n \cdot R^n$。
 	\begin{align*}
 		a_n \cdot R^n &= \frac{<f(z), e^{in\theta}>}{<e^{in\theta}, e^{in\theta}>} \\
 		&= \frac{\int_0^{2\pi} f(z)  \cdot e^{-in\theta} \diff \theta}{\int_0^{2\pi}  e^{in\theta}  \cdot e^{-in\theta} \diff \theta} \\
@@ -2646,7 +2747,7 @@ $f(z) = u + iv$ 解析 $\iff u, v$ 可微且满足 C-R 方程：
 	
 	\newpage
 	
-	\section{留数 (Residue)}
+	\section{留数}
 	
 	\subsection{由洛朗级数定义}
 	设 $f(z) = \sum_{-\infty}^{+\infty} a_n \cdot (z - z_0)^n, \quad n \in \mathbb{Z}$。
@@ -3102,7 +3203,7 @@ $ Q'(a)$ 存在, P(z) 在 $ a $ 点连续.若两个都解析，$Q'(a) $ 必存�
 	
 	\section{积分引理与应用}
 	
-	\subsection{小弧引理 (Small Arc Lemma)}
+	\subsection{小弧引理}
 	
 	\begin{lemma}
 		若 $a$ 为 $f(z)$ 的一阶奇点，则：
@@ -3271,6 +3372,7 @@ $ Q'(a)$ 存在, P(z) 在 $ a $ 点连续.若两个都解析，$Q'(a) $ 必存�
 	\end{example}
 	
 	\subsection{Jordan 引理}
+	\subsubsection{上半平面 ($a > 0$)}
 	
 	\begin{lemma}[Jordan 引理]
 	满足以下条件
@@ -3407,6 +3509,136 @@ $ Q'(a)$ 存在, P(z) 在 $ a $ 点连续.若两个都解析，$Q'(a) $ 必存�
 		当 $R \to \infty$ 时，$M_R \to 0$，故 $|I_R| \to 0$。
 	\end{proof}
 	
+	\subsubsection{下半平面 ($a < 0$)}
+	
+	
+	\begin{figure}[htbp]
+		\centering
+		\begin{tikzpicture}[scale=1.2]
+			% --- 定义箭头样式 ---
+			\tikzset{
+				midarrow/.style={
+					decoration={markings, mark=at position 0.55 with {\arrow{>}}},
+					postaction={decorate}
+				}
+			}
+			
+			% 定义半径
+			\def\R{3.0}
+			
+			% --- 1. 区域填充 (下半平面淡红色背景) ---
+			\fill[red!5] (\R,0) arc (360:180:\R) -- cycle;
+			
+			% --- 2. 坐标轴 ---
+			\draw[->, gray] (-\R-0.8,0) -- (\R+0.8,0) node[right, black] {Re};
+			\draw[->, gray] (0,\R*0.3) -- (0,-\R-0.5) node[right, black] {Im}; % y轴向下延伸
+			
+			% --- 3. 绘制下半大圆弧 C_R^- ---
+			% 红色加粗线，顺时针或逆时针均可，这里画出下半圆
+			\draw[thick, red!80!black, midarrow] (\R,0) arc (0:-180:\R);
+			
+			% 标注 C_R
+			\node[red!80!black] at (-135:\R+0.3) {$C_R^-$};
+			
+			% --- 4. 辅助线与标注 ---
+			\draw[dashed, gray] (0,0) -- (-60:\R) node[midway, fill=red!5, inner sep=1pt] {$R$};
+			
+			% 标注点
+			\filldraw[black] (\R,0) circle (1pt) node[above] {$R$};
+			\filldraw[black] (-\R,0) circle (1pt) node[above] {$-R$};
+			\filldraw[black] (0,0) circle (1pt) node[above left] {$O$};
+			
+			% --- 5. 虚线连接实轴 ---
+			\draw[dashed, gray] (-\R,0) -- (\R,0);
+			
+		\end{tikzpicture}
+		\caption{Jordan 引理积分路径示意图：下半平面大圆弧 $C_R^-$}
+		\label{fig:jordan_lemma_diagram_lower}
+	\end{figure}
+	
+	\begin{proof}
+		证明过程与上思路完全相同
+		
+		设路径 $C_R^-$ 为下半圆，参数化设为：
+		$z = R \cdot e^{i\theta} \quad -\pi \le \theta \le 0$，
+		$\diff z = i \cdot R \cdot e^{i\theta} \diff \theta$。
+		
+		\begin{align*}
+			|I_R| &= \left|\int_{-\pi}^{0} f(z) e^{iaz} \diff z\right| \\
+			&\le \int_{-\pi}^{0} |f(Re^{i\theta})| \cdot |e^{iaR(\cos\theta + i\sin\theta)}| \cdot |iRe^{i\theta}| \diff \theta \\
+			&\le M_R \cdot R \cdot \int_{-\pi}^{0} e^{-aR \sin \theta} \diff \theta
+		\end{align*}
+		
+		
+		利用对称性 $\int_0^{-\pi} e^{-aR \sin \theta} \diff \theta = 2 \int_0^{\frac{-\pi}{2}} e^{-aR \sin \theta} \diff \theta$。
+		
+	\textbf{Jordan 不等式（下半平面侧）：} 在 $[-\frac{\pi}{2}, 0]$ 上，$\sin \theta \le \frac{2}{\pi} \theta$（弧在弦下方，即绝对值更大）。
+	
+	\begin{figure}[h]
+		\centering
+		\begin{tikzpicture}[scale=3]
+			% --- 定义参数 ---
+			\def\PIHALF{1.5707963} % pi/2 的近似值
+			
+			% --- 1. 绘制坐标轴 ---
+			% x轴向左延伸，y轴向下延伸
+			\draw[->, thick, gray] (-2.0,0) -- (0.2,0) node[right, black] {$\theta$};
+			\draw[->, thick, gray] (0,-1.3) -- (0,0.2) node[above, black] {$y$};
+			
+			% --- 2. 绘制正弦曲线 (弧) ---
+			% domain 从 -pi/2 到 0
+			\draw[blue, very thick, domain=-\PIHALF:0, samples=100] 
+			plot (\x, {sin(\x r)}) node[left] {$y=\sin\theta$};
+			
+			% --- 3. 绘制线性函数 (弦) ---
+			% 连接 (-pi/2, -1) 和 (0,0)
+			\draw[red, very thick] (-\PIHALF, -1) -- (0,0) 
+			node[midway, above left] {$y=\frac{2}{\pi}\theta$};
+			
+			% --- 4. 填充区域 (强调不等式关系) ---
+			\fill[green!10, opacity=0.5] 
+			plot[domain=-\PIHALF:0] (\x, {sin(\x r)}) -- (0,0) -- cycle;
+			
+			% --- 5. 辅助线与标注 ---
+			% 虚线框
+			\draw[dashed, gray] (-\PIHALF, 0) -- (-\PIHALF, -1) -- (0, -1);
+			
+			% 坐标点标注
+			\node[above] at (-\PIHALF, 0) {$-\frac{\pi}{2}$};
+			\node[right] at (0, -1) {$-1$};
+			\node[above right] at (0,0) {$0$};
+			
+			% --- 6. 不等式指示箭头 ---
+			% 在中间位置画一个箭头，表示曲线在直线下方
+			% x 取 -0.8 左右，直线约 -0.5，曲线约 -0.7
+			% 箭头从直线指向曲线 (向下)，表示小于关系
+			\draw[->, black, thick] (-0.8, -0.55) -- (-0.8, -0.7);
+			\node[font=\scriptsize, align=center] at (-1.0, -0.6) {$\sin\theta \le \frac{2}{\pi}\theta$};
+			
+		\end{tikzpicture}
+		\caption{Jordan 不等式几何示意图：在 $[-\frac{\pi}{2}, 0]$ 上，正弦曲线（弧）位于连接两端点的直线（弦）下方}
+		\label{fig:jordan_inequality_neg}
+	\end{figure}
+		
+		因为 $-a > 0, R > 0$，且指数函数单调递增，故：
+		\begin{equation*}
+			e^{-aR \sin \theta} \le e^{-aR \frac{2}{\pi} \theta}
+		\end{equation*}
+		\begin{align*}
+			|I_R| &\le M_R \cdot R \cdot 2 \int_{-\frac{\pi}{2}}^{0} e^{bR \frac{2}{\pi} \theta} \diff \theta
+		\end{align*}
+		计算积分
+		\begin{align*}
+			\int_{-\frac{\pi}{2}}^{0} e^{\frac{-2aR}{\pi} \theta} \diff \theta = \frac{\pi}{-2aR} e^{\frac{-2aR}{\pi} \theta} \bigg|_{-\frac{\pi}{2}}^{0} = \frac{\pi}{2bR} \left( e^0 - e^{\frac{-2aR}{\pi} (-\frac{\pi}{2})} \right) = \frac{\pi}{-2aR} \left( 1 - e^{-bR} \right)
+		\end{align*}
+代回不等式
+		\begin{equation*}
+			|I_R| \le M_R \cdot R \cdot 2 \cdot \frac{\pi}{-2aR} (1 - e^{aR}) \le  \frac{\pi M_R}{-a} 
+		\end{equation*}
+		
+		当 $R \to \infty$ 时，$e^{aR} \to 0$ (因为 $a<0$)，$M_R \to 0$，因此 $|I_R| \to 0$。
+	\end{proof}
+	
 \subsection{应用}
 
 
@@ -3445,7 +3677,11 @@ P.V	\int_{0}^{+\infty} \frac{\sin x}{x} \diff x = \frac{\pi}{2}
 	\begin{solution}
 		令 $f(z) = \frac{e^{-i\omega z}}{z}$。
 		
-		\begin{figure}[htbp]
+		        \textbf{情况 1：$\omega < 0$}
+		令 $a = -\omega > 0$。此时指数部分为 $e^{iaz}$。
+		选取如图 \ref{fig:contour_pv} 所示的围道 $C$，由实轴上的线段 $C_1, C_3$、绕原点的小半圆 $C_2$（顺时针）以及上半平面的大半圆 $C_4$ 组成。
+		
+			\begin{figure}[htbp]
 			\centering
 			\begin{tikzpicture}[scale=1.2]
 				% 箭头样式
@@ -3481,10 +3717,6 @@ P.V	\int_{0}^{+\infty} \frac{\sin x}{x} \diff x = \frac{\pi}{2}
 			\label{fig:contour_pv}
 		\end{figure}
 		
-		        \textbf{情况 1：$\omega < 0$}
-		令 $a = -\omega > 0$。此时指数部分为 $e^{iaz}$。
-		选取如图 \ref{fig:contour_pv} 所示的围道 $C$，由实轴上的线段 $C_1, C_3$、绕原点的小半圆 $C_2$（顺时针）以及上半平面的大半圆 $C_4$ 组成。
-		
 		1. \textbf{大圆弧 $C_4$}：由于 $a > 0$，当 $R \to \infty$ 时，由 \textbf{Jordan 引理}可知：
 		\[ \lim_{R \to \infty} \int_{C_4} \frac{e^{iaz}}{z} \diff z = 0 \]
 		
@@ -3499,8 +3731,73 @@ P.V	\int_{0}^{+\infty} \frac{\sin x}{x} \diff x = \frac{\pi}{2}
 		\[ F(\omega) = \frac{1}{\sqrt{2\pi}} (i\pi) = i\sqrt{\frac{\pi}{2}} \]
 		
 		\textbf{情况 2：$\omega > 0$}
-		此时 $a = -\omega < 0$，Jordan 引理失效，不能沿用上述围道。
-		可利用傅里叶变换的共轭对称性质：若 $f(t)$ 是实函数，则 $F(-\omega) = \overline{F(\omega)}$。
+		此时 $a = -\omega < 0$，继续使用Jordan 引理，该用下平面的围道。
+		\begin{figure}[htbp]
+			\centering
+			\begin{tikzpicture}[scale=1.2]
+				% --- 样式定义 (保持一致) ---
+				\tikzset{midarrow/.style={decoration={markings, mark=at position 0.55 with {\arrow{>}}}, postaction={decorate}}}
+				
+				% --- 定义半径 ---
+				\def\R{3.5}
+				\def\eps{0.6}
+				
+				% --- 1. 区域填充 (下半平面) ---
+				% 路径：-R -> -eps -> 小圆弧向下 -> eps -> R -> 大圆弧向下 -> 回到 -R
+				\fill[blue!5] (-\R,0) -- (-\eps,0) arc (180:360:\eps) -- (\R,0) arc (360:180:\R) -- cycle;
+				
+				% --- 2. 坐标轴 ---
+				% y轴主要显示负半轴，箭头依然向上
+				\draw[->, gray] (-\R-0.5,0) -- (\R+0.5,0) node[right, black] {Re};
+				\draw[->, gray] (0,-\R-0.5) -- (0,1.0) node[above, black] {Im};
+				
+				% --- 3. 围道绘制 ---
+				
+				% C1: 实轴左段 (上方标注，避免遮挡填充色)
+				\draw[thick, midarrow] (-\R,0) -- (-\eps,0) node[midway, above] {$C_1$};
+				
+				% C2: 小圆弧 (向下绕过奇点)
+				% 角度从 180 到 360
+				\draw[thick, midarrow] (-\eps,0) arc (180:360:\eps) node[midway, below] {$C_2$};
+				
+				% C3: 实轴右段
+				\draw[thick, midarrow] (\eps,0) -- (\R,0) node[midway, above] {$C_3$};
+				
+				% C4: 大圆弧 (下半平面)
+				% 角度从 360 (即0) 到 180
+				\draw[thick, midarrow] (\R,0) arc (360:180:\R) node[midway, below right] {$C_4$};
+				
+				% --- 4. 奇点 ---
+				% 标签移到上方，防止被小圆弧遮挡
+				\filldraw[red] (0,0) circle (1.5pt) node[above, yshift=3pt, black] {$0$};
+				
+				% --- 5. 标注 ---
+				% 刻度标签移到上方
+				\node[above, font=\scriptsize] at (\eps,0) {$\varepsilon$};
+				\node[above, font=\scriptsize] at (-\eps,0) {$-\varepsilon$};
+				\node[above, font=\scriptsize] at (\R,0) {$R$};
+				\node[above, font=\scriptsize] at (-\R,0) {$-R$};
+				
+			\end{tikzpicture}
+			\caption{下半平面围道积分示意图：沿下半平面大圆弧返回，并在原点处沿小圆弧（向下）绕过奇点}
+			\label{fig:contour_pv_lower}
+		\end{figure}
+		
+			1. \textbf{大圆弧 $C_4$}：由于 $a < 0$，当 $R \to \infty$ 时，由 \textbf{Jordan 引理}可知：
+		\[ \lim_{R \to \infty} \int_{C_4} \frac{e^{iaz}}{z} \diff z = 0 \]
+		
+		2. \textbf{小圆弧 $C_2$}：$z=0$ 为一阶极点。路径为顺时针（$-\pi \to 0$）。由小弧引理：
+		\[ \lim_{\varepsilon \to 0} \int_{C_2} f(z) \diff z = i\pi \Res(f, 0) = i\pi \cdot \lim_{z\to 0} \left( z \cdot \frac{e^{iaz}}{z} \right) = i\pi \]
+		
+		3. \textbf{柯西定理}：围道内无奇点，总积分为 0。
+		\[ \text{PV} \int_{-\infty}^{+\infty} \frac{e^{iaz}}{z} \diff z + \int_{C_2} + \int_{C_4} = 0 \]
+		\[ \text{PV} + i\pi + 0 = 0 \implies \text{PV} = -i\pi \]
+		
+		因此，当 $\omega > 0$ 时：
+		\[ F(\omega) = \frac{1}{\sqrt{2\pi}} (-i\pi) = -i\sqrt{\frac{\pi}{2}} \]
+		
+		
+		也可利用傅里叶变换的共轭对称性质：若 $f(t)$ 是实函数，则 $F(-\omega) = \overline{F(\omega)}$。
 		\[ F(\omega) = \overline{F(-\omega)} \]
 		因为 $\omega > 0 \implies -\omega < 0$，代入情况 1 的结果：
 		\[ F(\omega) = \overline{i\sqrt{\frac{\pi}{2}}} = -i\sqrt{\frac{\pi}{2}} \]
@@ -3514,6 +3811,188 @@ P.V	\int_{0}^{+\infty} \frac{\sin x}{x} \diff x = \frac{\pi}{2}
 	
 	\newpage
 	
+		\section{解析延拓}
+		
+	\subsection{零点的孤立性与唯一性定理}
+	
+	\subsubsection{零点的阶与孤立性}
+	
+	\begin{definition}[零点的阶]
+		设 $f(z)$ 在 $z_0$ 处解析，且 $f(z_0) = 0$。
+		若存在正整数 $m$，使得：
+		\begin{equation}
+			f(z_0) = f'(z_0) = \cdots = f^{(m-1)}(z_0) = 0, \quad \text{但 } f^{(m)}(z_0) \neq 0
+		\end{equation}
+		则称 $z_0$ 为 $f(z)$ 的 \textbf{$m$ 阶零点}。
+	\end{definition}
+	
+	\begin{theorem}[零点的孤立性]
+		设 $f(z)$ 在 $z_0$ 处解析，且 $f(z_0) = 0$。若 $f(z)$ 在 $z_0$ 的邻域内不恒等于 0，则存在 $z_0$ 的一个去心邻域 $0 < |z - z_0| < \delta$，在此邻域内 $f(z) \neq 0$。
+		换言之，\textbf{解析函数的零点是孤立的}（除非该函数恒为 0）。
+	\end{theorem}
+	
+	\begin{proof}
+		由于 $f(z)$ 在 $z_0$ 处解析，可在该点展开为泰勒级数。
+		设 $z_0$ 是 $m$ 阶零点，则展开式的前 $m$ 项系数为 0：
+		\begin{align*}
+			f(z) &= a_m (z-z_0)^m + a_{m+1} (z-z_0)^{m+1} + \cdots \quad (a_m \neq 0) \\
+			&= (z-z_0)^m \cdot \underbrace{\left[ a_m + a_{m+1}(z-z_0) + \cdots \right]}_{g(z)}
+		\end{align*}
+		其中辅助函数 $g(z)$ 在 $z_0$ 处解析（即连续），且 $g(z_0) = a_m \neq 0$。
+		
+		由连续函数的保号性，存在 $\delta > 0$，使得当 $|z - z_0| < \delta$ 时，$g(z) \neq 0$。
+		又因为在去心邻域内 $(z-z_0)^m \neq 0$，
+		所以 $f(z) = (z-z_0)^m g(z) \neq 0$ 在 $0 < |z - z_0| < \delta$ 内成立。
+	\end{proof}
+	
+	\begin{remark}[与实函数的对比]
+		实函数没有这个性质。例如函数：
+		\begin{equation*}
+			f(x) = \begin{cases} x^2 \sin(1/x), & x \neq 0 \\ 0, & x = 0 \end{cases}
+		\end{equation*}
+		在 $x=0$ 处连续（甚至可导），但 $x=0$ 是其零点聚点（周围有无穷多个零点），零点不孤立。
+		这再次体现了复解析条件的严苛性。
+	\end{remark}
+	
+	\subsubsection{唯一性定理 (Identity Theorem)}
+	
+	零点的孤立性直接推导出了复分析中最重要的定理之一。
+	
+	\begin{theorem}[唯一性定理]
+		设 $f(z)$ 和 $g(z)$ 在区域 $D$ 内解析。
+		若存在 $D$ 内的一个点集 $E$，该点集在 $D$ 内有\textbf{聚点} $a \in D$（即有一列 $z_n \to a, z_n \neq a$），且在 $E$ 上满足 $f(z) = g(z)$。
+		则在整个区域 $D$ 内：
+		\begin{equation}
+			f(z) \equiv g(z)
+		\end{equation}
+	\end{theorem}
+	
+	\begin{proof}
+		构造辅助函数 $h(z) = f(z) - g(z)$。则 $h(z)$ 在 $D$ 内解析。
+		由题设，聚点 $a$ 也是 $h(z)$ 的零点（由连续性，$h(a) = \lim h(z_n) = 0$）。
+		
+		假设 $h(z)$ 不恒为 0。根据\textbf{零点的孤立性}，聚点 $a$ 应该有一个去心邻域，其中没有其他零点。
+		但这与 $a$ 是零点集 $E$ 的聚点（即 $a$ 任意近处都有 $E$ 中的点，也就是零点）相矛盾。
+		
+		$\therefore h(z)$ 在 $a$ 的邻域内必须恒为 0。
+		再利用区域的连通性（解析延拓的思想），可证 $h(z)$ 在整个 $D$ 内恒为 0。
+	\end{proof}
+	
+	\begin{corollary}
+		如果两个解析函数在区域内的一条小弧线、或者一个小圆片上相等，它们就在整个定义域上相等。
+	\end{corollary}
+	
+	\begin{remark}
+		这个定理意味着：只要两个解析函数在区域内的一个\textbf{小邻域}甚至\textbf{一条小弧线}上相等，它们就在整个区域内恒等。这为解析延拓提供了理论基础：延拓的结果是\textbf{唯一}的。
+	\end{remark}
+	
+	\subsection{幂级数延拓法}
+	
+	\subsubsection{基本思想}
+	考虑几何级数：
+	\begin{equation}
+		f_1(z) = \sum_{n=0}^{\infty} z^n = 1 + z + z^2 + \cdots
+	\end{equation}
+	其收敛区域为单位圆 $D_1: |z| < 1$。
+	然而，其闭形式函数 $F(z) = \frac{1}{1-z}$ 在全平面（除 $z=1$ 外）都是解析的。
+	
+	如果我们不知道 $F(z)$ 的形式，只知道 $f_1(z)$，如何求出圆外的值？
+	\textbf{方法}：在 $D_1$ 内取一点 $z_1$（靠近边界），将函数在 $z_1$ 处展开为新的泰勒级数 $f_2(z)$。$f_2(z)$ 的收敛圆 $D_2$ 可能会超出 $D_1$ 的边界。
+	
+	\begin{figure}[h]
+		\centering
+		\begin{tikzpicture}[scale=1.5]
+			% 坐标轴
+			\draw[->, gray] (-1.5,0) -- (3.5,0) node[right, black] {Re};
+			\draw[->, gray] (0,-1.5) -- (0,1.5) node[above, black] {Im};
+			
+			% D1: |z| < 1
+			\fill[blue!10] (0,0) circle (1);
+			\draw[blue] (0,0) circle (1);
+			\node[blue] at (-0.2, -0.2) {$D_1$};
+			\filldraw[black] (0,0) circle (1pt) node[below left] {$0$};
+			
+			% 奇点 z=1
+			\filldraw[red] (1,0) circle (1.5pt) node[below right] {$1$ (奇点)};
+			
+			% z1: 展开点
+			\coordinate (Z1) at (0.5, 0.5);
+			\filldraw[black] (Z1) circle (1pt) node[above] {$z_1$};
+			
+			% D2: 新的收敛圆
+			% 半径至少是 z1 到 1 的距离。 dist = sqrt(0.5^2 + 0.5^2) = 0.707
+			% 画一个稍微大一点的示意圆
+			\def\rTwo{0.9}
+			\fill[green!10, opacity=0.7] (Z1) circle (\rTwo);
+			\draw[green!60!black] (Z1) circle (\rTwo);
+			\node[green!40!black] at (1.0, 1.0) {$D_2$};
+			
+			% 说明
+			\node[align=left, font=\small] at (2.5, -1) {通过重叠区域\\$D_1 \cap D_2$\\将定义域扩大};
+		\end{tikzpicture}
+		\caption{幂级数延拓示意图：从 $D_1$ 延拓到 $D_2$}
+	\end{figure}
+	
+	\begin{definition}[直接解析延拓]
+		设 $f_1(z)$ 在圆域 $D_1$ 内解析，$f_2(z)$ 在圆域 $D_2$ 内解析，且 $D_1 \cap D_2 \neq \emptyset$。
+		若在重叠区域 $D_1 \cap D_2$ 内 $f_1(z) = f_2(z)$，则称 $f_2(z)$ 是 $f_1(z)$ 的\textbf{直接解析延拓}。
+		
+		通过一连串的圆域 $D_1, D_2, \dots, D_n$，我们可以将函数定义域延伸到更广阔的区域。
+	\end{definition}
+	
+	\subsection{沿着路径的延拓与多值性}
+	
+	当我们沿着不同的路径进行解析延拓时，可能会得到不同的结果。
+	
+	\begin{example}[对数函数的多值性]
+		考察 $f(z) = \sqrt{z}$ 或 $\ln z$。
+		从 $z=1$ 出发，分别沿着单位圆的上半圆弧和下半圆弧延拓到 $z=-1$。
+		\begin{itemize}
+			\item \textbf{路径 $C_1$ (逆时针)}：辐角从 $0$ 变到 $\pi$。$\sqrt{1} = 1 \xrightarrow{\text{延拓}} \sqrt{-1} = i$。
+			\item \textbf{路径 $C_2$ (顺时针)}：辐角从 $0$ 变到 $-\pi$。$\sqrt{1} = 1 \xrightarrow{\text{延拓}} \sqrt{-1} = -i$。
+		\end{itemize}
+		结果不同！这说明解析延拓的结果依赖于路径。
+	\end{example}
+	
+	\begin{theorem}[单值性定理 / Monodromy Theorem]
+		若区域 $D$ 是单连通的，且函数 $f(z)$ 可以沿着 $D$ 内任意路径延拓，则延拓结果与路径无关（即延拓后的函数在 $D$ 内是单值的）。
+		
+		\textbf{注}：产生多值性的根本原因在于区域内存在不可绕过的\textbf{支点}（Branch Point，如原点之于 $\ln z$）。
+	\end{theorem}
+	
+	\subsection{施瓦茨反射原理 (Schwarz Reflection Principle)}
+	
+	这是一个在实际应用（如物理边界问题）中非常强大的延拓工具。
+	
+	\begin{theorem}[反射原理]
+		设区域 $D$ 与实轴相交，且关于实轴对称（记上半部分为 $D^+$，下半部分为 $D^-$，实轴段为 $L$）。
+		若函数 $f(z)$ 满足：
+		\begin{enumerate}
+			\item 在 $D^+ \cup L$ 上连续；
+			\item 在 $D^+$ 内解析；
+			\item 在实轴 $L$ 上取实值（即 $x \in L \implies f(x) \in \mathbb{R}$）；
+		\end{enumerate}
+		则 $f(z)$ 可以解析延拓到下半区域 $D^-$，且延拓公式为：
+		\begin{equation}
+			f(z) = \overline{f(\bar{z})}, \quad z \in D^-
+		\end{equation}
+	\end{theorem}
+	
+	\begin{proof}[直观理解]
+		由于 $f(x)$ 在实轴上是实数，根据共轭性质，我们利用“镜面反射”构造下半平面的函数值。
+		可以验证构造出的函数满足 C-R 方程，且在实轴处与原函数光滑连接。
+	\end{proof}
+	
+	\begin{example}
+		函数 $f(z) = z^2$ 在上半平面解析，在实轴上 $f(x)=x^2$ 是实数。
+		根据反射原理，下半平面的值为：
+		\begin{equation*}
+			\overline{f(\bar{z})} = \overline{(\bar{z})^2} = \overline{\bar{z} \cdot \bar{z}} = z \cdot z = z^2
+		\end{equation*}
+		这与原函数形式一致。
+	\end{example}
+	
+		\newpage
 	% ======================================
 	% 在这里插入 \appendix，后面的 section 就会变成附录
 	% ======================================
