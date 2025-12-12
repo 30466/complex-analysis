@@ -1039,6 +1039,86 @@
 	
 	\newpage
 	
+		\subsection{初提解析延拓}
+	
+	\subsubsection{零点的孤立性与唯一性定理}
+	
+	
+	\begin{definition}[零点的阶]
+		设 $f(z)$ 在 $z_0$ 处解析，且 $f(z_0) = 0$。
+		若存在正整数 $m$，使得：
+		\begin{equation}
+			f(z_0) = f'(z_0) = \cdots = f^{(m-1)}(z_0) = 0, \quad \text{但 } f^{(m)}(z_0) \neq 0
+		\end{equation}
+		则称 $z_0$ 为 $f(z)$ 的 \textbf{$m$ 阶零点}。
+	\end{definition}
+	
+	\begin{theorem}[零点的孤立性]
+		设 $f(z)$ 在 $z_0$ 处解析，且 $f(z_0) = 0$。若 $f(z)$ 在 $z_0$ 的邻域内不恒等于 0，则存在 $z_0$ 的一个去心邻域 $0 < |z - z_0| < \delta$，在此邻域内 $f(z) \neq 0$。
+		换言之，\textbf{解析函数的零点是孤立的}（除非该函数恒为 0）。
+	\end{theorem}
+	
+	\begin{proof}
+		由于 $f(z)$ 在 $z_0$ 处解析，可在该点展开为泰勒级数。
+		设 $z_0$ 是 $m$ 阶零点，则展开式的前 $m$ 项系数为 0：
+		\begin{align*}
+			f(z) &= a_m (z-z_0)^m + a_{m+1} (z-z_0)^{m+1} + \cdots \quad (a_m \neq 0) \\
+			&= (z-z_0)^m \cdot \underbrace{\left[ a_m + a_{m+1}(z-z_0) + \cdots \right]}_{g(z)}
+		\end{align*}
+		其中辅助函数 $g(z)$ 在 $z_0$ 处解析（即连续），且 $g(z_0) = a_m \neq 0$。
+		
+		由连续函数的保号性，存在 $\delta > 0$，使得当 $|z - z_0| < \delta$ 时，$g(z) \neq 0$。
+		又因为在去心邻域内 $(z-z_0)^m \neq 0$，
+		所以 $f(z) = (z-z_0)^m g(z) \neq 0$ 在 $0 < |z - z_0| < \delta$ 内成立。
+	\end{proof}
+	
+	\begin{remark}[与实函数的对比]
+		实函数没有这个性质。例如函数：
+		\begin{equation*}
+			f(x) = \begin{cases} x^2 \sin(1/x), & x \neq 0 \\ 0, & x = 0 \end{cases}
+		\end{equation*}
+		在 $x=0$ 处连续（甚至可导），但 $x=0$ 是其零点聚点（周围有无穷多个零点），零点不孤立。
+		这再次体现了复解析条件的严苛性。
+	\end{remark}
+	
+	\subsubsection{唯一性定理 (Identity Theorem)}
+	
+	零点的孤立性直接推导出了复分析中最重要的定理之一。
+	
+	\begin{theorem}[唯一性定理]
+		设 $f(z)$ 和 $g(z)$ 在区域 $D$ 内解析。
+		若存在 $D$ 内的一个点集 $E$，该点集在 $D$ 内有\textbf{聚点} $a \in D$（即有一列 $z_n \to a, z_n \neq a$），且在 $E$ 上满足 $f(z) = g(z)$。
+		则在整个区域 $D$ 内：
+		\begin{equation}
+			f(z) \equiv g(z)
+		\end{equation}
+	\end{theorem}
+	
+	\begin{proof}
+		构造辅助函数 $h(z) = f(z) - g(z)$。则 $h(z)$ 在 $D$ 内解析。
+		由题设，聚点 $a$ 也是 $h(z)$ 的零点（由连续性，$h(a) = \lim h(z_n) = 0$）。
+		
+		假设 $h(z)$ 不恒为 0。根据\textbf{零点的孤立性}，聚点 $a$ 应该有一个去心邻域，其中没有其他零点。
+		但这与 $a$ 是零点集 $E$ 的聚点（即 $a$ 任意近处都有 $E$ 中的点，也就是零点）相矛盾。
+		
+		$\therefore h(z)$ 在 $a$ 的邻域内必须恒为 0。
+		再利用区域的连通性（解析延拓的思想），可证 $h(z)$ 在整个 $D$ 内恒为 0。
+	\end{proof}
+	
+	\begin{corollary}
+		如果两个解析函数在区域内的一条小弧线、或者一个小圆片上相等，它们就在整个定义域上相等。
+	\end{corollary}
+	
+	\begin{remark}
+		这个定理意味着：只要两个解析函数在区域内的一个\textbf{小邻域}甚至\textbf{一条小弧线}上相等，它们就在整个区域内恒等。这为解析延拓提供了理论基础：延拓的结果是\textbf{唯一}的。也解释了前面我们定义复指数函数，利用幂级数展开得到的解就是唯一解。
+	\end{remark}
+	
+	
+%%%%%
+	
+
+\newpage
+
 \section{幂级数}
 
 \subsection{数列与级数的收敛性基础}
@@ -1050,7 +1130,7 @@
 \end{definition}
 
 \begin{definition}[收敛列]
-	$\forall \varepsilon > 0$, $\exists N$, 当 $n > N$ 时, 满足 $d(X_n, A) < \varepsilon$, 其中 $A$ 为确定一个数.
+	$\forall \varepsilon > 0$, $\exists N$, 当 $n > N$ 时, 满足 $d(X_n, A) < \varepsilon$, 其中 $A$ 为有限数.
 \end{definition}
 
 \begin{proposition}
@@ -3811,188 +3891,117 @@ P.V	\int_{0}^{+\infty} \frac{\sin x}{x} \diff x = \frac{\pi}{2}
 	
 	\newpage
 	
+
 		\section{解析延拓}
+			\subsection{幂级数延拓法}
 		
-	\subsection{零点的孤立性与唯一性定理}
-	
-	\subsubsection{零点的阶与孤立性}
-	
-	\begin{definition}[零点的阶]
-		设 $f(z)$ 在 $z_0$ 处解析，且 $f(z_0) = 0$。
-		若存在正整数 $m$，使得：
+		\subsubsection{基本思想}
+		考虑几何级数：
 		\begin{equation}
-			f(z_0) = f'(z_0) = \cdots = f^{(m-1)}(z_0) = 0, \quad \text{但 } f^{(m)}(z_0) \neq 0
+			f_1(z) = \sum_{n=0}^{\infty} z^n = 1 + z + z^2 + \cdots
 		\end{equation}
-		则称 $z_0$ 为 $f(z)$ 的 \textbf{$m$ 阶零点}。
-	\end{definition}
-	
-	\begin{theorem}[零点的孤立性]
-		设 $f(z)$ 在 $z_0$ 处解析，且 $f(z_0) = 0$。若 $f(z)$ 在 $z_0$ 的邻域内不恒等于 0，则存在 $z_0$ 的一个去心邻域 $0 < |z - z_0| < \delta$，在此邻域内 $f(z) \neq 0$。
-		换言之，\textbf{解析函数的零点是孤立的}（除非该函数恒为 0）。
-	\end{theorem}
-	
-	\begin{proof}
-		由于 $f(z)$ 在 $z_0$ 处解析，可在该点展开为泰勒级数。
-		设 $z_0$ 是 $m$ 阶零点，则展开式的前 $m$ 项系数为 0：
-		\begin{align*}
-			f(z) &= a_m (z-z_0)^m + a_{m+1} (z-z_0)^{m+1} + \cdots \quad (a_m \neq 0) \\
-			&= (z-z_0)^m \cdot \underbrace{\left[ a_m + a_{m+1}(z-z_0) + \cdots \right]}_{g(z)}
-		\end{align*}
-		其中辅助函数 $g(z)$ 在 $z_0$ 处解析（即连续），且 $g(z_0) = a_m \neq 0$。
+		其收敛区域为单位圆 $D_1: |z| < 1$。
+		然而，其闭形式函数 $F(z) = \frac{1}{1-z}$ 在全平面（除 $z=1$ 外）都是解析的。
 		
-		由连续函数的保号性，存在 $\delta > 0$，使得当 $|z - z_0| < \delta$ 时，$g(z) \neq 0$。
-		又因为在去心邻域内 $(z-z_0)^m \neq 0$，
-		所以 $f(z) = (z-z_0)^m g(z) \neq 0$ 在 $0 < |z - z_0| < \delta$ 内成立。
-	\end{proof}
-	
-	\begin{remark}[与实函数的对比]
-		实函数没有这个性质。例如函数：
-		\begin{equation*}
-			f(x) = \begin{cases} x^2 \sin(1/x), & x \neq 0 \\ 0, & x = 0 \end{cases}
-		\end{equation*}
-		在 $x=0$ 处连续（甚至可导），但 $x=0$ 是其零点聚点（周围有无穷多个零点），零点不孤立。
-		这再次体现了复解析条件的严苛性。
-	\end{remark}
-	
-	\subsubsection{唯一性定理 (Identity Theorem)}
-	
-	零点的孤立性直接推导出了复分析中最重要的定理之一。
-	
-	\begin{theorem}[唯一性定理]
-		设 $f(z)$ 和 $g(z)$ 在区域 $D$ 内解析。
-		若存在 $D$ 内的一个点集 $E$，该点集在 $D$ 内有\textbf{聚点} $a \in D$（即有一列 $z_n \to a, z_n \neq a$），且在 $E$ 上满足 $f(z) = g(z)$。
-		则在整个区域 $D$ 内：
-		\begin{equation}
-			f(z) \equiv g(z)
-		\end{equation}
-	\end{theorem}
-	
-	\begin{proof}
-		构造辅助函数 $h(z) = f(z) - g(z)$。则 $h(z)$ 在 $D$ 内解析。
-		由题设，聚点 $a$ 也是 $h(z)$ 的零点（由连续性，$h(a) = \lim h(z_n) = 0$）。
+		如果我们不知道 $F(z)$ 的形式，只知道 $f_1(z)$，如何求出圆外的值？
 		
-		假设 $h(z)$ 不恒为 0。根据\textbf{零点的孤立性}，聚点 $a$ 应该有一个去心邻域，其中没有其他零点。
-		但这与 $a$ 是零点集 $E$ 的聚点（即 $a$ 任意近处都有 $E$ 中的点，也就是零点）相矛盾。
+		\textbf{方法}：在 $D_1$ 内取一点 $z_1$（靠近边界），将函数在 $z_1$ 处展开为新的泰勒级数 $f_2(z)$。$f_2(z)$ 的收敛圆 $D_2$ 可能会超出 $D_1$ 的边界。
 		
-		$\therefore h(z)$ 在 $a$ 的邻域内必须恒为 0。
-		再利用区域的连通性（解析延拓的思想），可证 $h(z)$ 在整个 $D$ 内恒为 0。
-	\end{proof}
-	
-	\begin{corollary}
-		如果两个解析函数在区域内的一条小弧线、或者一个小圆片上相等，它们就在整个定义域上相等。
-	\end{corollary}
-	
-	\begin{remark}
-		这个定理意味着：只要两个解析函数在区域内的一个\textbf{小邻域}甚至\textbf{一条小弧线}上相等，它们就在整个区域内恒等。这为解析延拓提供了理论基础：延拓的结果是\textbf{唯一}的。
-	\end{remark}
-	
-	\subsection{幂级数延拓法}
-	
-	\subsubsection{基本思想}
-	考虑几何级数：
-	\begin{equation}
-		f_1(z) = \sum_{n=0}^{\infty} z^n = 1 + z + z^2 + \cdots
-	\end{equation}
-	其收敛区域为单位圆 $D_1: |z| < 1$。
-	然而，其闭形式函数 $F(z) = \frac{1}{1-z}$ 在全平面（除 $z=1$ 外）都是解析的。
-	
-	如果我们不知道 $F(z)$ 的形式，只知道 $f_1(z)$，如何求出圆外的值？
-	\textbf{方法}：在 $D_1$ 内取一点 $z_1$（靠近边界），将函数在 $z_1$ 处展开为新的泰勒级数 $f_2(z)$。$f_2(z)$ 的收敛圆 $D_2$ 可能会超出 $D_1$ 的边界。
-	
-	\begin{figure}[h]
-		\centering
-		\begin{tikzpicture}[scale=1.5]
-			% 坐标轴
-			\draw[->, gray] (-1.5,0) -- (3.5,0) node[right, black] {Re};
-			\draw[->, gray] (0,-1.5) -- (0,1.5) node[above, black] {Im};
-			
-			% D1: |z| < 1
-			\fill[blue!10] (0,0) circle (1);
-			\draw[blue] (0,0) circle (1);
-			\node[blue] at (-0.2, -0.2) {$D_1$};
-			\filldraw[black] (0,0) circle (1pt) node[below left] {$0$};
-			
-			% 奇点 z=1
-			\filldraw[red] (1,0) circle (1.5pt) node[below right] {$1$ (奇点)};
-			
-			% z1: 展开点
-			\coordinate (Z1) at (0.5, 0.5);
-			\filldraw[black] (Z1) circle (1pt) node[above] {$z_1$};
-			
-			% D2: 新的收敛圆
-			% 半径至少是 z1 到 1 的距离。 dist = sqrt(0.5^2 + 0.5^2) = 0.707
-			% 画一个稍微大一点的示意圆
-			\def\rTwo{0.9}
-			\fill[green!10, opacity=0.7] (Z1) circle (\rTwo);
-			\draw[green!60!black] (Z1) circle (\rTwo);
-			\node[green!40!black] at (1.0, 1.0) {$D_2$};
-			
-			% 说明
-			\node[align=left, font=\small] at (2.5, -1) {通过重叠区域\\$D_1 \cap D_2$\\将定义域扩大};
-		\end{tikzpicture}
-		\caption{幂级数延拓示意图：从 $D_1$ 延拓到 $D_2$}
-	\end{figure}
-	
-	\begin{definition}[直接解析延拓]
-		设 $f_1(z)$ 在圆域 $D_1$ 内解析，$f_2(z)$ 在圆域 $D_2$ 内解析，且 $D_1 \cap D_2 \neq \emptyset$。
-		若在重叠区域 $D_1 \cap D_2$ 内 $f_1(z) = f_2(z)$，则称 $f_2(z)$ 是 $f_1(z)$ 的\textbf{直接解析延拓}。
+		\begin{figure}[h]
+			\centering
+			\begin{tikzpicture}[scale=1.5]
+				% 坐标轴
+				\draw[->, gray] (-1.5,0) -- (3.5,0) node[right, black] {Re};
+				\draw[->, gray] (0,-1.5) -- (0,1.5) node[above, black] {Im};
+				
+				% D1: |z| < 1
+				\fill[blue!10] (0,0) circle (1);
+				\draw[blue] (0,0) circle (1);
+				\node[blue] at (-0.2, -0.2) {$D_1$};
+				\filldraw[black] (0,0) circle (1pt) node[below left] {$0$};
+				
+				% 奇点 z=1
+				\filldraw[red] (1,0) circle (1.5pt) node[below right] {$1$ (奇点)};
+				
+				% z1: 展开点
+				\coordinate (Z1) at (0.5, 0.5);
+				\filldraw[black] (Z1) circle (1pt) node[above] {$z_1$};
+				
+				% D2: 新的收敛圆
+				% 半径至少是 z1 到 1 的距离。 dist = sqrt(0.5^2 + 0.5^2) = 0.707
+				% 画一个稍微大一点的示意圆
+				\def\rTwo{0.9}
+				\fill[green!10, opacity=0.7] (Z1) circle (\rTwo);
+				\draw[green!60!black] (Z1) circle (\rTwo);
+				\node[green!40!black] at (1.0, 1.0) {$D_2$};
+				
+				% 说明
+				\node[align=left, font=\small] at (2.5, -1) {通过重叠区域\\$D_1 \cap D_2$\\将定义域扩大};
+			\end{tikzpicture}
+			\caption{幂级数延拓示意图：从 $D_1$ 延拓到 $D_2$}
+		\end{figure}
 		
-		通过一连串的圆域 $D_1, D_2, \dots, D_n$，我们可以将函数定义域延伸到更广阔的区域。
-	\end{definition}
-	
-	\subsection{沿着路径的延拓与多值性}
-	
-	当我们沿着不同的路径进行解析延拓时，可能会得到不同的结果。
-	
-	\begin{example}[对数函数的多值性]
-		考察 $f(z) = \sqrt{z}$ 或 $\ln z$。
-		从 $z=1$ 出发，分别沿着单位圆的上半圆弧和下半圆弧延拓到 $z=-1$。
-		\begin{itemize}
-			\item \textbf{路径 $C_1$ (逆时针)}：辐角从 $0$ 变到 $\pi$。$\sqrt{1} = 1 \xrightarrow{\text{延拓}} \sqrt{-1} = i$。
-			\item \textbf{路径 $C_2$ (顺时针)}：辐角从 $0$ 变到 $-\pi$。$\sqrt{1} = 1 \xrightarrow{\text{延拓}} \sqrt{-1} = -i$。
-		\end{itemize}
-		结果不同！这说明解析延拓的结果依赖于路径。
-	\end{example}
-	
-	\begin{theorem}[单值性定理 / Monodromy Theorem]
-		若区域 $D$ 是单连通的，且函数 $f(z)$ 可以沿着 $D$ 内任意路径延拓，则延拓结果与路径无关（即延拓后的函数在 $D$ 内是单值的）。
+		\begin{definition}[直接解析延拓]
+			设 $f_1(z)$ 在圆域 $D_1$ 内解析，$f_2(z)$ 在圆域 $D_2$ 内解析，且 $D_1 \cap D_2 \neq \emptyset$。
+			若在重叠区域 $D_1 \cap D_2$ 内 $f_1(z) = f_2(z)$，则称 $f_2(z)$ 是 $f_1(z)$ 的\textbf{直接解析延拓}。
+			
+			通过一连串的圆域 $D_1, D_2, \dots, D_n$，我们可以将函数定义域延伸到更广阔的区域。
+		\end{definition}
 		
-		\textbf{注}：产生多值性的根本原因在于区域内存在不可绕过的\textbf{支点}（Branch Point，如原点之于 $\ln z$）。
-	\end{theorem}
-	
-	\subsection{施瓦茨反射原理 (Schwarz Reflection Principle)}
-	
-	这是一个在实际应用（如物理边界问题）中非常强大的延拓工具。
-	
-	\begin{theorem}[反射原理]
-		设区域 $D$ 与实轴相交，且关于实轴对称（记上半部分为 $D^+$，下半部分为 $D^-$，实轴段为 $L$）。
-		若函数 $f(z)$ 满足：
-		\begin{enumerate}
-			\item 在 $D^+ \cup L$ 上连续；
-			\item 在 $D^+$ 内解析；
-			\item 在实轴 $L$ 上取实值（即 $x \in L \implies f(x) \in \mathbb{R}$）；
-		\end{enumerate}
-		则 $f(z)$ 可以解析延拓到下半区域 $D^-$，且延拓公式为：
-		\begin{equation}
-			f(z) = \overline{f(\bar{z})}, \quad z \in D^-
-		\end{equation}
-	\end{theorem}
-	
-	\begin{proof}[直观理解]
-		由于 $f(x)$ 在实轴上是实数，根据共轭性质，我们利用“镜面反射”构造下半平面的函数值。
-		可以验证构造出的函数满足 C-R 方程，且在实轴处与原函数光滑连接。
-	\end{proof}
-	
-	\begin{example}
-		函数 $f(z) = z^2$ 在上半平面解析，在实轴上 $f(x)=x^2$ 是实数。
-		根据反射原理，下半平面的值为：
-		\begin{equation*}
-			\overline{f(\bar{z})} = \overline{(\bar{z})^2} = \overline{\bar{z} \cdot \bar{z}} = z \cdot z = z^2
-		\end{equation*}
-		这与原函数形式一致。
-	\end{example}
-	
+		\subsection{沿着路径的延拓与多值性}
+		
+		当我们沿着不同的路径进行解析延拓时，可能会得到不同的结果。
+		
+		\begin{example}[对数函数的多值性]
+			考察 $f(z) = \sqrt{z}$ 或 $\ln z$。
+			从 $z=1$ 出发，分别沿着单位圆的上半圆弧和下半圆弧延拓到 $z=-1$。
+			\begin{itemize}
+				\item \textbf{路径 $C_1$ (逆时针)}：辐角从 $0$ 变到 $\pi$。$\sqrt{1} = 1 \xrightarrow{\text{延拓}} \sqrt{-1} = i$。
+				\item \textbf{路径 $C_2$ (顺时针)}：辐角从 $0$ 变到 $-\pi$。$\sqrt{1} = 1 \xrightarrow{\text{延拓}} \sqrt{-1} = -i$。
+			\end{itemize}
+			结果不同！这说明解析延拓的结果依赖于路径。
+		\end{example}
+		
+		\begin{theorem}[单值性定理 / Monodromy Theorem]
+			若区域 $D$ 是单连通的，且函数 $f(z)$ 可以沿着 $D$ 内任意路径延拓，则延拓结果与路径无关（即延拓后的函数在 $D$ 内是单值的）。
+			
+			\textbf{注}：产生多值性的根本原因在于区域内存在不可绕过的\textbf{支点}（Branch Point，如原点之于 $\ln z$）。
+		\end{theorem}
+		
+		\subsection{施瓦茨反射原理 (Schwarz Reflection Principle)}
+		
+		这是一个在实际应用（如物理边界问题）中非常强大的延拓工具。
+		
+		\begin{theorem}[反射原理]
+			设区域 $D$ 与实轴相交，且关于实轴对称（记上半部分为 $D^+$，下半部分为 $D^-$，实轴段为 $L$）。
+			若函数 $f(z)$ 满足：
+			\begin{enumerate}
+				\item 在 $D^+ \cup L$ 上连续；
+				\item 在 $D^+$ 内解析；
+				\item 在实轴 $L$ 上取实值（即 $x \in L \implies f(x) \in \mathbb{R}$）；
+			\end{enumerate}
+			则 $f(z)$ 可以解析延拓到下半区域 $D^-$，且延拓公式为：
+			\begin{equation}
+				f(z) = \overline{f(\bar{z})}, \quad z \in D^-
+			\end{equation}
+		\end{theorem}
+		
+		\begin{proof}[直观理解]
+			由于 $f(x)$ 在实轴上是实数，根据共轭性质，我们利用“镜面反射”构造下半平面的函数值。
+			可以验证构造出的函数满足 C-R 方程，且在实轴处与原函数光滑连接。
+		\end{proof}
+		
+		\begin{example}
+			函数 $f(z) = z^2$ 在上半平面解析，在实轴上 $f(x)=x^2$ 是实数。
+			根据反射原理，下半平面的值为：
+			\begin{equation*}
+				\overline{f(\bar{z})} = \overline{(\bar{z})^2} = \overline{\bar{z} \cdot \bar{z}} = z \cdot z = z^2
+			\end{equation*}
+			这与原函数形式一致。
+		\end{example}
+		
 		\newpage
+		
 	% ======================================
 	% 在这里插入 \appendix，后面的 section 就会变成附录
 	% ======================================
