@@ -1081,7 +1081,7 @@
 		这再次体现了复解析条件的严苛性。
 	\end{remark}
 	
-	\subsubsection{唯一性定理 (Identity Theorem)}
+	\subsubsection{唯一性定理}
 	
 	零点的孤立性直接推导出了复分析中最重要的定理之一。
 	
@@ -1413,6 +1413,49 @@ $\therefore f_n(x)$对 $\forall x$ 都 绝对收敛 ，$\therefore f_n(x)$ 收�
 根据级数收敛的必要条件，级数 $\sum a_n z^n$ 发散。
 	\end{enumerate}
 \end{proof}
+
+\subsubsection{比值收敛半径}
+
+假设比值极限存在，记为 $A$：
+\begin{equation}
+	\frac{1}{R} = \lim_{n\to\infty} \left| \frac{a_{n+1}}{a_n} \right| = A < +\infty
+\end{equation}
+
+根据极限的定义，即对 $\forall \varepsilon > 0, \exists N$，当 $n > N$ 时，满足：
+\begin{equation*}
+	\left| \left| \frac{a_{n+1}}{a_n} \right| - A \right| < \varepsilon \implies \left| \frac{a_{n+1}}{a_n} \right| \in (A-\varepsilon, A+\varepsilon)
+\end{equation*}
+
+对于 $n > N$，将 $|a_n|$ 展开为累乘形式：
+\begin{equation*}
+	|a_n| = |a_N| \cdot \left| \frac{a_{N+1}}{a_N} \right| \cdots \left| \frac{a_n}{a_{n-1}} \right|
+\end{equation*}
+
+代入上述不等式范围，可得：
+\begin{equation}
+	|a_N| \cdot (A-\varepsilon)^{n-N} < |a_n| < |a_N| \cdot (A+\varepsilon)^{n-N}
+\end{equation}
+
+对不等式三边同时开 $n$ 次方：
+\begin{equation*}
+	|a_N|^{\frac{1}{n}} \cdot (A-\varepsilon)^{1-\frac{N}{n}} < \sqrt[n]{|a_n|} < |a_N|^{\frac{1}{n}} \cdot (A+\varepsilon)^{1-\frac{N}{n}}
+\end{equation*}
+
+考虑 $n \to +\infty$ 时的极限行为：
+\begin{equation*}
+	\frac{1}{n} \to 0, \quad |a_N|^{\frac{1}{n}} \to 1, \quad 1-\frac{N}{n} \to 1
+\end{equation*}
+\begin{equation*}
+	A - \varepsilon < \lim_{n\to\infty} \sqrt[n]{|a_n|} < A + \varepsilon
+\end{equation*}
+\begin{equation}
+	\lim_{n\to\infty} \sqrt[n]{|a_n|} = A = \lim_{n\to\infty} \left| \frac{a_{n+1}}{a_n} \right|
+\end{equation}
+
+\begin{remark}
+	由此可以看出，若比值收敛半径存在，则 $\lim_{n\to\infty} \sqrt[n]{|a_n|}$ 也必存在。但根式收敛半径只需要上极限存在即可。
+	故逆命题不成立，根式收敛半径适用范围更广。
+\end{remark}
 
 
 \subsection{幂级数的解析性}
@@ -2231,6 +2274,300 @@ $f(z) = u + iv$ 解析 $\iff u, v$ 可微且满足 C-R 方程：
 \begin{remark}
 	这四个视角展现了复分析的完美性：一个简单的“复可导”定义，竟然同时蕴含了如此丰富的代数结构、级数性质、几何调和性以及积分拓扑性质。
 \end{remark}
+	
+	\newpage
+		\section{高斯型函数的相关积分计算}
+			下面是高斯型函数一些积分的计算
+		
+		
+		
+		\begin{proposition}
+			\label{ex:1}
+			$	\int_{-\infty}^{+\infty} e^{-a(x-b)^2} dx = \sqrt{\frac{\pi}{a}}$
+		\end{proposition}
+		
+		
+		\begin{proof}
+			\begin{equation*}
+				A^2 = \left( \int_{-\infty}^{+\infty} e^{-a(x-b)^2} dx \right) \left( \int_{-\infty}^{+\infty} e^{-a(y-b)^2} dy \right)
+			\end{equation*}
+			
+			\begin{equation*}
+				= \int_{-\infty}^{+\infty} \int_{-\infty}^{+\infty} e^{-a((x-b)^2 + (y-b)^2)} dx dy
+			\end{equation*}
+			
+			由极坐标变量替换可得
+			
+			\begin{equation*}
+				(x - b)^2 + (y - b)^2 = r^2
+			\end{equation*}
+			
+			\begin{equation*}
+				\begin{cases}
+					x - b = r \cos\theta \\
+					y - b = r \sin\theta
+				\end{cases}
+			\end{equation*}
+			
+			\begin{equation*}
+				\begin{cases}
+					dx = \cos\theta \, dr - r \sin\theta \, d\theta \\
+					dy = \sin\theta \, dr + r \cos\theta \, d\theta
+				\end{cases}
+			\end{equation*}
+			
+			\begin{equation*}
+				J = \begin{vmatrix}
+					\cos\theta & -r \sin\theta \\
+					\sin\theta & r \cos\theta
+				\end{vmatrix} = r
+			\end{equation*}
+			
+			\begin{equation*}
+				dx dy = r \, d\theta \, dr
+			\end{equation*}
+			
+			\begin{equation*}
+				A^2 = \int_{-\pi}^{\pi} \int_{0}^{\infty} e^{-ar^2} r \, dr \, d\theta	= \frac{1}{2} \int_{-\pi}^{\pi} \int_{0}^{\infty} e^{-ar^2} d(r^2) \, d\theta
+			\end{equation*}
+			
+			
+			\begin{equation*}
+				= \frac{1}{2} \int_{-\pi}^{\pi} \left[ -\frac{1}{a} e^{-ar^2} \Big|_{0}^{+\infty} \right] d\theta= \frac{1}{2} \int_{-\pi}^{\pi} \frac{1}{a} \, d\theta	= \frac{\pi}{a}
+			\end{equation*}
+			
+			
+			\begin{equation*}
+				\therefore	\int_{-\infty}^{+\infty} e^{-a(x-b)^2} dx = \sqrt{\frac{\pi}{a}}
+			\end{equation*}
+			
+		\end{proof}
+		
+		\begin{proposition}
+			\label{ex:2}
+			$	\int_{c}^{+\infty} e^{-a(x-b)^2} dx$
+			积分没有原函数
+		\end{proposition}
+		
+		\begin{proof}
+			
+			
+			方法1.不成熟的证明方法望指正
+			
+			
+			
+			
+			
+			\begin{equation*}
+				A^2 = \left( \int_{0}^{+\infty} e^{-a(x-b)^2} dx \right) \left( \int_{0}^{+\infty} e^{-a(y-b)^2} dy \right)
+			\end{equation*}
+			
+			\begin{equation*}
+				\neq \int_{0}^{\frac{\pi}{2}} \int_{0}^{+\infty} e^{-ar^2} \cdot r \, dr \, d\theta
+			\end{equation*}
+			在这里不能像上面那样做极坐标变量代换，因为圆心为$(b,b)$，而坐标点不是全平面，当$r$大到一定程度，角度再也不能转一圈，角度会随着$r$的增大而变小，无法用二重积分的定义表示。
+			
+			
+		\end{proof}
+		
+		
+		\begin{proposition}
+			\label{ex:2}
+			推广复数形式的高斯积分：
+			\begin{equation}
+				\int_{-\infty}^{+\infty} e^{-a(x+bi)^2} dx = \sqrt{\frac{\pi}{a}} \quad (a>0, b \in \mathbb{R})
+			\end{equation}
+		\end{proposition}
+		
+		\begin{proof}
+			该积分等价于证明 $\int_{-\infty+bi}^{+\infty+bi} e^{-az^2} dz = \sqrt{\frac{\pi}{a}}$。即$\int_{AB} e^{-az^2} dz$， 我们通过围道积分来证明。
+			
+			考虑复变函数 $f(z) = e^{-az^2}$，它在整个复平面上解析（为整函数）。我们选取如下所示的矩形闭合围道 $C$ 进行积分，该围道由四条路径组成：$AB$, $BC$, $CD$ 和 $DA$。
+			
+			\begin{center}
+				\begin{tikzpicture}[scale=1.8, font=\small]
+					% Define coordinates
+					\def\R{2.5}
+					\def\b{1.2}
+					
+					% Draw axes
+					\draw[->, thick] (-\R-0.5, 0) -- (\R+0.5, 0) node[below] {$\mathrm{Re}(z)$};
+					% Adjusted y-axis to not overlap with labels
+					\draw[->, thick] (0, -\b-0.5) -- (0, \b+0.5) node[left] {$\mathrm{Im}(z)$};
+					
+					% Define the vertex coordinates
+					\coordinate (D) at (-\R, 0);
+					\coordinate (C) at (\R, 0);
+					\coordinate (B) at (\R, \b);
+					\coordinate (A) at (-\R, \b);
+					
+					% --- MODIFICATION: Path labels C1, C2 etc. are removed ---
+					% Draw paths with arrows only
+					\draw[blue, ultra thick, ->] (C) -- (D);
+					\draw[blue, ultra thick, ->] (B) -- (C);
+					\draw[blue, ultra thick, ->] (A) -- (B);
+					\draw[blue, ultra thick, ->] (D) -- (A);
+					
+					% Add vertex coordinate labels (black)
+					\node[below left=2pt] at (D) {$-R$};
+					\node[below right=2pt] at (C) {$R$};
+					\node[above right=2pt] at (B) {$R+bi$};
+					\node[above left=2pt] at (A) {$-R+bi$};
+					
+					% Add vertex letter labels (red), positioned to avoid overlap
+					\node[red, above=2pt, font=\large] at (A) {A};
+					\node[red, above=2pt, font=\large] at (B) {B};
+					\node[red, below=2pt, font=\large] at (C) {C};
+					\node[red, below=2pt, font=\large] at (D) {D};
+					
+				\end{tikzpicture}
+			\end{center}
+			
+			根据柯西积分定理，函数在闭合围道上的积分为零：
+			\begin{equation}\label{kexi}
+				\oint_C e^{-az^2} dz = \int_{AB} e^{-az^2} dz + \int_{BC} e^{-az^2} dz + \int_{CD} e^{-az^2} dz + \int_{DA} e^{-az^2} dz = 0
+			\end{equation}
+			
+			我们分别计算 $R \to \infty$ 时各段路径的积分。
+			
+			
+			
+			\textbf{1. 路径 $BC$ 与 $DA$:}
+			在路径 $BC$ 上，参数化为 $z = R+iy$, $z(b) = R+ib$，$z(0) = R$,$dz=idy$, 其中 $y$ 从 $0$ 到 $b$。
+			\begin{equation*}
+				\left| \int_{BC} e^{-az^2} dz \right|= \left| \int_{R+bi}^{R} e^{-a(R+iy)^2} i dy \right|= \left| \int_{b}^{0} e^{-a(R+iy)^2} i dy \right| \le \int_{b}^{0} |e^{-a(R^2 - y^2 + 2iRy)}| dy 
+			\end{equation*}
+			\begin{equation*}
+				= \int_{b}^{0} e^{-aR^2} e^{ay^2} dy = e^{-aR^2} \int_{b}^{0} e^{ay^2} dy
+			\end{equation*}
+			由于 $\int_{b}^{0} e^{ay^2} dy$ 是一个关于 $b$ 的常数，而 $\lim_{R \to \infty} e^{-aR^2} = 0$，所以：
+			\begin{equation*}
+				\lim_{R \to \infty} \left| \int_{BC} e^{-az^2} dz \right| = 0
+			\end{equation*}
+			同理可证，路径 $AD$ 的积分也为零。
+			
+			\textbf{2. 路径 $AB$:}
+			在路径 $AB$ 上，参数化为 $z=x+bi$, $dz=dx$, 其中 $x$ 从 $R$ 变化到 $-R$。,由柯西积分公式\eqref{kexi}可知
+			\begin{equation*}
+				\int_{BA} e^{-az^2} dz = -	\int_{CD} e^{-az^2} dz = \int_{DC}e^{-az^2} dz= 	\lim_{R \to \infty}\int_{-R}^{R}e^{-ax^2} dx=\sqrt{\frac{\pi}{a}}
+			\end{equation*}
+			
+			
+			这证明了高斯积分的结果可以从实变量推广到复变量。
+			
+		\end{proof}
+		
+		
+		
+		
+		\begin{proposition}\label{ex:3}
+			$\int_{-\infty}^{+\infty} \cos kx \cdot e^{-a x^2} dx=\int_{-\infty}^{+\infty} e^{ikx} \cdot e^{-a x^2} dx= e^{-\frac{k^2}{4a}} \cdot \sqrt{\frac{\pi}{a}}$
+		\end{proposition}
+		
+		\begin{proof}
+			
+			\begin{equation*}
+				\int_{-\infty}^{+\infty} e^{ikx} \cdot e^{-a x^2} dx =\int_{-\infty}^{+\infty} \cos kx \cdot e^{-a x^2} dx+i\int_{-\infty}^{+\infty} \sin kx \cdot e^{-a x^2} dx
+			\end{equation*}
+			第二项为奇函数，积分为0，所以，
+			\begin{equation*}
+				\int_{-\infty}^{+\infty} e^{ikx} \cdot e^{-a x^2} dx =\int_{-\infty}^{+\infty} \cos kx \cdot e^{-a x^2} dx
+			\end{equation*}
+			
+			\begin{equation*}
+				\int_{-\infty}^{+\infty} e^{ikx} \cdot e^{-a x^2} dx = \int_{-\infty}^{+\infty} e^{-a x^2 + ikx} dx
+			\end{equation*}
+			
+			配方
+			\begin{equation*}
+				\begin{split}
+					-a x^2 + ikx &= -a \left( x^2 - \frac{ik}{a} x \right) \\
+					&= -a \left[ x^2 - \frac{ik}{a} x + \left( \frac{ik}{2a} \right)^2 - \left( \frac{ik}{2a} \right)^2 \right] \\
+					&= -a \left( x - \frac{ik}{2a} \right)^2 - \frac{k^2}{4a}
+				\end{split}
+			\end{equation*}
+			所以，
+			\begin{equation*}
+				\int_{-\infty}^{+\infty} e^{ikx} \cdot e^{-a x^2} dx = \int_{-\infty}^{+\infty} e^{-a x^2 + ikx} dx	= e^{-\frac{k^2}{4a}} \cdot \sqrt{\frac{\pi}{a}}
+			\end{equation*}
+		\end{proof}
+		
+		\begin{corollary}
+			我们计算高斯函数 $f(x) = e^{-ax^2}$ 的傅里叶变换。
+			\begin{align*}
+				\mathcal{F}\{f\}(w) &= \frac{1}{\sqrt{2\pi}} \int_{-\infty}^{+\infty} e^{-ax^2} e^{-iwx} dx \\
+				&= \frac{1}{\sqrt{2\pi}} \int_{-\infty}^{+\infty} e^{-(ax^2 + iwx)} dx
+			\end{align*}
+		\end{corollary}
+		
+		
+		为了计算这个积分，我们对指数部分进行配方:
+		\begin{align*}
+			ax^2 + iwx &= a\left(x^2 + \frac{iw}{a}x\right) \\
+			&= a\left[ x^2 + 2 \cdot x \cdot \frac{iw}{2a} + \left(\frac{iw}{2a}\right)^2 - \left(\frac{iw}{2a}\right)^2 \right] \\
+			&= a\left[ \left(x + \frac{iw}{2a}\right)^2 - \frac{i^2w^2}{4a^2} \right] \\
+			&= a\left(x + \frac{iw}{2a}\right)^2 + a\left(\frac{w^2}{4a^2}\right) \\
+			&= a\left(x + \frac{iw}{2a}\right)^2 + \frac{w^2}{4a}
+		\end{align*}
+		
+		将配方后的结果代回积分中：
+		\begin{align*}
+			\mathcal{F}\{f\}(w) &= \frac{1}{\sqrt{2\pi}} \int_{-\infty}^{+\infty} e^{ - \left[ a\left(x + \frac{iw}{2a}\right)^2 + \frac{w^2}{4a} \right] } dx \\
+			&= \frac{1}{\sqrt{2\pi}} \int_{-\infty}^{+\infty} e^{-a\left(x + \frac{iw}{2a}\right)^2} e^{-\frac{w^2}{4a}} dx \\
+			&= \frac{1}{\sqrt{2\pi}} e^{-\frac{w^2}{4a}} \int_{-\infty}^{+\infty} e^{-a\left(x + \frac{iw}{2a}\right)^2} dx
+		\end{align*}
+		
+		根据命题\eqref{ex:2}：
+		\begin{equation*}
+			\int_{-\infty}^{+\infty} e^{-a\left(x + \frac{iw}{2a}\right)^2} dx  = \sqrt{\frac{\pi}{a}}
+		\end{equation*}
+		
+		因此，最终结果为：
+		\begin{align*}
+			\mathcal{F}\{f\}(w) &= \frac{1}{\sqrt{2\pi}} e^{-\frac{w^2}{4a}} \cdot \sqrt{\frac{\pi}{a}} \\
+			&= \frac{1}{\sqrt{2a}} e^{-\frac{w^2}{4a}}
+		\end{align*}
+		
+		
+		
+		
+		\begin{proposition}\label{ex:4}
+			$\int_{-\infty}^{+\infty} z^2 e^{-a z^2} dz = \frac{1}{2} \pi^{\frac{1}{2}} a^{-\frac{3}{2}}$
+		\end{proposition}
+		
+		\begin{proof}
+			
+			
+			\begin{equation*}
+				\text{设} \quad \Phi(a) = \int_{-\infty}^{+\infty} e^{-a z^2} dz = \sqrt{\frac{\pi}{a}}
+			\end{equation*}
+			
+			\begin{equation*}
+				\frac{d\Phi}{da} = -\int_{-\infty}^{+\infty} z^2 e^{-a z^2} dz = \frac{d}{da} \left( \pi^{\frac{1}{2}} a^{-\frac{1}{2}} \right) = \pi^{\frac{1}{2}} a^{-\frac{3}{2}} \cdot \left( -\frac{1}{2} \right)
+			\end{equation*}
+			
+			\begin{equation*}
+				\therefore \int_{-\infty}^{+\infty} z^2 e^{-a z^2} dz = \frac{1}{2} \pi^{\frac{1}{2}} a^{-\frac{3}{2}}
+			\end{equation*}
+		\end{proof}
+		
+		
+		
+		\begin{proposition}\label{ex:5}
+			$	\int_{-\infty}^{+\infty} (z + bx)^2 e^{-a z^2} dz=	= \frac{1}{2} \pi^{\frac{1}{2}} a^{-\frac{3}{2}} + b^2 x^2 \sqrt{\frac{\pi}{a}}$
+		\end{proposition}
+		
+		\begin{proof}
+			展开得
+			\begin{equation*}
+				= \int_{-\infty}^{+\infty} z^2 e^{-a z^2} dz + \int_{-\infty}^{+\infty} 2 z b x e^{-a z^2} dz + b^2 x^2 \int_{-\infty}^{+\infty} e^{-a z^2} dz
+			\end{equation*}
+			
+			\begin{equation*}
+				= \frac{1}{2} \pi^{\frac{1}{2}} a^{-\frac{3}{2}} + b^2 x^2 \sqrt{\frac{\pi}{a}}
+			\end{equation*}
+			
+		\end{proof}
 	
 	\newpage
 	
@@ -3892,115 +4229,6 @@ P.V	\int_{0}^{+\infty} \frac{\sin x}{x} \diff x = \frac{\pi}{2}
 	\newpage
 	
 
-		\section{解析延拓}
-			\subsection{幂级数延拓法}
-		
-		\subsubsection{基本思想}
-		考虑几何级数：
-		\begin{equation}
-			f_1(z) = \sum_{n=0}^{\infty} z^n = 1 + z + z^2 + \cdots
-		\end{equation}
-		其收敛区域为单位圆 $D_1: |z| < 1$。
-		然而，其闭形式函数 $F(z) = \frac{1}{1-z}$ 在全平面（除 $z=1$ 外）都是解析的。
-		
-		如果我们不知道 $F(z)$ 的形式，只知道 $f_1(z)$，如何求出圆外的值？
-		
-		\textbf{方法}：在 $D_1$ 内取一点 $z_1$（靠近边界），将函数在 $z_1$ 处展开为新的泰勒级数 $f_2(z)$。$f_2(z)$ 的收敛圆 $D_2$ 可能会超出 $D_1$ 的边界。
-		
-		\begin{figure}[h]
-			\centering
-			\begin{tikzpicture}[scale=1.5]
-				% 坐标轴
-				\draw[->, gray] (-1.5,0) -- (3.5,0) node[right, black] {Re};
-				\draw[->, gray] (0,-1.5) -- (0,1.5) node[above, black] {Im};
-				
-				% D1: |z| < 1
-				\fill[blue!10] (0,0) circle (1);
-				\draw[blue] (0,0) circle (1);
-				\node[blue] at (-0.2, -0.2) {$D_1$};
-				\filldraw[black] (0,0) circle (1pt) node[below left] {$0$};
-				
-				% 奇点 z=1
-				\filldraw[red] (1,0) circle (1.5pt) node[below right] {$1$ (奇点)};
-				
-				% z1: 展开点
-				\coordinate (Z1) at (0.5, 0.5);
-				\filldraw[black] (Z1) circle (1pt) node[above] {$z_1$};
-				
-				% D2: 新的收敛圆
-				% 半径至少是 z1 到 1 的距离。 dist = sqrt(0.5^2 + 0.5^2) = 0.707
-				% 画一个稍微大一点的示意圆
-				\def\rTwo{0.9}
-				\fill[green!10, opacity=0.7] (Z1) circle (\rTwo);
-				\draw[green!60!black] (Z1) circle (\rTwo);
-				\node[green!40!black] at (1.0, 1.0) {$D_2$};
-				
-				% 说明
-				\node[align=left, font=\small] at (2.5, -1) {通过重叠区域\\$D_1 \cap D_2$\\将定义域扩大};
-			\end{tikzpicture}
-			\caption{幂级数延拓示意图：从 $D_1$ 延拓到 $D_2$}
-		\end{figure}
-		
-		\begin{definition}[直接解析延拓]
-			设 $f_1(z)$ 在圆域 $D_1$ 内解析，$f_2(z)$ 在圆域 $D_2$ 内解析，且 $D_1 \cap D_2 \neq \emptyset$。
-			若在重叠区域 $D_1 \cap D_2$ 内 $f_1(z) = f_2(z)$，则称 $f_2(z)$ 是 $f_1(z)$ 的\textbf{直接解析延拓}。
-			
-			通过一连串的圆域 $D_1, D_2, \dots, D_n$，我们可以将函数定义域延伸到更广阔的区域。
-		\end{definition}
-		
-		\subsection{沿着路径的延拓与多值性}
-		
-		当我们沿着不同的路径进行解析延拓时，可能会得到不同的结果。
-		
-		\begin{example}[对数函数的多值性]
-			考察 $f(z) = \sqrt{z}$ 或 $\ln z$。
-			从 $z=1$ 出发，分别沿着单位圆的上半圆弧和下半圆弧延拓到 $z=-1$。
-			\begin{itemize}
-				\item \textbf{路径 $C_1$ (逆时针)}：辐角从 $0$ 变到 $\pi$。$\sqrt{1} = 1 \xrightarrow{\text{延拓}} \sqrt{-1} = i$。
-				\item \textbf{路径 $C_2$ (顺时针)}：辐角从 $0$ 变到 $-\pi$。$\sqrt{1} = 1 \xrightarrow{\text{延拓}} \sqrt{-1} = -i$。
-			\end{itemize}
-			结果不同！这说明解析延拓的结果依赖于路径。
-		\end{example}
-		
-		\begin{theorem}[单值性定理 / Monodromy Theorem]
-			若区域 $D$ 是单连通的，且函数 $f(z)$ 可以沿着 $D$ 内任意路径延拓，则延拓结果与路径无关（即延拓后的函数在 $D$ 内是单值的）。
-			
-			\textbf{注}：产生多值性的根本原因在于区域内存在不可绕过的\textbf{支点}（Branch Point，如原点之于 $\ln z$）。
-		\end{theorem}
-		
-		\subsection{施瓦茨反射原理 (Schwarz Reflection Principle)}
-		
-		这是一个在实际应用（如物理边界问题）中非常强大的延拓工具。
-		
-		\begin{theorem}[反射原理]
-			设区域 $D$ 与实轴相交，且关于实轴对称（记上半部分为 $D^+$，下半部分为 $D^-$，实轴段为 $L$）。
-			若函数 $f(z)$ 满足：
-			\begin{enumerate}
-				\item 在 $D^+ \cup L$ 上连续；
-				\item 在 $D^+$ 内解析；
-				\item 在实轴 $L$ 上取实值（即 $x \in L \implies f(x) \in \mathbb{R}$）；
-			\end{enumerate}
-			则 $f(z)$ 可以解析延拓到下半区域 $D^-$，且延拓公式为：
-			\begin{equation}
-				f(z) = \overline{f(\bar{z})}, \quad z \in D^-
-			\end{equation}
-		\end{theorem}
-		
-		\begin{proof}[直观理解]
-			由于 $f(x)$ 在实轴上是实数，根据共轭性质，我们利用“镜面反射”构造下半平面的函数值。
-			可以验证构造出的函数满足 C-R 方程，且在实轴处与原函数光滑连接。
-		\end{proof}
-		
-		\begin{example}
-			函数 $f(z) = z^2$ 在上半平面解析，在实轴上 $f(x)=x^2$ 是实数。
-			根据反射原理，下半平面的值为：
-			\begin{equation*}
-				\overline{f(\bar{z})} = \overline{(\bar{z})^2} = \overline{\bar{z} \cdot \bar{z}} = z \cdot z = z^2
-			\end{equation*}
-			这与原函数形式一致。
-		\end{example}
-		
-		\newpage
 		
 	% ======================================
 	% 在这里插入 \appendix，后面的 section 就会变成附录
@@ -4103,5 +4331,97 @@ P.V	\int_{0}^{+\infty} \frac{\sin x}{x} \diff x = \frac{\pi}{2}
 			= \sum_{k=0}^{\infty} \frac{1}{k!} (z_1 + z_2)^k = e^{z_1 + z_2}
 		\end{equation*}
 	\end{proof}
+	
+	\section{巴塞尔问题的常见解法}
+	
+	巴塞尔问题即求解级数 $\sum_{n=1}^{\infty} \frac{1}{n^2}$ .
+	
+	在正文，我们已经使用留数法解决过此问题。现使用泰勒展开与傅里叶级数两种方法进行求解。
+	
+	\subsection{泰勒展开（欧拉解法）}
+	
+	考虑 $\sin x$ 的零点为 $k\pi, k \in \Z$。
+	根据代数基本定理的推广，我们可以将 $\sin x$ 写成无穷乘积的形式：
+	\begin{align*}
+		\sin x &= C \cdot x \cdot (x-\pi)(x+\pi)(x-2\pi)(x+2\pi) \cdots \\
+        & = C \cdot x \cdot \left[ (x^2 - \pi^2)(x^2 - 4\pi^2)(x^2 - 9\pi^2) \cdots \right]  \\
+	\frac{\sin x}{x} &= C \cdot \left[ (x^2 - \pi^2)(x^2 - 4\pi^2) \cdots \right]
+	\end{align*}
+	利用极限 $\lim_{x\to 0} \frac{\sin x}{x} = 1$. $C=\frac{-1}{\pi^2} + \frac{-1}{4(\pi)^2} + \frac{-1}{9(\pi)^2} + \cdots  $ 
+	\begin{align*}
+		\frac{\sin x}{x} &= \left(1 - \frac{x^2}{\pi^2}\right) \left(1 - \frac{x^2}{4\pi^2}\right) \left(1 - \frac{x^2}{9\pi^2}\right) \cdots \\
+		&= 1 - x^2 \left( \frac{1}{\pi^2} + \frac{1}{(2\pi)^2} + \frac{1}{(3\pi)^2} + \cdots \right) + \cdots
+	\end{align*}
+	
+	另一方面，利用 $\sin x$ 的泰勒级数展开：
+	\begin{align*}
+		\sin x &= \frac{e^{ix} - e^{-ix}}{2i} = \sum_{n=0}^{\infty} \frac{(ix)^n}{n!} - \sum_{n=0}^{\infty} \frac{(-ix)^n}{n!} \frac{1}{2i} = x - \frac{1}{3!}x^3 + \frac{1}{5!}x^5 + \cdots \\
+		\therefore \frac{\sin x}{x} &= 1 - \frac{1}{3!}x^2 + \frac{1}{5!}x^4 + \cdots
+	\end{align*}
+	
+	比较上述两个展开式中 $x^2$ 的系数：
+	\begin{equation}
+		-\left( \frac{1}{\pi^2} + \frac{1}{4\pi^2} + \frac{1}{9\pi^2} + \cdots \right) = -\frac{1}{3!}  \implies \frac{1}{\pi^2} \sum_{n=1}^{\infty} \frac{1}{n^2} = \frac{1}{6} \implies \sum_{n=1}^{\infty} \frac{1}{n^2} = \frac{\pi^2}{6}
+	\end{equation}
+
+	
+	\subsection{傅里叶级数法}
+	
+	设函数 $f(t) = t^2$，定义域为 $t \in [-\pi, \pi]$。
+	将其展开为傅里叶级数：
+	\begin{equation}
+		f(t) = \sum_{n=-\infty}^{+\infty} a_n e^{int}
+	\end{equation}
+	系数 $a_n$ 计算如下：
+	\begin{equation}
+		a_n = \frac{\langle f(t), e^{int} \rangle}{\langle e^{int}, e^{int} \rangle} = \frac{1}{2\pi} \int_{-\pi}^{\pi} f(t) e^{-int} \diff t = \frac{1}{2\pi} \int_{-\pi}^{\pi} t^2 e^{-int} \diff t
+	\end{equation}
+	
+	\textbf{当 $n \neq 0$ 时：}
+	利用分部积分法（表格法）：
+	\begin{center}
+		\begin{tabular}{ccc}
+			$u$ & $\diff v$ & 符号 \\
+			\hline
+			$t^2$ & $e^{-int}$ & $+$ \\
+			$2t$ & $\frac{1}{-in}e^{-int}$ & $-$ \\
+			$2$ & $\frac{1}{-n^2}e^{-int}$ & $+$ \\
+			$0$ & $\frac{1}{in^3}e^{-int}$ & $-$
+		\end{tabular}
+	\end{center}
+	\begin{align*}
+		\int_{-\pi}^{\pi} t^2 e^{-int} \diff t &= \left[ t^2 \frac{e^{-int}}{-in} - 2t \frac{e^{-int}}{-n^2} + 2 \frac{e^{-int}}{in^3} \right]_{-\pi}^{\pi} \\
+		&= \frac{1}{-in}[t^2 e^{-int}]_{-\pi}^{\pi} + \frac{2}{n^2}[t e^{-int}]_{-\pi}^{\pi} + \frac{2}{in^3}[e^{-int}]_{-\pi}^{\pi}
+	\end{align*}
+	由于 $e^{in\pi} = e^{-in\pi} = (-1)^n$，第一项和第三项代入上下限后相减为 0.
+	\begin{align*}
+		= \frac{2}{n^2} \left( \pi(-1)^n - (-\pi)(-1)^n \right) = \frac{4\pi}{n^2}(-1)^n = \frac{4\pi}{n^2} \cos(n\pi)
+	\end{align*}
+	\begin{equation}
+		\therefore a_n = \frac{1}{2\pi} \cdot \frac{4\pi}{n^2}(-1)^n = \frac{2}{n^2}(-1)^n
+	\end{equation}
+	且 $a_n = a_{-n}$.
+	
+	\textbf{当 $n = 0$ 时：}
+	\begin{equation}
+		a_0 = \frac{1}{2\pi} \int_{-\pi}^{\pi} t^2 \diff t = \frac{1}{2\pi} \cdot \left[ \frac{1}{3}t^3 \right]_{-\pi}^{\pi} = \frac{1}{2\pi} \cdot \frac{2\pi^3}{3} = \frac{\pi^2}{3}
+	\end{equation}
+	
+	综上，傅里叶级数展开为：
+	\begin{align*}
+		t^2 = \frac{\pi^2}{3} + \sum_{n \neq 0} \frac{2}{n^2}(-1)^n e^{int} 
+		= \frac{\pi^2}{3} + \sum_{n=1}^{\infty} \frac{2}{n^2}(-1)^n (e^{int} + e^{-int}) 
+		= \frac{\pi^2}{3} + \sum_{n=1}^{\infty} \frac{4}{n^2}(-1)^n \cos(nt)
+	\end{align*}
+	
+	令 $t = \pi$，代入上式：
+	\begin{align*}
+		\pi^2 = \frac{\pi^2}{3} + 4 \sum_{n=1}^{\infty} \frac{1}{n^2}(-1)^n \cdot \cos(n\pi) 
+		= \frac{\pi^2}{3} + 4 \sum_{n=1}^{\infty} \frac{1}{n^2}(-1)^n \cdot (-1)^n 
+		= \frac{\pi^1}{3} + 4 \sum_{n=1}^{\infty} \frac{1}{n^2}
+	\end{align*}
+	\begin{equation}
+		 \sum_{n=1}^{\infty} \frac{1}{n^2} = \frac{\pi^2}{6}
+	\end{equation}
 	
 \end{document}
