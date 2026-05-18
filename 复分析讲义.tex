@@ -991,21 +991,21 @@
 		
 	\end{definition}
 	
-	\textbf{奇点与零点}：
-	当 $Q(z) = 0$ 时 $P(z) \neq 0$，该点无定义，称该点为\textbf{奇点}（极点）。奇点的阶等于 $Q(z)$ 对应零点的阶数。设 $P(z)$ 最高次为 $n$，$Q(z)$ 最高次为 $m$，则 $R(z)$ 在有限复平面上有 $n$ 个零点，$m$ 个奇点。
+	\textbf{极点与零点}：
+	当 $Q(z) = 0$ 时 $P(z) \neq 0$，该点无定义，称该点为\textbf{极点}。极点的阶等于 $Q(z)$ 对应零点的阶数。设 $P(z)$ 最高次为 $n$，$Q(z)$ 最高次为 $m$，则 $R(z)$ 在有限复平面上有 $n$ 个零点，$m$ 个极点。
 
 	\textbf{导数的性质}：
 	求导可得
 	\begin{equation}
 		R'(z) = \frac{P'(z)Q(z) - P(z)Q'(z)}{Q^2(z)}
 	\end{equation}
-	由此可知 $R'(z)$ 与 $R(z)$ 有相同奇点，且每一奇点阶数 $+1$。
+	由此可知 $R'(z)$ 与 $R(z)$ 有相同极点，且每一极点阶数 $+1$。
 	
 	\textbf{扩充整个复平面研究（无穷远点）}：
-	当 $z \to \infty$ 时，研究 $R(z)$ 的零点或奇点。
+	当 $z \to \infty$ 时，研究 $R(z)$ 的零点或极点。
 	可令 $u = \frac{1}{z}$。当 $z \to \infty$ 时 $u = 0$。
 	记 $R_1(u) = R(1/u)$（记为 $R_1(0) = R(\infty)$）。
-	此时，$R_1(0)$ 的零点对应 $R(\infty)$ 的零点；$R_1(0)$ 的奇点对应 $R(\infty)$ 的奇点。
+	此时，$R_1(0)$ 的零点对应 $R(\infty)$ 的零点；$R_1(0)$ 的极点对应 $R(\infty)$ 的极点。
 	
 	设 $R(z) = \frac{a_0 + a_1 z + \cdots + a_n z^n}{b_0 + b_1 z + \cdots + b_m z^m}$，代入 $z = 1/u$：
 	\begin{align*}
@@ -1020,20 +1020,20 @@
 	\textbf{分类讨论}：
 	
 	\textbf{1. 当 $m < n$ 时}：
-	$R_1(0)$ 有 $n-m$ 阶奇点（分母为0），0个零点。即 $R(\infty)$ 有 $n-m$ 个奇点。结合 $R(z)$ 在有限平面有 $m$ 个奇点，总共 $m + (n-m) = n$ 个奇点。 $R(z)$ 有 $n$ 个零点。
+	$R_1(0)$ 有 $n-m$ 阶极点，0个零点。即 $R(\infty)$ 有 $n-m$ 个极点。结合 $R(z)$ 在有限平面有 $m$ 个极点，总共 $m + (n-m) = n$ 个极点。 $R(z)$ 有 $n$ 个零点。
 	
 	\textbf{2. 当 $m > n$ 时}：
-	$R_1(0)$ 有 $m-n$ 阶零点，0个奇点。即 $R(\infty)$ 有 $m-n$ 个零点。结合 $R(z)$ 在有限平面有 $n$ 个零点，总共 $n + (m-n) = m$ 个零点。 $R(z)$奇点有 $m$ 个。
+	$R_1(0)$ 有 $m-n$ 阶零点，0个极点。即 $R(\infty)$ 有 $m-n$ 个零点。结合 $R(z)$ 在有限平面有 $n$ 个零点，总共 $n + (m-n) = m$ 个零点。 $R(z)$ 极点有 $m$ 个。
 	
 	\textbf{3. 当 $m = n$ 时}：
-	$R_1(0)$ 无零点也无奇点。零点和奇点个数都为 $m=n$ 个。
+	$R_1(0)$ 无零点也无极点。零点和极点个数都为 $m=n$ 个。
 	
 	\begin{definition}[有理函数的阶]
-		综上所述，$R(z)$ 零点和奇点个数都为 $\max\{m, n\}$。称 $\max\{m, n\}$ 为有理函数的\textbf{阶}。故 $p$ 阶有理分式 $R(z)$ 有 $p$ 个零点和 $p$ 个极点。
+		综上所述，$R(z)$ 零点和极点个数都为 $\max\{m, n\}$。称 $\max\{m, n\}$ 为有理函数的\textbf{阶}。故 $p$ 阶有理分式 $R(z)$ 有 $p$ 个零点和 $p$ 个极点。
 	\end{definition}
 	
 	\begin{corollary}
-		设 $a$ 为任意常数，则 $R(z) - a$ 与 $R(z)$ 有相同奇点，有相同阶，故零点个数相同。
+		设 $a$ 为任意常数，则 $R(z) - a$ 与 $R(z)$ 有相同极点，有相同阶，故零点个数相同。
 		$\therefore R(z) - a = 0$ 即 $R(z) = a$ 的根个数就是 $R(z)$ 的阶。
 	\end{corollary}
 	
@@ -3261,12 +3261,12 @@ $f(z) = u + iv$ 解析 $\iff u, v$ 可微且满足 C-R 方程：
 		\end{equation}
 	\end{theorem}
 	
-	\subsection{奇点的留数（计算公式）}
+	\subsection{极点的留数（计算公式）}
 	
-	\subsubsection{推论 1：n阶奇点处的留数}
+	\subsubsection{推论 1：n阶极点处的留数}
 	
-	\paragraph{1. 一阶奇点}
-	设 $a$ 为 $f(z)$ 的一阶奇点。
+	\paragraph{1. 一阶极点}
+	设 $a$ 为 $f(z)$ 的一阶极点。
 	\begin{align*}
 		f(z) &= a_{-1} (z-a)^{-1} + a_0 + a_1 (z-a) + \cdots + a_n (z-a)^n + \cdots \\
 		(z-a) f(z) &= a_{-1} + a_0 (z-a) + a_1 (z-a)^2 + \cdots + a_{n+1} (z-a)^n + \cdots
@@ -3276,8 +3276,8 @@ $f(z) = u + iv$ 解析 $\iff u, v$ 可微且满足 C-R 方程：
 		\lim_{z \to a} (z-a) f(z) = a_{-1} = \Res_{z=a} f(z)
 	\end{equation}
 	
-	\paragraph{2. 二阶奇点}
-	设 $a$ 为 $f(z)$ 的二阶奇点。
+	\paragraph{2. 二阶极点}
+	设 $a$ 为 $f(z)$ 的二阶极点。
 	\begin{align*}
 		f(z) &= a_{-2} (z-a)^{-2} + a_{-1} (z-a)^{-1} + a_0 + \cdots \\
 		 (z-a)^2 f(z) &= a_{-2} + a_{-1} (z-a) + a_0 (z-a)^2 + \cdots
@@ -3291,8 +3291,8 @@ $f(z) = u + iv$ 解析 $\iff u, v$ 可微且满足 C-R 方程：
 		\lim_{z \to a} \frac{\diff}{\diff z} [(z-a)^2 f(z)] = a_{-1} = \Res(f, a)
 	\end{equation*}
 	
-	\paragraph{3. 三阶奇点}
-	设 $a$ 为三阶奇点。
+	\paragraph{3. 三阶极点}
+	设 $a$ 为三阶极点。
 	\begin{align*}
 		f(z) &= a_{-3} (z-a)^{-3} + a_{-2} (z-a)^{-2} + a_{-1} (z-a)^{-1} + \cdots \\
 		(z-a)^3 f(z) &= a_{-3} + a_{-2} (z-a) + a_{-1} (z-a)^2 + \cdots
@@ -3302,8 +3302,8 @@ $f(z) = u + iv$ 解析 $\iff u, v$ 可微且满足 C-R 方程：
 		\lim_{z \to a}\frac{\diff^2}{\diff z^2} [(z-a)^3 f(z)] = 2a_{-1} 
 	\end{equation*}
 	
-	\paragraph{4. 四阶奇点}
-	设 $a$ 为四阶奇点。
+	\paragraph{4. 四阶极点}
+	设 $a$ 为四阶极点。
 	\begin{align*}
 		f(z) &= a_{-4} (z-a)^{-4} + \cdots + a_{-1} (z-a)^{-1} + \cdots \\
 		(z-a)^4 f(z) &= a_{-4} + \cdots + a_{-1} (z-a)^3 + \cdots
@@ -3410,9 +3410,9 @@ $f(z) = u + iv$ 解析 $\iff u, v$ 可微且满足 C-R 方程：
 		\end{align*}
 	\end{example}
 	
-	\subsubsection{推论 2：分式函数一阶奇点的留数}
+	\subsubsection{推论 2：分式函数一阶极点的留数}
 	
-	\begin{theorem}[分式函数一阶奇点留数公式]
+	\begin{theorem}[分式函数一阶极点留数公式]
 		设 $f(z) = \frac{P(z)}{Q(z)}$。若 $P(z)$ 与 $Q(z)$ 在点 $a$ 处解析，且满足以下条件：
 		\begin{enumerate}
 			\item $P(a) \neq 0$；
@@ -3452,9 +3452,9 @@ $ Q'(a)$ 存在, P(z) 在 $ a $ 点连续.若两个都解析，$Q'(a) $ 必存�
 			
 			\textbf{奇点分析：}
 			\begin{itemize}
-				\item $\tan \pi z$ 在 $z=n$ 时 $\tan z = 0$(一阶零点，倒数就为一阶奇点)。
-				\item $z=0$ 处：$\sin \pi z \sim \pi z$，故分母 $\sim z^3$，为三阶奇点。
-				\item $z=n$ ($n \neq 0$) 处：$\sin \pi z$ 为一阶零点，故整体为一阶奇点。
+				\item $\tan \pi z$ 在 $z=n$ 时 $\tan \pi z = 0$（一阶零点，倒数就为一阶极点）。
+				\item $z=0$ 处：$\sin \pi z \sim \pi z$，故分母 $\sim z^3$，为三阶极点。
+				\item $z=n$ ($n \neq 0$) 处：$\sin \pi z$ 为一阶零点，故整体为一阶极点。
 			\end{itemize}
 			
 			\textbf{围道积分：}
@@ -3553,7 +3553,7 @@ $ Q'(a)$ 存在, P(z) 在 $ a $ 点连续.若两个都解析，$Q'(a) $ 必存�
 			\end{equation*}
 			（注：若构造 $\frac{1}{n^3}, \frac{1}{n^4}$ 此类，则设 $f(z) = \frac{\cos \pi z / z^4}{\sin \pi z}$，其留数为 $\frac{1}{\pi n^4}$）。
 			
-			2. 当 $n=0$ 时（三阶奇点，通过洛朗展开看 $a_{-1}$）：
+			2. 当 $n=0$ 时（三阶极点，通过洛朗展开看 $a_{-1}$）：
 			$f(z) = \frac{\cos \pi z}{z^2 \cdot \sin \pi z}$。
 			
 			展开 $\sin \pi z$：
@@ -3621,7 +3621,7 @@ $ Q'(a)$ 存在, P(z) 在 $ a $ 点连续.若两个都解析，$Q'(a) $ 必存�
 	\subsection{小弧引理}
 	
 	\begin{lemma}
-		若 $a$ 为 $f(z)$ 的一阶奇点，则：
+		若 $a$ 为 $f(z)$ 的一阶极点，则：
 		\begin{equation}
 			\lim_{\varepsilon \to 0} \int_{C_\varepsilon} f(z) \diff z = i(\theta_2 - \theta_1) \lambda = i(\theta_2 - \theta_1) \cdot \Res(f, a)
 		\end{equation}
@@ -3672,12 +3672,12 @@ $ Q'(a)$ 存在, P(z) 在 $ a $ 点连续.若两个都解析，$Q'(a) $ 必存�
 			\filldraw[blue!80!black] (\angEnd:\R) circle (1pt);
 			
 		\end{tikzpicture}
-		\caption{小弧引理示意图：路径 $C_\varepsilon$ 沿半径 $\varepsilon \to 0$ 绕过一阶奇点 $a$}
+		\caption{小弧引理示意图：路径 $C_\varepsilon$ 沿半径 $\varepsilon \to 0$ 绕过一阶极点 $a$}
 		\label{fig:small_arc_lemma}
 	\end{figure}
 	
 	\begin{proof}
-		前提：$\lim_{z \to a} (z-a) \cdot f(z)$ 要存在（若$a$ 是一阶奇点，则为 $\Res(f, a)$）。
+		前提：$\lim_{z \to a} (z-a) \cdot f(z)$ 要存在（若 $a$ 是一阶极点，则为 $\Res(f, a)$）。
 		设 $\lambda = \lim_{z \to a} (z-a) \cdot f(z)$。
 		
 		构造辅助函数 $g(z) = (z-a) \cdot f(z) - \lambda$。显然 $\lim_{z \to a} g(z) = 0$。
@@ -3703,7 +3703,7 @@ $ Q'(a)$ 存在, P(z) 在 $ a $ 点连续.若两个都解析，$Q'(a) $ 必存�
 			&= \lambda i \int_{\theta_1}^{\theta_2} \diff \theta = \lambda i \cdot (\theta_2 - \theta_1)
 		\end{align*}
 		
-		当 $a$ 是 $f(z)$ 的一阶奇点时，$\lambda = \Res(f, a)$
+		当 $a$ 是 $f(z)$ 的一阶极点时，$\lambda = \Res(f, a)$
 		\begin{equation}
 		 \int_{C_\varepsilon} f(z) \diff z = i \cdot (\theta_2 - \theta_1) \cdot \Res(f, a)
 		\end{equation}
