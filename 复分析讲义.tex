@@ -1,3 +1,4 @@
+% !TEX program = xelatex
 \documentclass[12pt,a4paper]{article}
 \usepackage[UTF8]{ctex}
 \usepackage{geometry}
@@ -2161,6 +2162,43 @@ $C$ 路径可无限逼近 $z_0$，记为 $C_\varepsilon$。在 $C_\varepsilon$ �
 		$\therefore f(z)$ 恒等于常数。
 	\end{proof}
 	
+	\begin{theorem}多项式增长整函数定理（刘维尔定理推广，Carathéodory 不等式）
+		
+		设 $f(z)$ 是整函数，若存在正整数 $n\in\mathbb{N}$、常数 $M>0$，使得对任意 $z\in\mathbb{C}$，满足
+		\begin{equation}
+			|f(z)|\le M\big(1+|z|^n\big)
+		\end{equation}
+		则 $f(z)$ 必为次数不超过 $n$ 的多项式。
+	\end{theorem}
+	
+	\begin{proof}
+		由高阶导数的柯西积分公式，对任意定点 $z_0\in\mathbb{C}$，取圆周 $|z-z_0|=R$，有
+		\begin{equation}
+			\begin{aligned}
+				\left|f^{(k)}(z_0)\right|
+				&= \left| \frac{k!}{2\pi i}\oint_{|z-z_0|=R} \frac{f(z)}{(z-z_0)^{k+1}} \mathrm{d}z \right| \\
+				&\le \frac{k!}{R^k}\max_{|z-z_0|=R}|f(z)| \\
+				&\le \frac{k!}{R^k}M\big(1+R^n\big)
+			\end{aligned}
+		\end{equation}
+		
+		取 $z_0=0$，代入得
+		\begin{equation}
+			\left|f^{(k)}(0)\right|\le \frac{k!}{R^k}M\big(1+R^n\big)
+		\end{equation}
+		
+		当 $k>n$ 时，令 $R\to+\infty$，则
+		\begin{equation}
+			\lim_{R\to+\infty}\left|f^{(k)}(0)\right|=0 \implies f^{(k)}(0)=0
+		\end{equation}
+		
+		整函数在全平面解析，故在 $z=0$ 处可展开为泰勒级数：
+		\begin{equation}
+			f(z)=\sum_{k=0}^{\infty}\frac{f^{(k)}(0)}{k!}z^k=\sum_{k=0}^{n}\frac{f^{(k)}(0)}{k!}z^k
+		\end{equation}
+		因此 $f(z)$ 是次数不超过 $n$ 的多项式。
+	\end{proof}
+	
 	\subsubsection{代数基本定理}
 	
 	\begin{theorem}[代数基本定理]
@@ -2228,6 +2266,48 @@ $C$ 路径可无限逼近 $z_0$，记为 $C_\varepsilon$。在 $C_\varepsilon$ �
 	因为 $F(z)$ 是解析函数，而\textbf{解析函数的导数仍然是解析函数}（由泰勒展开或柯西积分公式可知解析函数具有任意阶导数）。
 	所以 $F'(z)$ 也是解析函数。
 	即 $f(z)$ 在 $D$ 内解析。
+\end{proof}
+
+\subsection{无零点整函数可指数化}
+	\begin{theorem}无零点整函数可指数化
+	
+	若 $f(z)$ 是无零点的整函数，则存在整函数 $G(z)$，使得
+	\begin{equation}
+		f(z)=e^{G(z)}
+	\end{equation}
+\end{theorem}
+
+\begin{proof}
+	设 $f(z)$ 为无零点的整函数，令
+	\[
+	g'(z)=\frac{f'(z)}{f(z)}
+	\]
+	由于 $f(z)$ 无零点，故 $g'(z)$ 仍为整函数。
+	取定点 $z_0\in\mathbb{C}$，定义
+	\begin{equation}
+		g(z)=\int_{z_0}^{z}g'(\zeta)\,\mathrm d\zeta
+	\end{equation}
+	则 $g(z)$ 为整函数。
+	
+	构造辅助函数 $\varphi(z)=f(z)e^{-g(z)}$，求导得
+	\begin{equation}
+		\begin{aligned}
+			\varphi'(z)
+			&= e^{-g(z)}\big(f'(z)-f(z)g'(z)\big) \\
+			&= e^{-g(z)}\left(f'(z)-f(z)\cdot\frac{f'(z)}{f(z)}\right) \\
+			&= e^{-g(z)}\big(f'(z)-f'(z)\big)=0
+		\end{aligned}
+	\end{equation}
+	因此 $\varphi(z)\equiv C$，$C\in\mathbb{C}$ 为常数，即
+	\[
+	f(z)e^{-g(z)}=C \implies f(z)=Ce^{g(z)}
+	\]
+	因 $C\neq0$，存在常数 $c_0\in\mathbb{C}$ 使得 $C=e^{c_0}$，代入得
+	\begin{equation}
+		f(z)=e^{g(z)+c_0}
+	\end{equation}
+	令 $G(z)=g(z)+c_0$，则 $G(z)$ 是整函数，且 $f(z)=e^{G(z)}$。
+	若已知函数 $f(z)$，代入定点即可确定常数 $c_0$
 \end{proof}
 
 \subsection{解析函数充要条件的总结}
